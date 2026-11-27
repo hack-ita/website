@@ -10,7 +10,9 @@
 {{ if $noindex }}
 <meta name="robots" content="noindex,follow">
 {{ else }}
-<meta name="robots" content="index, follow">
+{{- /* max-image-preview:large lets Google show the large picture in Discover and results (Google: images at
+       least 1200 px wide); snippet and video previews stay unlimited (-1) */}}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 {{ end }}
 
 {{/* Title */}}

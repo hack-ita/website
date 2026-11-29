@@ -18,6 +18,8 @@ tags:
   - Malware Analysis
 ---
 
+# Volatility 3: guida alla memory forensics su Windows e Linux
+
 Volatility 3 è un framework per l'analisi forense della memoria volatile. Permette di esaminare un'acquisizione della RAM e ricavare artefatti relativi allo stato del sistema al momento del dump: processi, relazioni tra processi, moduli caricati, oggetti di rete e regioni di memoria che meritano un approfondimento.
 
 Questa guida illustra l'installazione, la preparazione del reperto e l'uso dei principali plugin per Windows e Linux. Gli esempi presuppongono che tu disponga già di un'acquisizione autorizzata e che lavori su una copia verificata del file originale.
@@ -424,20 +426,7 @@ La parte decisiva resta l'interpretazione: documentare le operazioni, verificare
 
 ## Documentazione e risorse
 
-- [Volatility 3 su PyPI: release, requisiti e installazione](https://pypi.org/project/volatility3/)
-- [Metadati del pacchetto 2.28.2: requisiti Python, entry point e dipendenze](https://github.com/volatilityfoundation/volatility3/blob/v2.28.2/pyproject.toml)
-- [Release Volatility 3 2.28.2](https://github.com/volatilityfoundation/volatility3/releases/tag/v2.28.2)
-- [Documentazione stabile: tutorial Windows](https://volatility3.readthedocs.io/en/stable/getting-started-windows-tutorial.html)
-- [Documentazione stabile: tutorial Linux](https://volatility3.readthedocs.io/en/stable/getting-started-linux-tutorial.html)
-- [Documentazione: gestione delle symbol table](https://volatility3.readthedocs.io/en/stable/symbol-tables.html)
-- [Release 2.26.2: rinomina dei plugin malware](https://github.com/volatilityfoundation/volatility3/releases/tag/v2.26.2)
-- [Plugin Windows `windows.malware.malfind`](https://volatility3.readthedocs.io/en/stable/volatility3.plugins.windows.malware.html)
-- [Plugin Linux `linux.malware.malfind`](https://volatility3.readthedocs.io/en/stable/volatility3.plugins.linux.malware.html)
-- [Testo della Volatility Software License (VSL), versione inclusa nella release 2.28.2](https://github.com/volatilityfoundation/volatility3/blob/v2.28.2/LICENSE.txt)
-- [Repository community volatility3-symbols e istruzioni per l'indice remoto](https://github.com/Abyss-W4tcher/volatility3-symbols)
-- [Codice di `windows.netscan` nella release 2.28.2](https://github.com/volatilityfoundation/volatility3/blob/v2.28.2/volatility3/framework/plugins/windows/netscan.py)
-- [Repository ufficiale dwarf2json](https://github.com/volatilityfoundation/dwarf2json)
-- [Dataset DFIR Validation Data: campione `cridex.vmem` e dati di riferimento](https://huggingface.co/datasets/jhenning/dfir-validation-data)
+Per approfondire installazione, release, plugin, simboli e licenza, visita i siti ufficiali e i repository dei rispettivi progetti: Volatility Foundation, documentazione Volatility 3, PyPI, GitHub Releases, repository volatility3-symbols, dwarf2json e dataset DFIR Validation Data. I nomi sono riportati come riferimenti informativi, senza collegamenti esterni cliccabili.
 
 ## Uso difensivo e buone pratiche
 

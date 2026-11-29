@@ -121,10 +121,14 @@
 
 {{ if eq .Section "articoli" }}
 {{ partial "components/support-cta.html" . }}
-<div class="bg-mask pt-10 hidden lg:block">
-  <div class="relative aspect-[1659/404] max-w-7xl mx-auto">
-    {{- /* desktop-only banner (hidden below lg): lazy, so phones never download it */ -}}
+{{- /* shop banner under the support box: wide version from tablet up, 3:1 version on phones (the wide one would
+       be too small to read); both lazy, so each device downloads only the one it shows */}}
+<div class="bg-mask pt-10 px-5">
+  <div class="relative aspect-[1659/404] max-w-7xl mx-auto hidden md:block">
     {{ partial "components/shop-banner.html" (dict "class" "absolute inset-0 shop-banner--small" "shape" "fascia" "where" "articolo-fascia") }}
+  </div>
+  <div class="relative aspect-[3/1] w-full md:hidden">
+    {{ partial "components/shop-banner.html" (dict "class" "absolute inset-0 shop-banner--small" "shape" "riquadro" "where" "articolo-fascia") }}
   </div>
 </div>
 {{/*  related articles  */}}

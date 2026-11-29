@@ -22,7 +22,7 @@
         </div>
 
         <!-- Title -->
-        <h1 class="text-primary" data-pagefind-weight="10">{{ .Title }}</h1>
+        <h1 class="text-primary" data-pagefind-weight="10">{{ .Params.h1 | default .Title }}</h1>
 
         <!-- Image -->
         {{ if .Params.image }}

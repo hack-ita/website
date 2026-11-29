@@ -1,5 +1,6 @@
 ---
 title: "Volatility 3: guida alla memory forensics su Windows e Linux"
+h1: "Volatility 3: guida alla memory forensics su Windows e Linux"
 description: "Volatility 3 per la memory forensics: installazione, simboli e plugin per analizzare processi, rete e artefatti sospetti nei dump RAM Windows e Linux."
 image: "/images/volatility-3-memory-forensics-hackita.webp"
 date: 2026-11-29T00:00:00.000Z
@@ -17,8 +18,6 @@ tags:
   - Incident Response
   - Malware Analysis
 ---
-
-# Volatility 3: guida alla memory forensics su Windows e Linux
 
 Volatility 3 è un framework per l'analisi forense della memoria volatile. Permette di esaminare un'acquisizione della RAM e ricavare artefatti relativi allo stato del sistema al momento del dump: processi, relazioni tra processi, moduli caricati, oggetti di rete e regioni di memoria che meritano un approfondimento.
 

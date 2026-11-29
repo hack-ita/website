@@ -2,7 +2,7 @@
 title: "Tetragon: Runtime Security con eBPF su Linux e Kubernetes"
 slug: "tetragon"
 description: "Scopri Cilium Tetragon: installazione Linux e Kubernetes, TracingPolicy, monitoraggio di processi e file, runtime enforcement con eBPF ed esempi pratici."
-image: "/images/tetragon-ebpf-runtime-security-hackita.webp"
+image: "/tetragon-ebpf-runtime-security-hackita.webp"
 draft: false
 date: "2026-11-29"
 lastmod: "2026-11-29"
@@ -320,7 +320,7 @@ docker compose -f docker-compose.yaml down
 docker stop tetragon
 ```
 
-**Docker Desktop su macOS:** la guida rapida segnala limitazioni della VM Linux inclusa in Docker Desktop; la FAQ del progetto specifica che versioni recenti possono funzionare quando la VM espone BTF. Non dare per scontata la compatibilità: controlla `/sys/kernel/btf/vmlinux` all'interno della VM e segui le verifiche della [FAQ ufficiale](https://tetragon.io/docs/installation/faq/). Un host o una VM Linux supportati rimangono il percorso più prevedibile.
+**Docker Desktop su macOS:** la guida rapida segnala limitazioni della VM Linux inclusa in Docker Desktop; la FAQ del progetto specifica che versioni recenti possono funzionare quando la VM espone BTF. Non dare per scontata la compatibilità: controlla `/sys/kernel/btf/vmlinux` all'interno della VM e segui le verifiche della FAQ ufficiale. Un host o una VM Linux supportati rimangono il percorso più prevedibile.
 
 ## Installare Tetragon su Kubernetes
 
@@ -398,7 +398,7 @@ kubectl exec -ti -n kube-system ds/tetragon \
 
 Il comando che seleziona direttamente il DaemonSet è una scorciatoia pratica per i test a singolo nodo. In un cluster multi-nodo, per osservare un workload specifico scegli l'agente Tetragon sullo stesso nodo del Pod. Per impostazione predefinita, gli eventi del namespace `kube-system` vengono filtrati per ridurre il rumore.
 
-Prima di usare il chart in produzione, verifica nella [guida ufficiale per Kubernetes](https://tetragon.io/docs/installation/kubernetes/) le opzioni di configurazione, gli upgrade e la procedura di disinstallazione.
+Prima di usare il chart in produzione, verifica nella guida ufficiale per Kubernetes le opzioni di configurazione, gli upgrade e la procedura di disinstallazione.
 
 ## Esempio: monitorare le connessioni TCP in uscita
 
@@ -479,7 +479,7 @@ Rimuovi la policy al termine del test. Mantieni le stesse variabili d'ambiente u
 envsubst < network_egress_cluster.yaml | kubectl delete -f -
 ```
 
-Il repository include anche una policy distinta di enforcement, [`network_egress_cluster_enforce.yaml`](https://github.com/cilium/tetragon/blob/v1.8.0/examples/quickstart/network_egress_cluster_enforce.yaml). Questa risorsa è di tipo `TracingPolicyNamespaced` e aggiunge l'azione `Sigkill` alle connessioni dirette fuori dai CIDR configurati. È un esempio di blocco, non la policy di osservabilità appena applicata: prima di provarla occorre adattare i CIDR, verificare il namespace e testare l'impatto in un ambiente isolato. Non applicarla direttamente in produzione.
+Il repository include anche una policy distinta di enforcement, `network_egress_cluster_enforce.yaml`. Questa risorsa è di tipo `TracingPolicyNamespaced` e aggiunge l'azione `Sigkill` alle connessioni dirette fuori dai CIDR configurati. È un esempio di blocco, non la policy di osservabilità appena applicata: prima di provarla occorre adattare i CIDR, verificare il namespace e testare l'impatto in un ambiente isolato. Non applicarla direttamente in produzione.
 
 Quando hai terminato, puoi rimuovere anche la demo application:
 
@@ -551,7 +551,7 @@ Al **29 novembre 2026**, il repository ufficiale indica `v1.8.0` come ultima rel
 - **risoluzione dei simboli nelle librerie condivise:** consente di risolvere il simbolo di override nella shared library indicata da `sopath`;
 - **TracingPolicy con stato:** introduce policy che mantengono stato tra eventi, utili per condizioni che dipendono da più passaggi.
 
-Per l'elenco completo di modifiche e correzioni consulta le [release ufficiali](https://github.com/cilium/tetragon/releases). Il tag `v1.8.0` fissa la versione dell'agente Tetragon, del chart Helm e degli esempi di tracing policy nel repository del progetto. Il manifest del workload Kubernetes dimostrativo è invece un esempio separato del repository Cilium, fissato a `v1.15.3`: non indica la versione di Tetragon e non installa Cilium CNI. Serve soltanto a creare i Pod e il Service usati nei test.
+Per l'elenco completo di modifiche e correzioni consulta le release ufficiali. Il tag `v1.8.0` fissa la versione dell'agente Tetragon, del chart Helm e degli esempi di tracing policy nel repository del progetto. Il manifest del workload Kubernetes dimostrativo è invece un esempio separato del repository Cilium, fissato a `v1.15.3`: non indica la versione di Tetragon e non installa Cilium CNI. Serve soltanto a creare i Pod e il Service usati nei test.
 
 ## FAQ
 
@@ -583,24 +583,4 @@ Il punto centrale sono le `TracingPolicy`: permettono di scegliere gli hook, def
 
 ## Riferimenti e documentazione
 
-- [Tetragon – Documentazione ufficiale](https://tetragon.io/docs/)
-- [Tetragon – Overview e architettura](https://tetragon.io/docs/overview/)
-- [Tetragon – Installazione rapida con Docker](https://tetragon.io/docs/getting-started/install-docker/)
-- [Tetragon – Process lifecycle ed eventi exec/exit](https://tetragon.io/docs/use-cases/process-lifecycle/)
-- [Tetragon – TracingPolicy reference](https://tetragon.io/docs/reference/tracing-policy/)
-- [Tetragon – Hook points](https://tetragon.io/docs/concepts/tracing-policy/hooks/)
-- [Tetragon – Selector e semantica delle policy](https://tetragon.io/docs/concepts/tracing-policy/selectors/)
-- [Tetragon – File Access Monitoring](https://tetragon.io/docs/getting-started/file-events/)
-- [Tetragon – Filename Access e compatibilità degli hook](https://tetragon.io/docs/use-cases/filename-access/)
-- [Tetragon – Network Monitoring](https://tetragon.io/docs/getting-started/network/)
-- [Tetragon – Configurazione e raccolta delle credenziali di processo](https://tetragon.io/docs/installation/configuration/)
-- [Tetragon – Runtime Enforcement](https://tetragon.io/docs/concepts/enforcement/)
-- [Tetragon – Installazione su Kubernetes](https://tetragon.io/docs/installation/kubernetes/)
-- [Tetragon – FAQ e requisiti del kernel](https://tetragon.io/docs/installation/faq/)
-- [Tetragon – Threat Model](https://tetragon.io/docs/threat-model/)
-- [Tetragon – Monitoraggio delle Linux Capabilities](https://tetragon.io/docs/use-cases/security-profiles/record-linux-capabilities/)
-- [Tetragon – Metrics reference](https://tetragon.io/docs/reference/metrics/)
-- [Tetragon – Release notes](https://github.com/cilium/tetragon/releases)
-- [Esempio ufficiale `file_monitoring.yaml` per v1.8.0](https://github.com/cilium/tetragon/blob/v1.8.0/examples/quickstart/file_monitoring.yaml)
-- [Esempio ufficiale `network_egress_cluster.yaml` per v1.8.0](https://github.com/cilium/tetragon/blob/v1.8.0/examples/quickstart/network_egress_cluster.yaml)
-- [Esempio ufficiale di enforcement egress per v1.8.0](https://github.com/cilium/tetragon/blob/v1.8.0/examples/quickstart/network_egress_cluster_enforce.yaml)
+Il punto di partenza è la [documentazione ufficiale di Tetragon](https://tetragon.io/docs/). Al suo interno trovi le pagine su architettura, installazione con Docker e Kubernetes, TracingPolicy reference, hook point, selector, monitoraggio di file e rete, runtime enforcement, FAQ sui requisiti del kernel, threat model e metriche. Release notes ed esempi di policy (`file_monitoring.yaml`, `network_egress_cluster.yaml`, `network_egress_cluster_enforce.yaml`) sono disponibili nel repository GitHub `cilium/tetragon`, al tag `v1.8.0`.

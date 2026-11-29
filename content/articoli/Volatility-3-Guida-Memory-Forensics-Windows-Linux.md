@@ -1,9 +1,9 @@
 ---
 title: "Volatility 3: guida alla memory forensics su Windows e Linux"
-h1: "Volatility 3: guida alla memory forensics su Windows e Linux"
 description: "Volatility 3 per la memory forensics: installazione, simboli e plugin per analizzare processi, rete e artefatti sospetti nei dump RAM Windows e Linux."
-image: "/images/volatility-3-memory-forensics-hackita.webp"
+image: "/volatility-3-memory-forensics-hackita.webp"
 date: 2026-11-29T00:00:00.000Z
+lastmod: 2026-11-29T00:00:00.000Z
 draft: false
 slug: volatility-3-guida-memory-forensics
 categories:
@@ -18,6 +18,8 @@ tags:
   - Incident Response
   - Malware Analysis
 ---
+
+# Volatility 3: analisi della RAM con plugin e simboli
 
 Volatility 3 è un framework per l'analisi forense della memoria volatile. Permette di esaminare un'acquisizione della RAM e ricavare artefatti relativi allo stato del sistema al momento del dump: processi, relazioni tra processi, moduli caricati, oggetti di rete e regioni di memoria che meritano un approfondimento.
 
@@ -114,7 +116,7 @@ Get-FileHash .\memory.raw -Algorithm SHA256
 
 L'hash permette di rilevare modifiche al file tra le diverse fasi del lavoro, ma da solo non dimostra che l'acquisizione sia stata eseguita correttamente e non sostituisce la documentazione della catena di custodia.
 
-Per acquisire la memoria di un sistema Windows puoi utilizzare strumenti dedicati come [WinPmem](https://github.com/Velocidex/WinPmem) o [FTK Imager](https://www.exterro.com/digital-forensics-software/ftk-imager). Per Linux, la documentazione di Volatility indica [AVML](https://github.com/microsoft/avml) come esempio di strumento di acquisizione. Verifica sempre compatibilità e stato di manutenzione dello strumento scelto.
+Per acquisire la memoria di un sistema Windows puoi utilizzare strumenti dedicati come WinPmem o FTK Imager. Per Linux, la documentazione di Volatility indica AVML come esempio di strumento di acquisizione. Verifica sempre compatibilità e stato di manutenzione dello strumento scelto.
 
 Se stai esaminando un disco Windows e non un'acquisizione RAM già pronta, ricorda che file come `pagefile.sys`, `hiberfil.sys` e `MEMORY.DMP` hanno caratteristiche e formati diversi. Per una panoramica dei file Windows legati alla memoria e ai dump di sistema, consulta la guida HackITA al [filesystem Windows](/articoli/windows/). Non assumere che ogni file di paging o ibernazione sia direttamente intercambiabile con un dump RAM: verifica il formato e il supporto dello strumento.
 
@@ -341,7 +343,7 @@ Non scegliere una tabella soltanto perché riporta lo stesso numero di versione 
 
 ### Utilizzare l'indice remoto di `volatility3-symbols`
 
-Prima di generare una tabella manualmente, controlla il repository community [volatility3-symbols](https://github.com/Abyss-W4tcher/volatility3-symbols), raccomandato anche dal tutorial Linux ufficiale. È un progetto indipendente, non gestito dalla Volatility Foundation, e non copre necessariamente ogni kernel. Verifica che il banner del campione corrisponda esattamente alla tabella scelta.
+Prima di generare una tabella manualmente, controlla il repository community volatility3-symbols, raccomandato anche dal tutorial Linux ufficiale. È un progetto indipendente, non gestito dalla Volatility Foundation, e non copre necessariamente ogni kernel. Verifica che il banner del campione corrisponda esattamente alla tabella scelta.
 
 Il repository ha spostato le ISF su GitHub Releases il **20 ottobre 2026**. I vecchi percorsi diretti `raw/master/<Distro>/...` hanno cessato di funzionare dal **21 novembre 2026**. Per cercare automaticamente una tabella, Volatility 3 dalla versione 2.11.0 supporta `--remote-isf-url`. Con la release 2.28.2 puoi utilizzare l'indice `banners/banners.json`:
 
@@ -362,7 +364,7 @@ In ambienti protetti da firewall potrebbe essere necessario consentire anche `re
 
 ### Generare una ISF con `dwarf2json`
 
-Se l'indice remoto non contiene una tabella adatta, puoi generare una ISF a partire dai simboli di debug del kernel. [`dwarf2json`](https://github.com/volatilityfoundation/dwarf2json) è lo strumento mantenuto dalla Volatility Foundation per convertire informazioni DWARF e simboli in un file compatibile con Volatility. Per compilarlo è richiesto Go 1.18 o successivo. Nelle distribuzioni Linux il kernel standard è spesso privo delle informazioni DWARF: può quindi essere necessario installare o recuperare il pacchetto di debug corrispondente esattamente alla build acquisita.
+Se l'indice remoto non contiene una tabella adatta, puoi generare una ISF a partire dai simboli di debug del kernel. `dwarf2json` è lo strumento mantenuto dalla Volatility Foundation per convertire informazioni DWARF e simboli in un file compatibile con Volatility. Per compilarlo è richiesto Go 1.18 o successivo. Nelle distribuzioni Linux il kernel standard è spesso privo delle informazioni DWARF: può quindi essere necessario installare o recuperare il pacchetto di debug corrispondente esattamente alla build acquisita.
 
 Clona il repository e compila il programma:
 

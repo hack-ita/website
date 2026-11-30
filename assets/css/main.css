@@ -415,21 +415,22 @@ pre:has(> code) {
 
 /* Copy button in the terminal bar of each code block */
 .code-copy {
-  @apply rounded-md border border-light/40 text-light text-xs uppercase tracking-wide px-3 py-1 cursor-pointer transition-colors;
+  /* black box with red text and border, like the "Non sono un robot" check: readable on any header colour */
+  @apply rounded-md border border-primary bg-dark text-primary font-bold text-xs uppercase tracking-wide px-3 py-1 cursor-pointer transition-colors;
 }
 .code-copy:hover,
 .code-copy:focus-visible {
-  @apply border-primary text-primary;
+  @apply bg-primary text-dark;
 }
 .code-copy.is-done {
-  @apply bg-primary border-primary text-light;
+  @apply bg-primary border-primary text-dark;
 }
 /* blocks without the terminal bar: the button inside the block, top right */
 pre.has-inline-copy {
   @apply relative;
 }
 .code-copy--inline {
-  @apply absolute top-2 right-2 bg-accent z-10;
+  @apply absolute top-2 right-2 z-10;
 }
 
 /* ===========================

@@ -1295,3 +1295,34 @@ html.matrix .header-logo {
   background-image: radial-gradient(rgb(0 0 0 / 0.14) 1px, transparent 1.2px);
   background-size: 8px 8px;
 }
+
+/* ===========================
+   MATRIX CODE BLOCKS
+   black terminal with dots, every token in one intense phosphor green
+   (comments a darker green), like a black/green editor scheme.
+   The language badge becomes white with black text and a black outline.
+=========================== */
+html.matrix .code-window pre,
+html.matrix .highlight pre {
+  background-color: #000 !important;
+  color: #4af626 !important;
+  background-image: radial-gradient(circle at 8px 8px, rgb(74 246 38 / 0.16) 0, rgb(74 246 38 / 0.16) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+html.matrix .code-window pre *,
+html.matrix .code-window pre code {
+  color: #4af626 !important;
+}
+html.matrix .code-window pre :is(.c, .c1, .cm, .ch, .cs, .cp, .cpf) {
+  color: #2e9e2e !important;
+}
+html.matrix .code-window pre ::selection {
+  background: #4af626;
+  color: #000 !important;
+}
+html.matrix .code-lang {
+  background: #fff;
+  color: #000;
+  outline: 2px solid #000;
+  box-shadow: 0 0 0 3px #4af626;
+}

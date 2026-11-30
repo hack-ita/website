@@ -1049,14 +1049,14 @@ pre.has-inline-copy {
    MATRIX THEME
    html.dark.matrix: same dark layout, red accent swapped for terminal green.
    Palette from the "Nero e Verde (Matrix)" editor scheme:
-   text #00FF00, panels #0A1F0A, dim lines #008800, background #000000.
+   text #00FF00, panels #0A1F0A, dim lines #0e6b33, background #000000.
    Only colour variables change, so no extra weight for the other themes.
 =========================== */
 html.matrix {
-  --color-primary: #3fd23f;
+  --color-primary: #1fae55;
   --color-accent: #000000;
-  --color-red-700: #008800;
-  --color-red-800: #0a1f0a;
+  --color-red-700: #0e6b33;
+  --color-red-800: #06170d;
 }
 html.matrix body {
   background-color: #000;
@@ -1065,12 +1065,12 @@ html.matrix .bg-mask {
   --dot-color: rgba(0, 136, 0, 0.35);
 }
 html.matrix ::selection {
-  background: #3fd23f;
+  background: #1fae55;
   color: #000;
 }
 /* dim green for outlines, bright green stays for text */
 html.matrix .border-primary {
-  border-color: #008800;
+  border-color: #0e6b33;
 }
 html.matrix .bg-glass {
   background-color: rgba(10, 31, 10, 0.55);
@@ -1079,7 +1079,7 @@ html.matrix .bg-glass {
 html.matrix .prose strong,
 html.matrix .prose b,
 html.matrix article strong {
-  color: #3fd23f;
+  color: #1fae55;
 }
 html.matrix .hn-input-orbit-red:focus-within,
 html.matrix #search-wrapper .hn-input-orbit:focus-within {
@@ -1087,13 +1087,13 @@ html.matrix #search-wrapper .hn-input-orbit:focus-within {
 }
 html.matrix .hn-btn-red {
   color: #000;
-  background: linear-gradient(135deg, #3fd23f, #00cc00, #008800);
-  box-shadow: 0 0 0 1px #008800;
+  background: linear-gradient(135deg, #1fae55, #00cc00, #0e6b33);
+  box-shadow: 0 0 0 1px #0e6b33;
 }
 /* soft phosphor glow, only on headings */
 html.matrix .hero-heading.text-primary,
 html.matrix .heading-sm.text-primary {
-  text-shadow: 0 0 6px rgba(63, 210, 63, 0.25);
+  text-shadow: 0 0 6px rgba(31, 174, 85, 0.25);
 }
 /* Matrix: tint the red artwork green with a GPU filter (no extra images to download) */
 html.matrix main img:not([alt*="QR"]):not([src*="qr"]),
@@ -1115,8 +1115,8 @@ html.matrix footer img {
   box-shadow: 0 0 14px color-mix(in oklab, var(--color-primary) 45%, transparent);
 }
 html.matrix .theme-switch {
-  border-color: #008800;
-  box-shadow: 0 0 8px rgba(63, 210, 63, 0.2);
+  border-color: #0e6b33;
+  box-shadow: 0 0 8px rgba(31, 174, 85, 0.2);
 }
 .theme-switch button[aria-pressed="true"] {
   background: var(--color-primary);
@@ -1193,7 +1193,7 @@ html.matrix .theme-switch button[aria-pressed="true"] {
   filter: brightness(1.3) drop-shadow(0 0 4px rgba(253, 0, 1, 0.8)) drop-shadow(0 0 12px rgba(253, 0, 1, 0.4));
 }
 html.matrix .header-logo {
-  filter: hue-rotate(120deg) brightness(1.4) drop-shadow(0 0 4px rgba(63, 210, 63, 0.7)) drop-shadow(0 0 12px rgba(63, 210, 63, 0.3));
+  filter: hue-rotate(120deg) brightness(1.4) drop-shadow(0 0 4px rgba(31, 174, 85, 0.7)) drop-shadow(0 0 12px rgba(31, 174, 85, 0.3));
 }
 
 
@@ -1308,26 +1308,26 @@ html.matrix .code-window pre,
 html.matrix .highlight pre {
   background-color: #000 !important;
   color: #e8e8e8 !important;
-  background-image: radial-gradient(circle at 8px 8px, rgb(63 210 63 / 0.16) 0, rgb(63 210 63 / 0.16) 1px, transparent 1.5px);
+  background-image: radial-gradient(circle at 8px 8px, rgb(31 174 85 / 0.16) 0, rgb(31 174 85 / 0.16) 1px, transparent 1.5px);
   background-size: 16px 16px;
 }
 html.matrix .code-window pre :is(span, code) {
   color: #e8e8e8 !important;
 }
 html.matrix .code-window pre :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt, .na, .nb, .nc, .nf, .nn, .nv, .nx, .bp, .ow) {
-  color: #3fd23f !important;
+  color: #1fae55 !important;
 }
 html.matrix .code-window pre :is(.m, .mb, .mf, .mh, .mi, .il, .mo) {
-  color: #8fe88f !important;
+  color: #5fd38a !important;
 }
 html.matrix .code-window pre :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
   color: #ffffff !important;
 }
 html.matrix .code-window pre :is(.c, .c1, .cm, .ch, .cs, .cp, .cpf) {
-  color: #2a8f2a !important;
+  color: #127a3a !important;
 }
 html.matrix .code-window pre ::selection {
-  background: #3fd23f;
+  background: #1fae55;
   color: #000 !important;
 }
 html.matrix .code-window > .header-glass {
@@ -1335,16 +1335,16 @@ html.matrix .code-window > .header-glass {
   color: #000;
 }
 html.matrix .code-lang {
-  background: #3fd23f;
+  background: #1fae55;
   color: #000;
 }
 html.matrix .code-copy {
   background: #000;
-  color: #3fd23f;
+  color: #1fae55;
   border-color: #000;
 }
 html.matrix .code-copy:hover,
 html.matrix .code-copy:focus-visible {
-  background: #3fd23f;
+  background: #1fae55;
   color: #000;
 }

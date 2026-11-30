@@ -418,9 +418,19 @@ pre:has(> code) {
   /* black box with red text and border, like the "Non sono un robot" check: readable on any header colour */
   @apply rounded-md border border-primary bg-dark text-primary font-bold text-xs uppercase tracking-wide px-3 py-1 cursor-pointer transition-colors;
 }
+.code-copy {
+  /* light touch: a soft glow of the accent colour, a bit stronger on hover */
+  box-shadow: 0 0 8px -2px color-mix(in oklab, var(--color-primary) 55%, transparent);
+  transition: background-color .2s, color .2s, box-shadow .2s, transform .2s;
+}
 .code-copy:hover,
 .code-copy:focus-visible {
   @apply bg-primary text-dark;
+  box-shadow: 0 0 14px -2px var(--color-primary);
+  transform: translateY(-1px);
+}
+.code-copy:active {
+  transform: translateY(0);
 }
 .code-copy.is-done {
   @apply bg-primary border-primary text-dark;

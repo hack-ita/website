@@ -110,24 +110,26 @@
     </button>
     <aside class="lg:col-span-2 lg:relative fixed top-30 lg:top-0 right-0 left-0 translate-x-[100vw] lg:translate-x-0 transition-transform sideBar z-39">
       <div class="sticky top-34">
+      {{- /* The panel is as tall as its content, up to 85vh (80vh on desktop): a short table of contents leaves
+             no empty gap, a long one scrolls inside the panel. */}}
       <div
-        class="bg-light-bg dark:bg-accent rounded-md border border-dark/20 dark:border-light/20 border-l-4 border-l-primary shadow-xl p-5 text-dark dark:text-light h-[85vh] lg:h-[80vh] {{ if eq .Section "articoli" }}toc-with-ad{{ end }} flex flex-col pt-10 lg:pt-5"
+        class="bg-light-bg dark:bg-accent rounded-md border border-dark/20 dark:border-light/20 border-l-4 border-l-primary shadow-xl p-5 text-dark dark:text-light max-h-[85vh] lg:max-h-[80vh] flex flex-col gap-4 pt-10 lg:pt-5"
         aria-label="Table of Contents">
-        <h2 class="text-primary mb-3 hero-heading">Indice</h2>
-        <div class="overflow-y-scroll grow min-h-0">
+        {{- /* tablets and laptops (no free column on the left): the ad opens the panel, so it is seen first */}}
+        {{ if eq .Section "articoli" }}
+        <div class="ad-compact shrink-0">
+          {{ partial "components/ad-slot.html" (dict "variant" "compact") }}
+        </div>
+        {{ end }}
+        <h2 class="text-primary hero-heading shrink-0">Indice</h2>
+        <div class="overflow-y-auto min-h-0 shrink">
           {{ .TableOfContents }}
         </div>
         {{- /* the slot has the banner's own shape (3:1): the whole banner, nothing cut, nothing added */}}
-        <div class="relative aspect-[3/1] w-full shrink-0 mt-5">
+        <div class="relative aspect-[3/1] w-full shrink-0">
           {{ partial "components/shop-banner.html" (dict "class" "absolute inset-0 shop-banner--small" "shape" "riquadro" "where" "articolo-indice") }}
         </div>
       </div>
-      {{- /* laptops: no room on the left, so the ad sits under the table of contents */}}
-      {{ if eq .Section "articoli" }}
-      <div class="ad-compact mt-5">
-        {{ partial "components/ad-slot.html" (dict "variant" "compact") }}
-      </div>
-      {{ end }}
       </div>
     </aside>
 

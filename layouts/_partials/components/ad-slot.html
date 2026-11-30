@@ -48,19 +48,18 @@
 </aside>
 {{ else }}
 <aside data-pagefind-ignore aria-label="Spazio pubblicitario"
-  class="ad-slot rounded-md border border-primary bg-light-bg dark:bg-accent p-4 flex flex-col gap-3 relative overflow-hidden shadow-xl">
-  <span class="absolute top-0 left-0 h-1 w-full bg-primary" aria-hidden="true"></span>
-  <span class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+  class="ad-slot ad-slot--compact rounded-md border-2 border-primary p-4 flex flex-col gap-3 relative overflow-hidden text-light">
+  <span class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-light">
     <span class="ad-slot__dot size-2 rounded-full bg-primary" aria-hidden="true"></span>
     Opportunità pubblicitaria
   </span>
-  <p class="heading font-bold uppercase text-lg leading-tight text-dark dark:text-light">
+  <p class="heading font-bold uppercase text-xl leading-tight text-light">
     Vuoi far conoscere il tuo brand? <span class="text-primary">Mettilo in primo piano su HackITA.</span>
   </p>
   <a href="{{ $url | relURL }}"
-    class="ad-slot__cta block text-center rounded-md bg-primary px-3 py-2 font-bold uppercase text-sm text-light hover:bg-dark hover:text-primary dark:hover:bg-light transition-colors">
+    class="ad-slot__cta relative overflow-hidden block text-center rounded-md bg-primary px-3 py-2.5 font-bold uppercase text-sm text-light hover:-translate-y-0.5 transition-transform">
     Promuovi la tua attività &rarr;
   </a>
-  <a href="mailto:{{ $email }}" class="text-xs text-center text-dark/60 dark:text-light/60 hover:text-primary">{{ $email }}</a>
+  <a href="mailto:{{ $email }}" class="text-xs text-center text-light/70 hover:text-primary">{{ $email }}</a>
 </aside>
 {{ end }}

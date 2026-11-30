@@ -1130,3 +1130,15 @@ html.matrix .theme-switch button[aria-pressed="true"] {
   .ad-compact { display: block; }
   .toc-with-ad { height: calc(80vh - 12rem); }
 }
+
+/* Code blocks: faint dot grid behind the code (same motif as .bg-mask).
+   Dots take the code's own text colour at low opacity, so they adapt to every
+   theme, and sit on a 16px grid: they never compete with the text. */
+.code-window pre {
+  background-image: radial-gradient(circle at 8px 8px,
+    color-mix(in oklab, currentColor 16%, transparent) 0,
+    color-mix(in oklab, currentColor 16%, transparent) 1px,
+    transparent 1.5px);
+  background-size: 16px 16px;
+  background-attachment: local;
+}

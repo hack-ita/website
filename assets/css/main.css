@@ -1031,50 +1031,53 @@ pre.has-inline-copy {
 
 /* ===========================
    MATRIX THEME
-   html.dark.matrix: same dark layout, red accent swapped for Matrix green.
-   Only colour variables and a few hardcoded red shadows change, so no extra
-   weight for the other themes.
+   html.dark.matrix: same dark layout, red accent swapped for terminal green.
+   Palette from the "Nero e Verde (Matrix)" editor scheme:
+   text #00FF00, panels #0A1F0A, dim lines #008800, background #000000.
+   Only colour variables change, so no extra weight for the other themes.
 =========================== */
 html.matrix {
   --color-primary: #00ff00;
-  --color-accent: #000000;
-  --color-red-700: #008f11;
-  --color-red-800: #003b00;
+  --color-accent: #0a1f0a;
+  --color-red-700: #008800;
+  --color-red-800: #0a1f0a;
 }
 html.matrix body {
   background-color: #000;
 }
 html.matrix .bg-mask {
-  --dot-color: rgba(0, 255, 0, 0.16);
+  --dot-color: rgba(0, 136, 0, 0.35);
 }
 html.matrix ::selection {
   background: #00ff00;
   color: #000;
 }
+/* dim green for outlines, bright green stays for text */
+html.matrix .border-primary {
+  border-color: #008800;
+}
+html.matrix .bg-glass {
+  background-color: rgba(10, 31, 10, 0.55);
+}
 html.matrix .hn-input-orbit-red:focus-within,
 html.matrix #search-wrapper .hn-input-orbit:focus-within {
-  box-shadow: 0 0 0 2px rgba(0, 255, 0, 0.4), 0 0 22px rgba(0, 255, 0, 0.6);
+  box-shadow: 0 0 0 2px rgba(0, 136, 0, 0.6);
 }
 html.matrix .hn-btn-red {
   color: #000;
-  background: linear-gradient(135deg, #7dffa0, var(--color-primary), #008f11);
-  box-shadow: 0 14px 30px rgba(0, 255, 0, 0.35), 0 0 0 1px rgba(0, 40, 10, 0.95);
+  background: linear-gradient(135deg, #00ff00, #00cc00, #008800);
+  box-shadow: 0 0 0 1px #008800;
 }
-html.matrix h1,
+/* soft phosphor glow, only on headings */
 html.matrix .hero-heading.text-primary,
 html.matrix .heading-sm.text-primary {
-  text-shadow: 0 0 12px rgba(0, 255, 0, 0.35);
+  text-shadow: 0 0 6px rgba(0, 255, 0, 0.25);
 }
-
-/* Matrix glow: green text and borders shine like a phosphor terminal */
-html.matrix .text-primary {
-  text-shadow: 0 0 6px rgba(0, 255, 0, 0.65), 0 0 14px rgba(0, 255, 0, 0.3);
-}
-html.matrix .border-primary {
-  box-shadow: 0 0 10px rgba(0, 255, 0, 0.25), inset 0 0 6px rgba(0, 255, 0, 0.08);
-}
-html.matrix .bg-primary {
-  box-shadow: 0 0 16px rgba(0, 255, 0, 0.6);
+/* Matrix: tint the red artwork green with a GPU filter (no extra images to download) */
+html.matrix main img:not([alt*="QR"]):not([src*="qr"]),
+html.matrix .header-logo,
+html.matrix footer img {
+  filter: hue-rotate(120deg) saturate(0.9) brightness(0.9);
 }
 
 /* ===========================
@@ -1090,7 +1093,8 @@ html.matrix .bg-primary {
   box-shadow: 0 0 14px color-mix(in oklab, var(--color-primary) 45%, transparent);
 }
 html.matrix .theme-switch {
-  box-shadow: 0 0 18px rgba(0, 255, 0, 0.55), inset 0 0 8px rgba(0, 255, 0, 0.15);
+  border-color: #008800;
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.2);
 }
 .theme-switch button[aria-pressed="true"] {
   background: var(--color-primary);
@@ -1099,11 +1103,5 @@ html.matrix .theme-switch {
 }
 html.matrix .theme-switch button[aria-pressed="true"] {
   color: #000;
-  box-shadow: 0 0 14px rgba(0, 255, 0, 0.9);
-}
-/* Matrix: tint the red artwork green with a GPU filter (no extra images to download) */
-html.matrix main img:not([alt*="QR"]):not([src*="qr"]),
-html.matrix .header-logo,
-html.matrix footer img {
-  filter: hue-rotate(120deg) saturate(1.15);
+  box-shadow: none;
 }

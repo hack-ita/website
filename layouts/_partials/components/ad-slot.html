@@ -47,19 +47,20 @@
   </p>
 </aside>
 {{ else }}
-{{- /* slim strip: one single clickable block, text on the left and the red "Promuovi" tab joined to the right
-       edge (full height), so it reads as one piece. Short text on one line. */}}
-<a href="{{ $url | relURL }}" data-pagefind-ignore aria-label="Spazio pubblicitario: promuovi la tua attività su HackITA"
-  class="ad-strip group flex items-stretch rounded-md border-2 border-primary bg-dark overflow-hidden hover:shadow-[0_0_18px_-4px_var(--color-primary)] transition-shadow">
-  <span class="flex-1 min-w-0 px-3 py-2 flex flex-col justify-center">
-    <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-light/70">
-      <span class="ad-slot__dot size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
-      Spazio pubblicitario
-    </span>
-    <span class="text-sm font-bold uppercase leading-tight text-light">Il tuo brand <span class="text-primary">qui</span></span>
+{{- /* sponsor strip: white header band (label, black text) on top, black body with the red message and the red
+       "Promuovi" button below. The HackITA dot texture runs on all three surfaces, so they read as one card.
+       The whole card is one link. */}}
+<a href="{{ $url | relURL }}" data-pagefind-ignore aria-label="Spazio pubblicitario: il tuo brand qui, davanti a chi fa cybersecurity. Promuovi la tua attività"
+  class="ad-strip group block rounded-md border-2 border-primary overflow-hidden bg-dark hover:shadow-[0_0_18px_-4px_var(--color-primary)] transition-shadow">
+  <span class="ad-strip__band flex items-center gap-1.5 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-dark">
+    <span class="ad-slot__dot size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+    Spazio pubblicitario
   </span>
-  <span class="ad-shine relative overflow-hidden shrink-0 flex items-center gap-1 bg-primary text-dark px-4 text-xs font-bold uppercase whitespace-nowrap group-hover:bg-light transition-colors">
-    Promuovi <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+  <span class="ad-strip__body flex items-center justify-between gap-3 px-3 py-2.5">
+    <span class="text-sm font-bold uppercase leading-snug text-primary">Il tuo brand qui, davanti a chi fa cybersecurity</span>
+    <span class="ad-strip__btn ad-shine relative overflow-hidden shrink-0 rounded-md px-3 py-1.5 text-xs font-bold uppercase whitespace-nowrap text-dark transition-transform group-hover:-translate-y-0.5">
+      Promuovi &rarr;
+    </span>
   </span>
 </a>
 {{ end }}

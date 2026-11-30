@@ -1283,3 +1283,18 @@ html.matrix .header-logo {
 @media (prefers-reduced-motion: reduce) {
   .ad-shine::after { animation: none; }
 }
+/* sponsor strip surfaces, each with the same small dot texture as the site background */
+.ad-strip__band {
+  background-color: #fff;
+  background-image: radial-gradient(rgb(0 0 0 / 0.14) 1px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+.ad-strip__body {
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+.ad-strip__btn {
+  background-color: var(--color-primary);
+  background-image: radial-gradient(rgb(0 0 0 / 0.22) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+}

@@ -19,7 +19,7 @@
   class="ad-slot rounded-md border border-primary bg-light-bg dark:bg-accent p-5 flex flex-col gap-4 relative overflow-hidden shadow-xl">
   <span class="absolute top-0 left-0 h-1 w-full bg-primary" aria-hidden="true"></span>
 
-  <span class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+  <span class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-dark dark:text-light">
     <span class="ad-slot__dot size-2 rounded-full bg-primary" aria-hidden="true"></span>
     Opportunità pubblicitaria
   </span>
@@ -37,7 +37,7 @@
   </p>
 
   <a href="{{ $url | relURL }}"
-    class="ad-slot__cta block text-center rounded-md bg-primary px-3 py-3 font-bold uppercase text-sm text-light hover:bg-dark hover:text-primary dark:hover:bg-light transition-colors">
+    class="ad-slot__cta ad-cta-fx block text-center rounded-md bg-primary px-3 py-3 font-bold uppercase text-sm text-light">
     Promuovi la tua attività &rarr;
   </a>
 
@@ -52,14 +52,15 @@
 <aside data-pagefind-ignore aria-label="Spazio pubblicitario"
   class="ad-strip group bg-dark border-2 border-primary rounded-md px-3 py-2.5 flex items-center justify-between gap-3 relative text-primary">
   <div class="min-w-0">
-    <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-primary/80">
+    <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-light">
       <span class="ad-slot__dot size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
       Spazio pubblicitario
     </span>
-    <p class="text-sm font-bold uppercase leading-snug text-primary">Il tuo brand qui, davanti a chi fa cybersecurity</p>
+    <p class="text-sm font-bold uppercase leading-snug text-light">Il tuo brand qui, davanti a chi fa <span class="text-primary">cybersecurity</span></p>
   </div>
-  <a href="{{ $url | relURL }}" class="shrink-0 rounded-md border-2 border-primary bg-primary text-dark px-3 py-1.5 text-xs font-bold uppercase whitespace-nowrap group-hover:bg-dark group-hover:text-primary transition-colors after:absolute after:inset-0" aria-label="Promuovi la tua attività su HackITA">
+  <a href="{{ $url | relURL }}" class="ad-cta-fx shrink-0 rounded-md bg-primary text-dark px-3 py-1.5 text-xs font-bold uppercase whitespace-nowrap" aria-label="Promuovi la tua attività su HackITA">
     Promuovi &rarr;
   </a>
+  <a href="{{ $url | relURL }}" class="absolute inset-0" tabindex="-1" aria-hidden="true"></a>
 </aside>
 {{ end }}

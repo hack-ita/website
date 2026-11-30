@@ -1228,3 +1228,43 @@ html.matrix .header-logo {
   .about-visual, .about-visual::after { animation: none; }
   .about-visual::after { display: none; }
 }
+
+/* "Promuovi" buttons of the ad slot: soft pulse of the accent colour, a light
+   shine crossing it every few seconds, a small lift on hover. Stops with
+   reduced motion. */
+.ad-cta-fx {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+  animation: ad-cta-pulse 2.4s ease-out infinite;
+}
+.ad-cta-fx::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: -60%;
+  width: 40%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  animation: ad-cta-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.ad-cta-fx:hover,
+.ad-cta-fx:focus-visible,
+.group:hover .ad-cta-fx {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px -4px var(--color-primary);
+}
+@keyframes ad-cta-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 60%, transparent); }
+  70% { box-shadow: 0 0 0 10px color-mix(in oklab, var(--color-primary) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes ad-cta-shine {
+  0%, 55% { left: -60%; }
+  100% { left: 130%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad-cta-fx, .ad-cta-fx::after { animation: none; }
+}

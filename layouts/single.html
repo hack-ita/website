@@ -16,7 +16,7 @@
     </div>
   </div>
   {{ end }}
-  <div class="lg:p-5 grid grid-cols-1 lg:grid-cols-6 gap-5 max-w-7xl mx-auto relative lg:static overflow-hidden lg:overflow-visible">
+  <div class="article-grid lg:p-5 grid grid-cols-1 lg:grid-cols-6 gap-5 max-w-7xl mx-auto relative lg:static overflow-hidden lg:overflow-visible">
 
     <!-- Blog Post Content -->
     <article {{ if eq .Section "articoli" }}data-pagefind-body{{ end }} class="lg:col-span-4 bg-light-bg dark:bg-accent rounded-md border border-dark/20 dark:border-light/20 border-l-4 border-l-primary p-5">
@@ -133,6 +133,16 @@
       </div>
       </div>
     </aside>
+
+    {{- /* laptops 1280-1679px: the layout widens into three columns and the ad gets its own column on the
+           left (placed first visually with CSS order, last in the HTML so the article is read first) */}}
+    {{ if eq .Section "articoli" }}
+    <div class="ad-left">
+      <div class="sticky top-34">
+        {{ partial "components/ad-slot.html" (dict "variant" "rail") }}
+      </div>
+    </div>
+    {{ end }}
 
   </div>
 </section>

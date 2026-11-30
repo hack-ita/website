@@ -1137,13 +1137,34 @@ html.matrix .theme-switch button[aria-pressed="true"] {
 @media (prefers-reduced-motion: reduce) {
   .ad-slot__dot { animation: none; }
 }
-/* tablets and laptops (768-1679px): no free column on the left, a slim
+/* tablets and small laptops (768-1279px): no room for a left column, a slim
    sponsor strip closes the table-of-contents panel */
 .ad-compact {
   display: none;
 }
-@media (min-width: 48rem) and (max-width: 104.99rem) {
+@media (min-width: 48rem) and (max-width: 79.99rem) {
   .ad-compact { display: block; }
+}
+
+/* laptops 1280-1679px: three columns (ad | article | table of contents).
+   The grid grows past 80rem to make room for the ad, the article keeps about
+   the same width as before. Above 1680px the ad sits in the free gutter. */
+.ad-left {
+  display: none;
+}
+@media (min-width: 80rem) and (max-width: 104.99rem) {
+  .article-grid:has(.ad-left) {
+    max-width: 90rem;
+    grid-template-columns: 12rem minmax(0, 1fr) 22rem;
+  }
+  .article-grid:has(.ad-left) > article,
+  .article-grid:has(.ad-left) > aside {
+    grid-column: auto;
+  }
+  .ad-left {
+    display: block;
+    order: -1;
+  }
 }
 
 /* Code blocks: faint dot grid behind the code (same motif as .bg-mask).

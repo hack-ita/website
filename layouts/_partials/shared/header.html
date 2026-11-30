@@ -3,9 +3,10 @@
     <div class="flex items-center justify-between gap-3">
       
       <!-- Logo -->
-      <div class="grow">
-        <a href="{{ site.BaseURL }}" aria-label="{{ site.Title }} homepage">
-          {{ partial "components/image.html" (dict "src" site.Params.header.logo "alt" site.Title "class" "h-25 header-logo transition-all" "highFetchPrio" "true") }}
+      <div class="grow shrink-0">
+        <a href="{{ site.BaseURL }}" aria-label="{{ site.Title }} homepage" class="inline-block shrink-0">
+          {{- /* square logo: fixed square box + object-contain, so a crowded phone header can never squash it */}}
+          {{ partial "components/image.html" (dict "src" site.Params.header.logo "alt" site.Title "class" "size-14 sm:size-25 max-w-none object-contain header-logo transition-all" "highFetchPrio" "true") }}
         </a>
       </div>
 

@@ -49,7 +49,10 @@
 {{ end }}
 
 {{/* Favicon */}}
-<link rel="shortcut icon" href="{{ "favicon_u.jpg" | relURL }}" type="image/jpeg">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="48x48">
+<link rel="icon" href="{{ "favicon-32.png" | relURL }}" type="image/png" sizes="32x32">
+<link rel="icon" href="{{ "favicon-192.png" | relURL }}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" sizes="180x180">
 
 {{/* RSS Integeration */}}
 {{ with .OutputFormats.Get "rss" }}

@@ -1132,13 +1132,19 @@ html.matrix .theme-switch button[aria-pressed="true"] {
 @media (prefers-reduced-motion: reduce) {
   .ad-slot__dot { animation: none; }
 }
-/* laptops (1024-1679px): no free column on the left, the ad goes under the
-   table of contents, which gets shorter to make room for it */
+/* tablets and laptops (768-1679px): no free column on the left, the ad goes
+   under the table of contents, which gets shorter to make room for it */
 .ad-compact {
   display: none;
 }
-@media (min-width: 64rem) and (max-width: 104.99rem) {
+@media (min-width: 48rem) and (max-width: 104.99rem) {
   .ad-compact { display: block; }
+}
+/* tablets: the table of contents is the slide-in panel, the ad sits under it */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .toc-with-ad { height: calc(85vh - 14rem); }
+}
+@media (min-width: 64rem) and (max-width: 104.99rem) {
   .toc-with-ad { height: calc(80vh - 12rem); }
 }
 
@@ -1152,4 +1158,8 @@ html.matrix .theme-switch button[aria-pressed="true"] {
     transparent 1.5px);
   background-size: 16px 16px;
   background-attachment: local;
+}
+/* phones: the header is crowded (logo, language, theme, menu) -> flag only, so the logo keeps its square shape */
+@media (max-width: 39.99rem) {
+  .lang-switcher .lang-name { display: none; }
 }

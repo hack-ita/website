@@ -1053,7 +1053,7 @@ pre.has-inline-copy {
    Only colour variables change, so no extra weight for the other themes.
 =========================== */
 html.matrix {
-  --color-primary: #00ff00;
+  --color-primary: #3fd23f;
   --color-accent: #000000;
   --color-red-700: #008800;
   --color-red-800: #0a1f0a;
@@ -1065,7 +1065,7 @@ html.matrix .bg-mask {
   --dot-color: rgba(0, 136, 0, 0.35);
 }
 html.matrix ::selection {
-  background: #00ff00;
+  background: #3fd23f;
   color: #000;
 }
 /* dim green for outlines, bright green stays for text */
@@ -1079,7 +1079,7 @@ html.matrix .bg-glass {
 html.matrix .prose strong,
 html.matrix .prose b,
 html.matrix article strong {
-  color: #00ff00;
+  color: #3fd23f;
 }
 html.matrix .hn-input-orbit-red:focus-within,
 html.matrix #search-wrapper .hn-input-orbit:focus-within {
@@ -1087,13 +1087,13 @@ html.matrix #search-wrapper .hn-input-orbit:focus-within {
 }
 html.matrix .hn-btn-red {
   color: #000;
-  background: linear-gradient(135deg, #00ff00, #00cc00, #008800);
+  background: linear-gradient(135deg, #3fd23f, #00cc00, #008800);
   box-shadow: 0 0 0 1px #008800;
 }
 /* soft phosphor glow, only on headings */
 html.matrix .hero-heading.text-primary,
 html.matrix .heading-sm.text-primary {
-  text-shadow: 0 0 6px rgba(0, 255, 0, 0.25);
+  text-shadow: 0 0 6px rgba(63, 210, 63, 0.25);
 }
 /* Matrix: tint the red artwork green with a GPU filter (no extra images to download) */
 html.matrix main img:not([alt*="QR"]):not([src*="qr"]),
@@ -1116,7 +1116,7 @@ html.matrix footer img {
 }
 html.matrix .theme-switch {
   border-color: #008800;
-  box-shadow: 0 0 8px rgba(0, 255, 0, 0.2);
+  box-shadow: 0 0 8px rgba(63, 210, 63, 0.2);
 }
 .theme-switch button[aria-pressed="true"] {
   background: var(--color-primary);
@@ -1193,7 +1193,7 @@ html.matrix .theme-switch button[aria-pressed="true"] {
   filter: brightness(1.3) drop-shadow(0 0 4px rgba(253, 0, 1, 0.8)) drop-shadow(0 0 12px rgba(253, 0, 1, 0.4));
 }
 html.matrix .header-logo {
-  filter: hue-rotate(120deg) brightness(1.4) drop-shadow(0 0 4px rgba(0, 255, 0, 0.7)) drop-shadow(0 0 12px rgba(0, 255, 0, 0.3));
+  filter: hue-rotate(120deg) brightness(1.4) drop-shadow(0 0 4px rgba(63, 210, 63, 0.7)) drop-shadow(0 0 12px rgba(63, 210, 63, 0.3));
 }
 
 
@@ -1298,31 +1298,53 @@ html.matrix .header-logo {
 
 /* ===========================
    MATRIX CODE BLOCKS
-   black terminal with dots, every token in one intense phosphor green
-   (comments a darker green), like a black/green editor scheme.
-   The language badge becomes white with black text and a black outline.
+   black terminal with green dots; tokens in two colours like an editor:
+   keys / keywords / names in terminal green, values and strings in white,
+   numbers in light green, comments in dark green.
+   Header bar white with a black-on-green language badge and a green-on-black
+   copy button.
 =========================== */
 html.matrix .code-window pre,
 html.matrix .highlight pre {
   background-color: #000 !important;
-  color: #4af626 !important;
-  background-image: radial-gradient(circle at 8px 8px, rgb(74 246 38 / 0.16) 0, rgb(74 246 38 / 0.16) 1px, transparent 1.5px);
+  color: #e8e8e8 !important;
+  background-image: radial-gradient(circle at 8px 8px, rgb(63 210 63 / 0.16) 0, rgb(63 210 63 / 0.16) 1px, transparent 1.5px);
   background-size: 16px 16px;
 }
-html.matrix .code-window pre *,
-html.matrix .code-window pre code {
-  color: #4af626 !important;
+html.matrix .code-window pre :is(span, code) {
+  color: #e8e8e8 !important;
+}
+html.matrix .code-window pre :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt, .na, .nb, .nc, .nf, .nn, .nv, .nx, .bp, .ow) {
+  color: #3fd23f !important;
+}
+html.matrix .code-window pre :is(.m, .mb, .mf, .mh, .mi, .il, .mo) {
+  color: #8fe88f !important;
+}
+html.matrix .code-window pre :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
+  color: #ffffff !important;
 }
 html.matrix .code-window pre :is(.c, .c1, .cm, .ch, .cs, .cp, .cpf) {
-  color: #2e9e2e !important;
+  color: #2a8f2a !important;
 }
 html.matrix .code-window pre ::selection {
-  background: #4af626;
+  background: #3fd23f;
   color: #000 !important;
 }
-html.matrix .code-lang {
+html.matrix .code-window > .header-glass {
   background: #fff;
   color: #000;
-  outline: 2px solid #000;
-  box-shadow: 0 0 0 3px #4af626;
+}
+html.matrix .code-lang {
+  background: #3fd23f;
+  color: #000;
+}
+html.matrix .code-copy {
+  background: #000;
+  color: #3fd23f;
+  border-color: #000;
+}
+html.matrix .code-copy:hover,
+html.matrix .code-copy:focus-visible {
+  background: #3fd23f;
+  color: #000;
 }

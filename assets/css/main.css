@@ -1268,3 +1268,18 @@ html.matrix .header-logo {
 @media (prefers-reduced-motion: reduce) {
   .ad-cta-fx, .ad-cta-fx::after { animation: none; }
 }
+/* shine only (no pulse halo): for the red tab of the sponsor strip */
+.ad-shine::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: -60%;
+  width: 40%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  animation: ad-cta-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad-shine::after { animation: none; }
+}

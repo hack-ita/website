@@ -47,20 +47,19 @@
   </p>
 </aside>
 {{ else }}
-{{- /* slim strip, black with red text and border like the "Non sono un robot" check: one label line + one action line,
-       short enough to leave the table of contents its space, coloured enough to be noticed */}}
-<aside data-pagefind-ignore aria-label="Spazio pubblicitario"
-  class="ad-strip group bg-dark border-2 border-primary rounded-md px-3 py-2.5 flex items-center justify-between gap-3 relative text-primary">
-  <div class="min-w-0">
-    <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-light">
+{{- /* slim strip: one single clickable block, text on the left and the red "Promuovi" tab joined to the right
+       edge (full height), so it reads as one piece. Short text on one line. */}}
+<a href="{{ $url | relURL }}" data-pagefind-ignore aria-label="Spazio pubblicitario: promuovi la tua attività su HackITA"
+  class="ad-strip group flex items-stretch rounded-md border-2 border-primary bg-dark overflow-hidden hover:shadow-[0_0_18px_-4px_var(--color-primary)] transition-shadow">
+  <span class="flex-1 min-w-0 px-3 py-2 flex flex-col justify-center">
+    <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-light/70">
       <span class="ad-slot__dot size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
       Spazio pubblicitario
     </span>
-    <p class="text-sm font-bold uppercase leading-snug text-light">Il tuo brand qui, davanti a chi fa <span class="text-primary">cybersecurity</span></p>
-  </div>
-  <a href="{{ $url | relURL }}" class="ad-cta-fx shrink-0 rounded-md bg-primary text-dark px-3 py-1.5 text-xs font-bold uppercase whitespace-nowrap" aria-label="Promuovi la tua attività su HackITA">
-    Promuovi &rarr;
-  </a>
-  <a href="{{ $url | relURL }}" class="absolute inset-0" tabindex="-1" aria-hidden="true"></a>
-</aside>
+    <span class="text-sm font-bold uppercase leading-tight text-light">Il tuo brand <span class="text-primary">qui</span></span>
+  </span>
+  <span class="ad-shine relative overflow-hidden shrink-0 flex items-center gap-1 bg-primary text-dark px-4 text-xs font-bold uppercase whitespace-nowrap group-hover:bg-light transition-colors">
+    Promuovi <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+  </span>
+</a>
 {{ end }}

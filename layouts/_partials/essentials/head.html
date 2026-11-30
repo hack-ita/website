@@ -2,6 +2,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
+<script>try{var t=localStorage.getItem("theme"),c=document.documentElement.classList;if(t==="light")c.toggle("dark",false);else if(t==="matrix")c.add("dark","matrix")}catch(e){}</script>
 {{/* Tag and subcategory pages are noindex; the 8 categories, each with its own page and description
      (content/categories/<name>/_index.md), are indexable hubs. */}}
 {{ $hub := and (eq .Kind "term") (eq .Data.Plural "categories") .File }}

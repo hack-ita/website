@@ -111,27 +111,34 @@ const initCritical = () => {
     log("Menu initialized");
   }
 
-  // THEME TOGGLE
+  // THEME TOGGLE (light / dark / matrix)
   safe(() => {
-    const selector = $("#theme-selector");
-    if (!selector) return;
+    const buttons = $$("[data-theme-btn]");
+    if (!buttons.length) return;
 
     const html = document.documentElement;
     const STORAGE_KEY = "theme";
+    const THEMES = ["light", "dark", "matrix"];
 
     const applyTheme = (theme) => {
-      html.classList.toggle("dark", theme === "dark");
-      sessionStorage.setItem(STORAGE_KEY, theme);
+      if (!THEMES.includes(theme)) theme = "dark";
+      html.classList.toggle("dark", theme !== "light");
+      html.classList.toggle("matrix", theme === "matrix");
+      buttons.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.themeBtn === theme)),
+      );
+      try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
     };
 
-    const savedTheme = sessionStorage.getItem(STORAGE_KEY) || "dark";
+    let saved = "dark";
+    try { saved = localStorage.getItem(STORAGE_KEY) || "dark"; } catch (e) {}
+    applyTheme(saved);
 
-    applyTheme(savedTheme);
-    selector.value = savedTheme;
-
-    selector.addEventListener("change", (e) => applyTheme(e.target.value), {
-      passive: true,
-    });
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => applyTheme(b.dataset.themeBtn), {
+        passive: true,
+      }),
+    );
   }, "Theme");
 
   // HEADER SCROLL (throttled)

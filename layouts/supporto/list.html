@@ -4,40 +4,48 @@
 {{ partial "shared/hero.html" (dict "title" .Title "description" .Description "page" .) }}
 {{/* /hero */}}
 
-{{/* content */}}
-<section class="py-10 px-5 bg-light light-mask" aria-labelledby="crypto-donations">
+{{/* ================= DONAZIONI ================= */}}
+<section class="py-16 px-5 bg-mask" aria-labelledby="crypto-donations">
   <div class="max-w-7xl mx-auto">
 
     <!-- Section header -->
-    <header class="mb-10">
-      <h2 id="crypto-donations" class="uppercase">
-        Donazioni in crypto
+    <header class="mb-6 flex items-center gap-3 sm:gap-4">
+      <span class="font-mono font-bold text-sm text-primary whitespace-nowrap" aria-hidden="true">// 01</span>
+      <h2 id="crypto-donations" class="font-heading font-bold uppercase text-2xl sm:text-3xl tracking-wide text-dark dark:text-light whitespace-nowrap">
+        Supporta HackITA
       </h2>
+      <span class="flex-1 h-px bg-linear-to-r from-primary to-primary/10" aria-hidden="true"></span>
     </header>
 
-    <!-- Wallets -->
-    <ul class="rounded-md p-3 lg:p-10 shadow-xl border border-dark/10 bg-light-bg grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <p class="text-dark/80 dark:text-light/80 max-w-3xl text-pretty mb-10">
+      Le donazioni vengono usate per acquistare macchine vulnerabili, provare PoC su CVE reali,
+      mantenere attivi i lab e continuare a pubblicare nuovi contenuti tecnici su HackITA.
+      <span class="text-primary font-bold">Tutto resta gratuito, sempre.</span>
+    </p>
 
-      <p class="text-dark lg:col-span-3 max-w-3xl text-pretty">
-        Le donazioni vengono usate per acquistare macchine vulnerabili, provare PoC su CVE reali,
-        mantenere attivi i lab e continuare a pubblicare nuovi contenuti tecnici su HackIta.
-      </p>
+    <!-- Wallets -->
+    <ul class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
       <!-- BTC -->
       <li>
-        <article class="rounded-md p-3 lg:p-5 flex flex-col gap-5 relative bg-black overflow-hidden h-full">
-          <span class="size-30 rotate-30 bg-[#1c1c1c] absolute -right-10 -top-5"></span>
+        <article class="h-full rounded-md p-5 lg:p-6 flex flex-col gap-5 relative bg-accent border border-primary/40 hover:border-primary hover:shadow-[0_0_30px_-10px_var(--color-primary)] transition-all overflow-hidden">
+          <span class="absolute top-0 left-0 h-1 w-full bg-linear-to-r from-primary to-transparent" aria-hidden="true"></span>
 
-          <header class="relative text-center">
-            <span class="text-light/70 text-sm uppercase">Wallet</span>
-            <h3 class="text-primary hero-heading uppercase">Bitcoin (BTC)</h3>
+          <header class="relative flex items-center justify-between">
+            <div>
+              <span class="font-mono text-xs uppercase text-light/60">Wallet</span>
+              <h3 class="text-primary hero-heading uppercase">Bitcoin</h3>
+            </div>
+            <span class="font-mono text-xs uppercase px-3 py-1 rounded-full border border-primary text-primary">BTC</span>
           </header>
 
-          {{ partial "components/qr.html" (dict
-            "currency" "btc"
-            "address" "bc1pdmfsepjye2x9e9t77ga737puf4j2d9v56z6wk9jvcg38498xqx0qcl6r9e"
-            "class" "mx-auto size-40"
-          ) }}
+          <div class="mx-auto p-3 bg-light rounded-md">
+            {{ partial "components/qr.html" (dict
+              "currency" "btc"
+              "address" "bc1pdmfsepjye2x9e9t77ga737puf4j2d9v56z6wk9jvcg38498xqx0qcl6r9e"
+              "class" "size-40"
+            ) }}
+          </div>
 
           <address class="not-italic relative">
             <input
@@ -46,37 +54,42 @@
               value="bc1pdmfsepjye2x9e9t77ga737puf4j2d9v56z6wk9jvcg38498xqx0qcl6r9e"
               readonly
               onclick="this.select()"
-              class="p-2 rounded-md bg-light-bg shadow-inner border border-dashed focus:outline-none cursor-pointer w-full"
+              class="p-2 rounded-md bg-dark text-light/80 font-mono text-xs border border-dashed border-primary/50 focus:outline-none focus:border-primary cursor-pointer w-full"
               aria-label="Bitcoin wallet address">
           </address>
 
           <button
             type="button"
             data-copy-target="btcAddress"
-            class="w-full rounded-md bg-light hover:shadow transition-shadow py-2 uppercase cursor-pointer">
-            Copia
+            class="mt-auto w-full rounded-md border border-primary text-primary font-bold hover:bg-primary hover:text-light transition-colors py-2 uppercase cursor-pointer">
+            Copia indirizzo
           </button>
         </article>
       </li>
 
       <!-- PayPal -->
       <li>
-        <article class="rounded-md p-3 lg:p-5 flex flex-col gap-5 relative bg-black overflow-hidden h-full">
-          <span class="size-30 rotate-30 bg-[#1c1c1c] absolute -right-10 -top-5"></span>
+        <article class="h-full rounded-md p-5 lg:p-6 flex flex-col gap-5 relative bg-accent border-2 border-primary shadow-[0_0_40px_-12px_var(--color-primary)] overflow-hidden">
+          <span class="absolute top-0 left-0 h-1 w-full bg-primary" aria-hidden="true"></span>
 
-          <header class="relative text-center">
-            <span class="text-light/70 text-sm uppercase">Donazione</span>
-            <h3 class="text-primary hero-heading uppercase">PayPal</h3>
+          <header class="relative flex items-center justify-between">
+            <div>
+              <span class="font-mono text-xs uppercase text-light/60">Donazione</span>
+              <h3 class="text-primary hero-heading uppercase">PayPal</h3>
+            </div>
+            <span class="font-mono text-xs uppercase px-3 py-1 rounded-full bg-primary text-light">Più veloce</span>
           </header>
 
-          {{ partial "components/qr.html" (dict
-            "currency" "link"
-            "address" "https://www.paypal.com/paypalme/Hackita"
-            "alt" "QR code per donare a HackITA con PayPal"
-            "class" "mx-auto size-40"
-          ) }}
+          <div class="mx-auto p-3 bg-light rounded-md">
+            {{ partial "components/qr.html" (dict
+              "currency" "link"
+              "address" "https://www.paypal.com/paypalme/Hackita"
+              "alt" "QR code per donare a HackITA con PayPal"
+              "class" "size-40"
+            ) }}
+          </div>
 
-          <p class="relative p-2 rounded-md bg-light-bg shadow-inner border border-dashed text-dark text-center w-full">
+          <p class="relative p-2 rounded-md bg-dark text-light/80 font-mono text-xs border border-dashed border-primary/50 text-center w-full">
             paypal.me/Hackita
           </p>
 
@@ -84,7 +97,7 @@
             href="https://www.paypal.com/paypalme/Hackita"
             target="_blank"
             rel="noopener"
-            class="w-full rounded-md bg-light hover:shadow transition-shadow py-2 uppercase cursor-pointer text-center text-dark mt-auto">
+            class="mt-auto w-full rounded-md bg-primary text-light font-bold hover:bg-light hover:text-primary transition-colors py-2 uppercase cursor-pointer text-center">
             Dona con PayPal
           </a>
         </article>
@@ -92,19 +105,24 @@
 
       <!-- XMR -->
       <li>
-        <article class="rounded-md p-3 lg:p-5 flex flex-col gap-5 relative bg-black overflow-hidden h-full">
-          <span class="size-30 rotate-30 bg-[#1c1c1c] absolute -right-10 -top-5"></span>
+        <article class="h-full rounded-md p-5 lg:p-6 flex flex-col gap-5 relative bg-accent border border-primary/40 hover:border-primary hover:shadow-[0_0_30px_-10px_var(--color-primary)] transition-all overflow-hidden">
+          <span class="absolute top-0 left-0 h-1 w-full bg-linear-to-r from-primary to-transparent" aria-hidden="true"></span>
 
-          <header class="relative text-center">
-            <span class="text-light/70 text-sm uppercase">Wallet</span>
-            <h3 class="text-primary hero-heading uppercase">Monero (XMR)</h3>
+          <header class="relative flex items-center justify-between">
+            <div>
+              <span class="font-mono text-xs uppercase text-light/60">Wallet</span>
+              <h3 class="text-primary hero-heading uppercase">Monero</h3>
+            </div>
+            <span class="font-mono text-xs uppercase px-3 py-1 rounded-full border border-primary text-primary">XMR</span>
           </header>
 
-          {{ partial "components/qr.html" (dict
-            "currency" "xmr"
-            "address" "48j1LhT6QQGRCFTwJSTnDz1V3twpAvg6mjL5WYSqV5v5R7EgK8u1tKTMx7XvHTgd2dGNxkruaAxbFeZcVmEtjik3HnSWhPN"
-            "class" "mx-auto size-40"
-          ) }}
+          <div class="mx-auto p-3 bg-light rounded-md">
+            {{ partial "components/qr.html" (dict
+              "currency" "xmr"
+              "address" "48j1LhT6QQGRCFTwJSTnDz1V3twpAvg6mjL5WYSqV5v5R7EgK8u1tKTMx7XvHTgd2dGNxkruaAxbFeZcVmEtjik3HnSWhPN"
+              "class" "size-40"
+            ) }}
+          </div>
 
           <address class="not-italic relative">
             <input
@@ -113,98 +131,137 @@
               value="48j1LhT6QQGRCFTwJSTnDz1V3twpAvg6mjL5WYSqV5v5R7EgK8u1tKTMx7XvHTgd2dGNxkruaAxbFeZcVmEtjik3HnSWhPN"
               readonly
               onclick="this.select()"
-              class="p-2 rounded-md bg-light-bg shadow-inner border border-dashed focus:outline-none cursor-pointer w-full"
+              class="p-2 rounded-md bg-dark text-light/80 font-mono text-xs border border-dashed border-primary/50 focus:outline-none focus:border-primary cursor-pointer w-full"
               aria-label="Monero wallet address">
           </address>
 
           <button
             type="button"
             data-copy-target="xmrAddress"
-            class="w-full rounded-md bg-light hover:shadow transition-shadow py-2 uppercase cursor-pointer">
-            Copia
+            class="mt-auto w-full rounded-md border border-primary text-primary font-bold hover:bg-primary hover:text-light transition-colors py-2 uppercase cursor-pointer">
+            Copia indirizzo
           </button>
         </article>
       </li>
 
     </ul>
-
-    <!-- Impact section -->
-    <section class="p-3 lg:p-10 shadow bg-light-bg mt-10 rounded-md" aria-labelledby="donation-impact">
-
-      <header class="mb-10">
-        <h2 id="donation-impact" class="uppercase">
-          Cosa rende possibile
-        </h2>
-      </header>
-
-      <ul class="grid lg:grid-cols-2 gap-5">
-
-        <!-- Main explanation -->
-        <li>
-          <article class="h-full rounded-md p-3 lg:p-5 border-2 bg-dark border-dark flex flex-col gap-5">
-            <h3 class="text-light heading-sm">
-              Spingere HackIta oltre il “semplice blog”
-            </h3>
-            <p class="text-light">
-              Ogni donazione non è una mancia, ma un modo concreto per trasformare HackIta
-              in una piattaforma di formazione offensiva.
-            </p>
-            <ul class="text-light flex flex-col gap-3 list-disc list-inside">
-              <li>Comprare macchine vulnerabili e scenari Active Directory.</li>
-              <li>Testare exploit reali su CVE moderne e scrivere PoC chiari.</li>
-              <li>Produrre walkthrough OSCP-style senza fuffa.</li>
-              <li>Creare cheat sheet, script e mini-tool pronti all’uso.</li>
-              <li>Mantenere il progetto indipendente e senza sponsor spazzatura.</li>
-            </ul>
-          </article>
-        </li>
-
-        <!-- Roadmap -->
-        <li>
-          <article class="h-full rounded-md p-3 lg:p-5 bg-light border-2 border-dark flex flex-col gap-5">
-            {{ with where .Site.RegularPages "Section" "articoli" }}
-            <h3 class="text-primary hero-heading">{{ . | len }}+</h3>
-            {{ end }}
-            <p class="text-dark uppercase">Articoli in roadmap</p>
-            <div class="flex flex-wrap gap-3 items-center">
-              <span class="uppercase py-1 px-3 text-sm bg-primary rounded-full text-light">walkthrough</span>
-              <span class="uppercase py-1 px-3 text-sm bg-dark rounded-full text-light">cve & exploit</span>
-            </div>
-          </article>
-        </li>
-
-        <!-- Labs -->
-        <li>
-          <article class="h-full rounded-md p-3 lg:p-5 bg-light border-2 border-dark flex flex-col gap-5">
-            <h3 class="text-primary hero-heading">24/7</h3>
-            <p class="text-dark uppercase">Lab & test continui</p>
-            <div class="flex flex-wrap gap-3 items-center">
-              <span class="uppercase py-1 px-3 text-sm bg-primary rounded-full text-light">oscp / osce3</span>
-              <span class="uppercase py-1 px-3 text-sm bg-dark rounded-full text-light">red team</span>
-            </div>
-          </article>
-        </li>
-
-        <!-- Content pillars -->
-        <li>
-          <article class="h-full rounded-md p-3 lg:p-5 bg-light border-2 border-dark flex flex-col gap-5">
-            <h3 class="text-primary hero-heading">8</h3>
-            <p class="text-dark uppercase">Pilastri di contenuti</p>
-            <div class="flex flex-wrap gap-3 items-center">
-              <span class="uppercase py-1 px-3 text-sm bg-primary rounded-full text-light">linux</span>
-              <span class="uppercase py-1 px-3 text-sm bg-dark rounded-full text-light">windows</span>
-              <span class="uppercase py-1 px-3 text-sm bg-primary rounded-full text-light">web hacking</span>
-              <span class="uppercase py-1 px-3 text-sm bg-dark rounded-full text-light">tools</span>
-            </div>
-          </article>
-        </li>
-
-      </ul>
-    </section>
-
   </div>
 </section>
-{{/* /content */}}
 
+{{/* ================= IMPATTO ================= */}}
+<section class="py-16 px-5" aria-labelledby="donation-impact">
+  <div class="max-w-7xl mx-auto">
+
+    <header class="mb-10 flex items-center gap-3 sm:gap-4">
+      <span class="font-mono font-bold text-sm text-primary whitespace-nowrap" aria-hidden="true">// 02</span>
+      <h2 id="donation-impact" class="font-heading font-bold uppercase text-2xl sm:text-3xl tracking-wide text-dark dark:text-light whitespace-nowrap">
+        Cosa rende possibile
+      </h2>
+      <span class="flex-1 h-px bg-linear-to-r from-primary to-primary/10" aria-hidden="true"></span>
+    </header>
+
+    <div class="grid lg:grid-cols-5 gap-5">
+
+      <!-- Main explanation -->
+      <article class="lg:col-span-2 rounded-md p-5 lg:p-8 bg-linear-to-br from-primary/30 to-accent border border-primary flex flex-col gap-5">
+        <span class="font-mono text-sm text-light/70">$ cat mission.txt</span>
+        <h3 class="text-light hero-heading uppercase">
+          Spingere HackITA oltre il “semplice blog”
+        </h3>
+        <p class="text-light/90">
+          Ogni donazione non è una mancia, ma un modo concreto per trasformare HackITA
+          in una piattaforma di formazione offensiva.
+        </p>
+        <ul class="text-light flex flex-col gap-3">
+          <li class="flex gap-3"><span class="text-primary font-mono font-bold" aria-hidden="true">&gt;</span>Comprare macchine vulnerabili e scenari Active Directory.</li>
+          <li class="flex gap-3"><span class="text-primary font-mono font-bold" aria-hidden="true">&gt;</span>Testare exploit reali su CVE moderne e scrivere PoC chiari.</li>
+          <li class="flex gap-3"><span class="text-primary font-mono font-bold" aria-hidden="true">&gt;</span>Produrre walkthrough OSCP-style senza fuffa.</li>
+          <li class="flex gap-3"><span class="text-primary font-mono font-bold" aria-hidden="true">&gt;</span>Creare cheat sheet, script e mini-tool pronti all’uso.</li>
+          <li class="flex gap-3"><span class="text-primary font-mono font-bold" aria-hidden="true">&gt;</span>Mantenere il progetto indipendente e senza sponsor spazzatura.</li>
+        </ul>
+      </article>
+
+      <!-- Stats -->
+      <div class="lg:col-span-3 grid sm:grid-cols-3 lg:grid-cols-1 gap-5">
+
+        <!-- Roadmap -->
+        <article class="rounded-md p-5 bg-accent border border-primary/40 hover:border-primary transition-colors flex flex-col lg:flex-row lg:items-center gap-5">
+          <h3 class="text-primary font-heading font-bold text-5xl leading-none lg:w-40 shrink-0">595+</h3>
+          <div class="flex flex-col gap-3">
+            <p class="text-light uppercase font-bold">Articoli in roadmap</p>
+            <div class="flex flex-wrap gap-2 items-center">
+              <span class="uppercase py-1 px-3 text-xs rounded-full border border-primary text-primary">walkthrough</span>
+              <span class="uppercase py-1 px-3 text-xs rounded-full border border-light/30 text-light/80">cve &amp; exploit</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Labs -->
+        <article class="rounded-md p-5 bg-accent border border-primary/40 hover:border-primary transition-colors flex flex-col lg:flex-row lg:items-center gap-5">
+          <h3 class="text-primary font-heading font-bold text-5xl leading-none lg:w-40 shrink-0">24/7</h3>
+          <div class="flex flex-col gap-3">
+            <p class="text-light uppercase font-bold">Lab &amp; test continui</p>
+            <div class="flex flex-wrap gap-2 items-center">
+              <span class="uppercase py-1 px-3 text-xs rounded-full border border-primary text-primary">oscp / osce3</span>
+              <span class="uppercase py-1 px-3 text-xs rounded-full border border-light/30 text-light/80">red team</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Content pillars -->
+        <article class="rounded-md p-5 bg-accent border border-primary/40 hover:border-primary transition-colors flex flex-col lg:flex-row lg:items-center gap-5">
+          <h3 class="text-primary font-heading font-bold text-5xl leading-none lg:w-40 shrink-0">8</h3>
+          <div class="flex flex-col gap-3">
+            <p class="text-light uppercase font-bold">Pilastri di contenuti</p>
+            <div class="flex flex-wrap gap-2 items-center">
+              <span class="uppercase py-1 px-3 text-xs rounded-full border border-primary text-primary">linux</span>
+              <span class="uppercase py-1 px-3 text-xs rounded-full border border-light/30 text-light/80">windows</span>
+              <span class="uppercase py-1 px-3 text-xs rounded-full border border-primary text-primary">web hacking</span>
+              <span class="uppercase py-1 px-3 text-xs rounded-full border border-light/30 text-light/80">tools</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ================= ALTRI MODI ================= */}}
+<section class="pb-16 px-5" aria-labelledby="other-ways">
+  <div class="max-w-7xl mx-auto">
+
+    <header class="mb-10 flex items-center gap-3 sm:gap-4">
+      <span class="font-mono font-bold text-sm text-primary whitespace-nowrap" aria-hidden="true">// 03</span>
+      <h2 id="other-ways" class="font-heading font-bold uppercase text-2xl sm:text-3xl tracking-wide text-dark dark:text-light whitespace-nowrap">
+        Non puoi donare?
+      </h2>
+      <span class="flex-1 h-px bg-linear-to-r from-primary to-primary/10" aria-hidden="true"></span>
+    </header>
+
+    <ul class="grid sm:grid-cols-3 gap-5">
+      <li class="rounded-md p-5 bg-accent border border-light/10 flex flex-col gap-3">
+        <span class="font-mono text-primary font-bold">01</span>
+        <h3 class="heading-sm text-light">Condividi un articolo</h3>
+        <p class="text-light/70 text-sm">Manda una guida a chi studia per OSCP o fa pentest. È il modo più semplice per far crescere il progetto.</p>
+      </li>
+      <li class="rounded-md p-5 bg-accent border border-light/10 flex flex-col gap-3">
+        <span class="font-mono text-primary font-bold">02</span>
+        <h3 class="heading-sm text-light">Segnala un errore</h3>
+        <p class="text-light/70 text-sm">Hai trovato un comando sbagliato o una tecnica superata? Scrivici: ogni correzione migliora le guide per tutti.</p>
+      </li>
+      <li class="rounded-md p-5 bg-accent border border-light/10 flex flex-col gap-3">
+        <span class="font-mono text-primary font-bold">03</span>
+        <h3 class="heading-sm text-light">Proponi un argomento</h3>
+        <p class="text-light/70 text-sm">Un tool, una CVE o una macchina che vorresti vedere spiegata? Mandaci la tua richiesta.</p>
+      </li>
+    </ul>
+
+    <div class="mt-10 flex flex-wrap justify-center gap-5">
+      {{ partial "components/button.html" (dict "primary" "true" "link" "true" "label" "Contattaci" "url" "/contatto/") }}
+      {{ partial "components/button.html" (dict "link" "true" "label" "Leggi gli articoli" "url" "/articoli/") }}
+    </div>
+  </div>
+</section>
 
 {{ end }}

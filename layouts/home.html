@@ -229,8 +229,11 @@
       </div>
 
       <!-- Image Column -->
-      <figure class="lg:w-1/2"  >
-        {{ partial "components/image.html" (dict "src" .image "alt" .Title "class" "lg:w-150 mx-auto") }}
+      <figure class="lg:w-1/2">
+        {{- /* about-visual: slow float, breathing red glow and a scan line, all CSS (no extra download) */}}
+        <div class="about-visual lg:w-150 mx-auto">
+          {{ partial "components/image.html" (dict "src" .image "alt" .Title "class" "w-full rounded-md") }}
+        </div>
       </figure>
 
     </div>

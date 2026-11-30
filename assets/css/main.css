@@ -1169,3 +1169,41 @@ html.matrix .header-logo {
   filter: hue-rotate(120deg) brightness(1.4) drop-shadow(0 0 4px rgba(0, 255, 0, 0.7)) drop-shadow(0 0 12px rgba(0, 255, 0, 0.3));
 }
 
+
+/* ===========================
+   HOME ABOUT VISUAL
+   slow float + breathing red glow + a scan line crossing the picture.
+   Transform/opacity only (cheap for the GPU); stops with reduced motion.
+=========================== */
+.about-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  animation: about-float 6s ease-in-out infinite, about-glow 4s ease-in-out infinite;
+}
+.about-visual::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 22%;
+  background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--color-primary) 22%, transparent) 70%, color-mix(in oklab, var(--color-primary) 55%, transparent) 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: about-scan 5s linear infinite;
+}
+@keyframes about-float {
+  50% { transform: translateY(-10px); }
+}
+@keyframes about-glow {
+  0%, 100% { box-shadow: 0 0 20px -6px color-mix(in oklab, var(--color-primary) 45%, transparent); }
+  50% { box-shadow: 0 0 46px -4px color-mix(in oklab, var(--color-primary) 75%, transparent); }
+}
+@keyframes about-scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(560%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-visual, .about-visual::after { animation: none; }
+  .about-visual::after { display: none; }
+}

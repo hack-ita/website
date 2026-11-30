@@ -47,17 +47,18 @@
   </p>
 </aside>
 {{ else }}
-{{- /* slim strip: one label line + one action line, low-key so it never competes with the table of contents */}}
+{{- /* slim strip in the brand red of the "Lascia un messaggio" panel: one label line + one action line,
+       short enough to leave the table of contents its space, coloured enough to be noticed */}}
 <aside data-pagefind-ignore aria-label="Spazio pubblicitario"
-  class="ad-strip group rounded-md border border-dark/15 dark:border-light/15 border-l-4 border-l-primary px-3 py-2 flex items-center justify-between gap-3 bg-dark/5 dark:bg-light/5 hover:border-primary transition-colors relative">
+  class="ad-strip group bg-primary red-mask rounded-md px-3 py-2.5 flex items-center justify-between gap-3 relative text-light">
   <div class="min-w-0">
-    <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-dark/60 dark:text-light/60">
-      <span class="ad-slot__dot size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+    <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-light/85">
+      <span class="ad-slot__dot size-1.5 rounded-full bg-light" aria-hidden="true"></span>
       Spazio pubblicitario
     </span>
-    <p class="text-sm font-bold text-dark dark:text-light leading-snug">Il tuo brand qui, davanti a chi fa cybersecurity</p>
+    <p class="text-sm font-bold leading-snug">Il tuo brand qui, davanti a chi fa cybersecurity</p>
   </div>
-  <a href="{{ $url | relURL }}" class="shrink-0 text-xs font-bold uppercase text-primary whitespace-nowrap after:absolute after:inset-0" aria-label="Promuovi la tua attività su HackITA">
+  <a href="{{ $url | relURL }}" class="shrink-0 rounded-md bg-dark text-primary px-3 py-1.5 text-xs font-bold uppercase whitespace-nowrap group-hover:bg-light transition-colors after:absolute after:inset-0" aria-label="Promuovi la tua attività su HackITA">
     Promuovi &rarr;
   </a>
 </aside>

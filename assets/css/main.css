@@ -1054,7 +1054,7 @@ pre.has-inline-copy {
 =========================== */
 html.matrix {
   --color-primary: #00ff00;
-  --color-accent: #0a1f0a;
+  --color-accent: #000000;
   --color-red-700: #008800;
   --color-red-800: #0a1f0a;
 }
@@ -1074,6 +1074,12 @@ html.matrix .border-primary {
 }
 html.matrix .bg-glass {
   background-color: rgba(10, 31, 10, 0.55);
+}
+/* article text: black page, bold words in terminal green (like the editor scheme) */
+html.matrix .prose strong,
+html.matrix .prose b,
+html.matrix article strong {
+  color: #00ff00;
 }
 html.matrix .hn-input-orbit-red:focus-within,
 html.matrix #search-wrapper .hn-input-orbit:focus-within {

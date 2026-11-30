@@ -1105,3 +1105,28 @@ html.matrix .theme-switch button[aria-pressed="true"] {
   color: #000;
   box-shadow: none;
 }
+
+/* ===========================
+   AD SLOT
+=========================== */
+.ad-slot {
+  box-shadow: 0 0 24px -10px var(--color-primary);
+}
+.ad-slot__dot {
+  animation: ad-pulse 1.6s ease-in-out infinite;
+}
+@keyframes ad-pulse {
+  50% { opacity: 0.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad-slot__dot { animation: none; }
+}
+/* laptops (1024-1679px): no free column on the left, the ad goes under the
+   table of contents, which gets shorter to make room for it */
+.ad-compact {
+  display: none;
+}
+@media (min-width: 64rem) and (max-width: 104.99rem) {
+  .ad-compact { display: block; }
+  .toc-with-ad { height: calc(80vh - 12rem); }
+}

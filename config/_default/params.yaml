@@ -33,3 +33,8 @@ social:
   instagram: ''
   twitter: ''
   linkedin: ''
+
+# Article ad slot (layouts/_partials/components/ad-slot.html): where "Promuovi la tua attività" points
+advertising:
+  url: /contatto/
+  email: info@hackita.it

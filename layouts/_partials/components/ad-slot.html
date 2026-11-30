@@ -1,0 +1,66 @@
+{{- /*
+  Advertising slot ("spazio pubblicitario in vendita") for article pages.
+
+  Params:
+    variant: "rail"    vertical card for the empty left column on wide screens
+             "compact" short card under the table of contents on laptops
+
+  Shown only from lg (1024px) up: on phones and tablets the article takes the
+  whole width and the card would push the content down.
+  Contact data comes from params.yaml (advertising.*), with safe defaults.
+*/ -}}
+{{- $variant := .variant | default "rail" -}}
+{{- $ad := site.Params.advertising | default dict -}}
+{{- $url := $ad.url | default "/contatto/" -}}
+{{- $email := $ad.email | default "info@hackita.it" -}}
+
+{{ if eq $variant "rail" }}
+<aside data-pagefind-ignore aria-label="Spazio pubblicitario"
+  class="ad-slot rounded-md border border-primary bg-light-bg dark:bg-accent p-5 flex flex-col gap-4 relative overflow-hidden shadow-xl">
+  <span class="absolute top-0 left-0 h-1 w-full bg-primary" aria-hidden="true"></span>
+
+  <span class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+    <span class="ad-slot__dot size-2 rounded-full bg-primary" aria-hidden="true"></span>
+    Opportunità pubblicitaria
+  </span>
+
+  <p class="heading font-bold uppercase text-[1.6rem] leading-[1.05] tracking-wide text-dark dark:text-light">
+    Vuoi far conoscere il tuo brand?
+  </p>
+  <p class="heading font-bold uppercase text-xl leading-[1.1] text-primary">
+    Mettilo in primo piano su HackITA.
+  </p>
+
+  <p class="text-sm text-dark/80 dark:text-light/80 text-pretty">
+    Promuovi la tua azienda, i tuoi prodotti o i tuoi servizi. Raggiungi una community
+    appassionata di tecnologia e cybersecurity.
+  </p>
+
+  <a href="{{ $url | relURL }}"
+    class="ad-slot__cta block text-center rounded-md bg-primary px-3 py-3 font-bold uppercase text-sm text-light hover:bg-dark hover:text-primary dark:hover:bg-light transition-colors">
+    Promuovi la tua attività &rarr;
+  </a>
+
+  <p class="text-xs text-dark/60 dark:text-light/60 text-center leading-relaxed">
+    Scopri le opportunità pubblicitarie<br>
+    <a href="mailto:{{ $email }}" class="text-primary hover:underline">{{ $email }}</a>
+  </p>
+</aside>
+{{ else }}
+<aside data-pagefind-ignore aria-label="Spazio pubblicitario"
+  class="ad-slot rounded-md border border-primary bg-light-bg dark:bg-accent p-4 flex flex-col gap-3 relative overflow-hidden shadow-xl">
+  <span class="absolute top-0 left-0 h-1 w-full bg-primary" aria-hidden="true"></span>
+  <span class="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+    <span class="ad-slot__dot size-2 rounded-full bg-primary" aria-hidden="true"></span>
+    Opportunità pubblicitaria
+  </span>
+  <p class="heading font-bold uppercase text-lg leading-tight text-dark dark:text-light">
+    Vuoi far conoscere il tuo brand? <span class="text-primary">Mettilo in primo piano su HackITA.</span>
+  </p>
+  <a href="{{ $url | relURL }}"
+    class="ad-slot__cta block text-center rounded-md bg-primary px-3 py-2 font-bold uppercase text-sm text-light hover:bg-dark hover:text-primary dark:hover:bg-light transition-colors">
+    Promuovi la tua attività &rarr;
+  </a>
+  <a href="mailto:{{ $email }}" class="text-xs text-center text-dark/60 dark:text-light/60 hover:text-primary">{{ $email }}</a>
+</aside>
+{{ end }}

@@ -115,20 +115,21 @@
       <div
         class="bg-light-bg dark:bg-accent rounded-md border border-dark/20 dark:border-light/20 border-l-4 border-l-primary shadow-xl p-5 text-dark dark:text-light max-h-[85vh] lg:max-h-[80vh] flex flex-col gap-4 pt-10 lg:pt-5"
         aria-label="Table of Contents">
-        {{- /* tablets and laptops (no free column on the left): the ad opens the panel, so it is seen first */}}
-        {{ if eq .Section "articoli" }}
-        <div class="ad-compact shrink-0">
-          {{ partial "components/ad-slot.html" (dict "variant" "compact") }}
-        </div>
-        {{ end }}
         <h2 class="text-primary hero-heading shrink-0">Indice</h2>
-        <div class="overflow-y-auto min-h-0 shrink">
+        <div class="overflow-y-auto min-h-0 shrink grow">
           {{ .TableOfContents }}
         </div>
         {{- /* the slot has the banner's own shape (3:1): the whole banner, nothing cut, nothing added */}}
         <div class="relative aspect-[3/1] w-full shrink-0">
           {{ partial "components/shop-banner.html" (dict "class" "absolute inset-0 shop-banner--small" "shape" "riquadro" "where" "articolo-indice") }}
         </div>
+        {{- /* tablets and laptops (no free column on the left): a slim sponsor strip closes the panel, so the
+               table of contents keeps the space and the offer is still seen */}}
+        {{ if eq .Section "articoli" }}
+        <div class="ad-compact shrink-0">
+          {{ partial "components/ad-slot.html" (dict "variant" "compact") }}
+        </div>
+        {{ end }}
       </div>
       </div>
     </aside>

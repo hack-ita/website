@@ -47,19 +47,18 @@
   </p>
 </aside>
 {{ else }}
+{{- /* slim strip: one label line + one action line, low-key so it never competes with the table of contents */}}
 <aside data-pagefind-ignore aria-label="Spazio pubblicitario"
-  class="ad-slot ad-slot--compact rounded-md border-2 border-primary p-4 flex flex-col gap-3 relative overflow-hidden text-light">
-  <span class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-light">
-    <span class="ad-slot__dot size-2 rounded-full bg-primary" aria-hidden="true"></span>
-    Opportunità pubblicitaria
-  </span>
-  <p class="heading font-bold uppercase text-xl leading-tight text-light">
-    Vuoi far conoscere il tuo brand? <span class="text-primary">Mettilo in primo piano su HackITA.</span>
-  </p>
-  <a href="{{ $url | relURL }}"
-    class="ad-slot__cta relative overflow-hidden block text-center rounded-md bg-primary px-3 py-2.5 font-bold uppercase text-sm text-light hover:-translate-y-0.5 transition-transform">
-    Promuovi la tua attività &rarr;
+  class="ad-strip group rounded-md border border-dark/15 dark:border-light/15 border-l-4 border-l-primary px-3 py-2 flex items-center justify-between gap-3 bg-dark/5 dark:bg-light/5 hover:border-primary transition-colors relative">
+  <div class="min-w-0">
+    <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-dark/60 dark:text-light/60">
+      <span class="ad-slot__dot size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+      Spazio pubblicitario
+    </span>
+    <p class="text-sm font-bold text-dark dark:text-light leading-snug">Il tuo brand qui, davanti a chi fa cybersecurity</p>
+  </div>
+  <a href="{{ $url | relURL }}" class="shrink-0 text-xs font-bold uppercase text-primary whitespace-nowrap after:absolute after:inset-0" aria-label="Promuovi la tua attività su HackITA">
+    Promuovi &rarr;
   </a>
-  <a href="mailto:{{ $email }}" class="text-xs text-center text-light/70 hover:text-primary">{{ $email }}</a>
 </aside>
 {{ end }}

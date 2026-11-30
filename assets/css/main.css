@@ -1137,8 +1137,8 @@ html.matrix .theme-switch button[aria-pressed="true"] {
 @media (prefers-reduced-motion: reduce) {
   .ad-slot__dot { animation: none; }
 }
-/* tablets and laptops (768-1679px): no free column on the left, the ad opens
-   the table-of-contents panel */
+/* tablets and laptops (768-1679px): no free column on the left, a slim
+   sponsor strip closes the table-of-contents panel */
 .ad-compact {
   display: none;
 }
@@ -1168,29 +1168,4 @@ html.matrix .theme-switch button[aria-pressed="true"] {
 html.matrix .header-logo {
   filter: hue-rotate(120deg) brightness(1.4) drop-shadow(0 0 4px rgba(0, 255, 0, 0.7)) drop-shadow(0 0 12px rgba(0, 255, 0, 0.3));
 }
-/* compact ad (inside the table-of-contents panel): red-tinted dark card with a
-   glow and a shine crossing the button, same language as "Sostieni HackITA",
-   so it does not read as just another grey box. Dark card in every theme. */
-.ad-slot--compact {
-  background:
-    radial-gradient(circle at 90% 10%, color-mix(in oklab, var(--color-primary) 40%, transparent), transparent 60%),
-    linear-gradient(135deg, color-mix(in oklab, var(--color-primary) 30%, #000) 0%, #000 70%);
-  box-shadow: 0 0 22px -4px color-mix(in oklab, var(--color-primary) 70%, transparent);
-}
-.ad-slot--compact .ad-slot__cta {
-  animation: support-pulse 2.4s ease-out infinite;
-}
-.ad-slot--compact .ad-slot__cta::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  left: -50%;
-  width: 33%;
-  transform: skewX(-20deg);
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
-  animation: support-shine 3.2s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ad-slot--compact .ad-slot__cta,
-  .ad-slot--compact .ad-slot__cta::after { animation: none; }
-}
+

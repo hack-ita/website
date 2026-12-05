@@ -2,10 +2,13 @@
   - articles: list of pages to render
   - heading: optional heading text (if empty, no heading wrapper is rendered)
   - imageHeight: image height class, default "h-60"
+  - imageWidth: optional; resizes the card images to fit this many pixels (the home page uses it: the source images
+    are ~1500 px wide for cards shown ~400 px wide). Left out elsewhere so article builds do not process ~560 images.
 */}}
 {{ $articles := .articles }}
 {{ $heading := .heading | default "" }}
 {{ $imageHeight := "aspect-video" }}
+{{ $imageWidth := .imageWidth | default 0 }}
 
 {{ if $heading }}
 <section class="bg-mask py-10 px-5">
@@ -42,7 +45,7 @@
             <a href="{{ .RelPermalink }}" class="block">
               <article class="flex flex-col items-stretch group h-full">
                 <div class="overflow-hidden">
-                  {{ partial "components/image.html" (dict "src" .Params.image "alt" .Title "class" (printf "%s w-full object-cover group-hover:scale-115 transition-transform duration-500" $imageHeight)) }}
+                  {{ partial "components/image.html" (dict "src" .Params.image "alt" .Title "class" (printf "%s w-full object-cover group-hover:scale-115 transition-transform duration-500" $imageHeight) "width" $imageWidth "height" $imageWidth) }}
                 </div>
                 <div class="row-span-2 flex flex-col bg-glass p-3 lg:p-5">
                   <div class="flex flex-wrap gap-3 mb-3 lg:mb-5">
@@ -113,7 +116,7 @@
         <a href="{{ .RelPermalink }}" class="block">
           <article class="flex flex-col items-stretch group h-full">
             <div class="overflow-hidden">
-              {{ partial "components/image.html" (dict "src" .Params.image "alt" .Title "class" (printf "%s w-full object-cover object-top group-hover:scale-115 transition-transform duration-500" $imageHeight)) }}
+              {{ partial "components/image.html" (dict "src" .Params.image "alt" .Title "class" (printf "%s w-full object-cover object-top group-hover:scale-115 transition-transform duration-500" $imageHeight) "width" $imageWidth "height" $imageWidth) }}
             </div>
             <div class="row-span-2 flex flex-col gap-y-3 lg:gap-y-5 bg-glass p-3 lg:p-5">
               <div class="flex flex-wrap gap-3 mb-3 lg:mb-5">

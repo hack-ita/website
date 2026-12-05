@@ -1,5 +1,17 @@
-import fetch from "node-fetch";
-import { XMLParser } from "fast-xml-parser";
+// Submits every URL of the sitemap to IndexNow.
+// Uses Node's built-in fetch: the previous imports ("node-fetch", "fast-xml-parser")
+// were not declared in package.json, so the function could not load.
+
+const BATCH_SIZE = 10000; // IndexNow accepts up to 10,000 URLs per request
+
+/** Reads the <loc> values of a sitemap (our own Hugo output: one URL per <loc>). */
+export function sitemapUrls(xml) {
+  const urls = [];
+  for (const match of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) {
+    urls.push(match[1].replace(/&amp;/g, "&"));
+  }
+  return urls;
+}
 
 export async function handler() {
   const INDEXNOW_KEY = process.env.INDEXNOW_API_KEY;
@@ -19,14 +31,8 @@ export async function handler() {
       throw new Error("Failed to fetch sitemap");
     }
 
-    const sitemapXML = await sitemapRes.text();
-
-    // 2. Parse sitemap XML
-    const parser = new XMLParser();
-    const parsed = parser.parse(sitemapXML);
-
-    const urls =
-      parsed.urlset?.url?.map((u) => u.loc).filter(Boolean) || [];
+    // 2. Read the URLs
+    const urls = sitemapUrls(await sitemapRes.text());
 
     if (urls.length === 0) {
       return {
@@ -35,31 +41,24 @@ export async function handler() {
       };
     }
 
-    // 3. Split into batches of 10,000
-    const batches = [];
-    for (let i = 0; i < urls.length; i += 10000) {
-      batches.push(urls.slice(i, i + 10000));
-    }
-
-    // 4. Submit each batch
-    for (const batch of batches) {
-      const payload = {
-        host: new URL(batch[0]).host,
-        key: INDEXNOW_KEY,
-        urlList: batch,
-      };
-
+    // 3. Submit in batches
+    for (let i = 0; i < urls.length; i += BATCH_SIZE) {
+      const batch = urls.slice(i, i + BATCH_SIZE);
       const res = await fetch("https://api.indexnow.org/indexnow", {
         method: "POST",
         headers: {
           "Content-Type": "application/json; charset=utf-8",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          host: new URL(batch[0]).host,
+          key: INDEXNOW_KEY,
+          urlList: batch,
+        }),
       });
 
       if (!res.ok) {
         const text = await res.text();
-        throw new Error(`IndexNow error: ${res.status} ${text}`);
+        throw new Error(`IndexNow error: ${res.status} ${text.slice(0, 300)}`);
       }
     }
 
@@ -68,9 +67,10 @@ export async function handler() {
       body: `IndexNow submitted ${urls.length} URLs successfully`,
     };
   } catch (err) {
+    console.error("indexNow:", err.message);
     return {
       statusCode: 500,
-      body: err.message,
+      body: "IndexNow submission failed",
     };
   }
 }

@@ -1247,7 +1247,8 @@ const initDeferred = () => {
             const res = await fetch("/.netlify/functions/subscribe", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ email }),
+              // "company" is the hidden honeypot field: empty for people, filled by bots.
+              body: JSON.stringify({ email, company: form.elements.company?.value || "" }),
             });
 
             if (res.ok) {

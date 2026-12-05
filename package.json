@@ -17,8 +17,6 @@
   },
   "dependencies": {
     "@netlify/functions": "^5.1.2",
-    "fs": "^0.0.1-security",
-    "path": "^0.12.7",
     "tinacms": "^3.14.1"
   }
 }

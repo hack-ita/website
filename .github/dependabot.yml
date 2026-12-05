@@ -1,0 +1,26 @@
+# Dependency updates as pull requests, once a month. Nothing merges by itself: every merge to
+# main is a production deploy on Netlify, so a person reviews the PR and its CI result first.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    # Skip releases younger than a week: hijacked packages are usually caught within days.
+    cooldown:
+      default-days: 7
+    groups:
+      # Minor and patch updates arrive together in one PR; major updates get a PR each.
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]

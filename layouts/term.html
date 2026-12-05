@@ -97,7 +97,7 @@
               data-tags=""
             {{ end }}
           >
-            <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}" class="absolute inset-0"></a>
+            <a href="{{ .RelPermalink }}" aria-label="{{ .Title }}" class="absolute inset-0 z-10"></a>
             <figure class="lg:col-span-2">
               {{ partial "components/image.html" (dict "src" .Params.image "alt" .Title "class" "w-full aspect-video object-cover rounded-md") }}
             </figure>

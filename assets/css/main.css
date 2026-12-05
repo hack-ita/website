@@ -1348,3 +1348,21 @@ html.matrix .code-copy:focus-visible {
   background: #00c02a;
   color: #000;
 }
+
+/* Light theme: the pale grey panels (article, table of contents, ad, forms)
+   become white with the HackITA dot texture, so they never look flat. */
+html:not(.dark) .bg-light-bg {
+  background-color: #fff;
+  background-image: radial-gradient(circle at 8px 8px, rgb(0 0 0 / 0.12) 0, rgb(0 0 0 / 0.12) 0.8px, transparent 1.3px);
+  background-size: 16px 16px;
+}
+/* light and dark themes: code area pure white with dots (Matrix has its own black terminal) */
+html:not(.matrix) .code-window pre,
+html:not(.matrix) .highlight pre {
+  background-color: #fff !important;
+}
+html:not(.dark) .code-window > .header-glass {
+  background-color: #fff;
+  background-image: radial-gradient(rgb(0 0 0 / 0.14) 1px, transparent 1.2px);
+  background-size: 8px 8px;
+}

@@ -11,7 +11,7 @@
           {{ range $i, $p := first 5 (where (where .Site.RegularPages "Section" "articoli") "Params.image" "!=" nil) }}
           <div class="swiper-slide">
             <div class="lg:size-full relative">
-              <a href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}" class="absolute inset-0"></a>
+              <a href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}" class="absolute inset-0 z-10"></a>
               {{- /* only the first slide is on the first screen: loaded at once; the others when they are about to show */ -}}
               {{ partial "components/image.html" (dict "src" $p.Params.image "alt" $p.Title "class" "lg:size-full object-cover hover:scale-115 duration-300 transition-transform" "highFetchPrio" (eq $i 0)) }}
             </div>

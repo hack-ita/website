@@ -77,5 +77,24 @@
 {{/* Per-language SEO localizer for GTranslate sub-domains */}}
 {{ partial "seo/localize.html" . }}
 
-{{/* Google Analytics 4 — renders only when services.googleAnalytics.ID is set */}}
+{{/* Google Analytics 4 — renders only when services.googleAnalytics.ID is set.
+     Consent Mode v2: analytics cookies stay off until the visitor accepts them in the
+     cookie banner (shared/cookie-banner.html, localStorage "cookieConsent" = "1").
+     Before that, GA4 receives only cookieless pings. Ads storage is never granted. */}}
+{{ with site.Config.Services.GoogleAnalytics.ID }}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var granted = false;
+    try { granted = localStorage.getItem('cookieConsent') === '1'; } catch (e) {}
+    gtag('consent', 'default', {
+      analytics_storage: granted ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+  })();
+</script>
+{{ end }}
 {{ template "_internal/google_analytics.html" . }}

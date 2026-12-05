@@ -1247,14 +1247,18 @@ const initDeferred = () => {
             const res = await fetch("/.netlify/functions/subscribe", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ email }),
+              // "company" is the hidden honeypot field: empty for people, filled by bots.
+              body: JSON.stringify({ email, company: form.elements.company?.value || "" }),
             });
 
             if (res.ok) {
               form.reset();
               notify("🎉 Sei iscritto alla newsletter!", "success");
             } else {
-              notify("❌ Errore durante l'iscrizione.", "error");
+              notify(
+                res.status === 400 ? "❌ Indirizzo email non valido." : "❌ Errore durante l'iscrizione.",
+                "error",
+              );
             }
           } catch (e) {
             error("Newsletter failed:", e);

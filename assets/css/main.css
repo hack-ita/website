@@ -1367,23 +1367,40 @@ html:not(.dark) .code-window > .header-glass {
   background-size: 8px 8px;
 }
 
-/* Light theme: the table-of-contents panel is brand red with the dot texture
-   (like the "Lascia un messaggio" panel), white text, black on hover. */
+/* Light theme: the table-of-contents panel is near-black with a faint dot
+   texture: it stands apart from the white page, red title, white entries,
+   red on hover / current section. */
 html:not(.dark) [aria-label="Table of Contents"] {
-  background-color: var(--color-primary);
-  background-image: radial-gradient(circle at 8px 8px, rgb(0 0 0 / 0.22) 0, rgb(0 0 0 / 0.22) 0.9px, transparent 1.4px);
+  background-color: #141414;
+  background-image: radial-gradient(circle at 8px 8px, rgb(255 255 255 / 0.08) 0, rgb(255 255 255 / 0.08) 0.9px, transparent 1.4px);
   background-size: 16px 16px;
-  border-color: var(--color-primary);
-  border-left-color: #000;
+  border-color: #141414;
+  border-left-color: var(--color-primary);
   color: #fff;
 }
 html:not(.dark) [aria-label="Table of Contents"] h2 {
-  color: #fff;
+  color: var(--color-primary);
 }
 html:not(.dark) [aria-label="Table of Contents"] #TableOfContents a {
   color: #fff;
 }
 html:not(.dark) [aria-label="Table of Contents"] #TableOfContents a:hover,
 html:not(.dark) [aria-label="Table of Contents"] #TableOfContents a.active {
-  color: #000;
+  color: var(--color-primary);
+}
+
+/* Light theme code blocks: red dotted header bar over the white code area,
+   white language badge with red text, black copy button. */
+html:not(.dark) .code-window > .header-glass {
+  background-color: var(--color-primary);
+  background-image: radial-gradient(rgb(0 0 0 / 0.2) 1px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+html:not(.dark) .code-lang {
+  background: #fff;
+  color: var(--color-primary);
+}
+html:not(.dark) .code-copy {
+  border-color: #000;
+  box-shadow: none;
 }

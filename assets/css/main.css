@@ -1366,3 +1366,24 @@ html:not(.dark) .code-window > .header-glass {
   background-image: radial-gradient(rgb(0 0 0 / 0.14) 1px, transparent 1.2px);
   background-size: 8px 8px;
 }
+
+/* Light theme: the table-of-contents panel is brand red with the dot texture
+   (like the "Lascia un messaggio" panel), white text, black on hover. */
+html:not(.dark) [aria-label="Table of Contents"] {
+  background-color: var(--color-primary);
+  background-image: radial-gradient(circle at 8px 8px, rgb(0 0 0 / 0.22) 0, rgb(0 0 0 / 0.22) 0.9px, transparent 1.4px);
+  background-size: 16px 16px;
+  border-color: var(--color-primary);
+  border-left-color: #000;
+  color: #fff;
+}
+html:not(.dark) [aria-label="Table of Contents"] h2 {
+  color: #fff;
+}
+html:not(.dark) [aria-label="Table of Contents"] #TableOfContents a {
+  color: #fff;
+}
+html:not(.dark) [aria-label="Table of Contents"] #TableOfContents a:hover,
+html:not(.dark) [aria-label="Table of Contents"] #TableOfContents a.active {
+  color: #000;
+}

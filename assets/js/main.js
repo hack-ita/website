@@ -1255,7 +1255,10 @@ const initDeferred = () => {
               form.reset();
               notify("🎉 Sei iscritto alla newsletter!", "success");
             } else {
-              notify("❌ Errore durante l'iscrizione.", "error");
+              notify(
+                res.status === 400 ? "❌ Indirizzo email non valido." : "❌ Errore durante l'iscrizione.",
+                "error",
+              );
             }
           } catch (e) {
             error("Newsletter failed:", e);

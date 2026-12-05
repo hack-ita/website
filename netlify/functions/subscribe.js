@@ -64,8 +64,9 @@ export async function handler(event) {
       const detail = await response.text().catch(() => "");
       console.error(`subscribe: MailerLite answered ${response.status}: ${detail.slice(0, 300)}`);
       // 422 = MailerLite rejected the address itself; anything else is our problem.
+      // A different message from our own check, so a test can tell the two apart.
       return response.status === 422
-        ? json(400, { error: "Invalid email" })
+        ? json(400, { error: "Email rejected" })
         : json(502, { error: "Subscription failed" });
     }
 

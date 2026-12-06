@@ -12,6 +12,8 @@
     "url": "{{ . | absURL }}"
   },
   {{ end }}
-  "sameAs": []
+  {{- $same := slice -}}
+  {{- range $k, $v := site.Params.social -}}{{- with $v -}}{{- $same = $same | append . -}}{{- end -}}{{- end }}
+  "sameAs": {{ $same | jsonify | safeJS }}
 }
 </script>

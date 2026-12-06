@@ -13,7 +13,7 @@
             <div class="lg:size-full relative">
               <a href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}" class="absolute inset-0 z-10"></a>
               {{- /* only the first slide is on the first screen: loaded at once; the others when they are about to show */ -}}
-              {{ partial "components/image.html" (dict "src" $p.Params.image "alt" $p.Title "class" "lg:size-full object-cover hover:scale-115 duration-300 transition-transform" "highFetchPrio" (eq $i 0)) }}
+              {{ partial "components/image.html" (dict "src" $p.Params.image "alt" $p.Title "class" "lg:size-full object-cover hover:scale-115 duration-300 transition-transform" "highFetchPrio" (eq $i 0) "width" 1200 "height" 1200) }}
             </div>
           </div>
           {{ end }}
@@ -81,7 +81,8 @@
           {{ partial "components/image.html" (dict 
               "src" .Params.image 
               "alt" .Title 
-              "class" "aspect-video w-full object-cover rounded-t-md group-hover:scale-115 transition-transform duration-500") }}
+              "class" "aspect-video w-full object-cover rounded-t-md group-hover:scale-115 transition-transform duration-500"
+              "width" 800 "height" 800) }}
         </div>
   
         <!-- Category Info -->
@@ -158,7 +159,7 @@
     {{ range after 5 (where (where .Site.RegularPages "Section" "articoli") "Params.image" "!=" nil) | first 1 }}
     <a href="{{ .RelPermalink }}" class="hidden lg:grid grid-cols-2 gap-5 group" >
       <div class="size-full overflow-hidden">
-        {{ partial "components/image.html" (dict "src" .Params.image "alt" .Title "class" "group-hover:scale-115 transition-transform duration-500 aspect-video w-full object-cover object-top") }}
+        {{ partial "components/image.html" (dict "src" .Params.image "alt" .Title "class" "group-hover:scale-115 transition-transform duration-500 aspect-video w-full object-cover object-top" "width" 800 "height" 800) }}
       </div>
       <article class="flex flex-col gap-y-5">
         <div class="flex flex-wrap gap-5">
@@ -193,7 +194,7 @@
     </a>
     {{ end }}
 
-    {{ partial "shared/article-carousel.html" (dict "articles" (after 6 (where (where .Site.RegularPages "Section" "articoli") "Params.image" "!=" nil) | first 10) "imageHeight" "h-70") }}
+    {{ partial "shared/article-carousel.html" (dict "articles" (after 6 (where (where .Site.RegularPages "Section" "articoli") "Params.image" "!=" nil) | first 10) "imageHeight" "h-70" "imageWidth" 800) }}
     
     {{- /* wide version from tablet up, 3:1 version on phones (the wide one would be too small to read);
            both lazy, so the hidden one is never downloaded */}}
@@ -232,7 +233,7 @@
       <figure class="lg:w-1/2">
         {{- /* about-visual: slow float, breathing red glow and a scan line, all CSS (no extra download) */}}
         <div class="about-visual lg:w-150 mx-auto">
-          {{ partial "components/image.html" (dict "src" .image "alt" .Title "class" "w-full rounded-md") }}
+          {{ partial "components/image.html" (dict "src" .image "alt" .Title "class" "w-full rounded-md" "width" 1200 "height" 1200) }}
         </div>
       </figure>
 

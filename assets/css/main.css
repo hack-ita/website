@@ -1095,11 +1095,7 @@ html.matrix .hero-heading.text-primary,
 html.matrix .heading-sm.text-primary {
   text-shadow: 0 0 6px rgba(0, 192, 42, 0.25);
 }
-/* Matrix: tint the red article artwork green with a GPU filter (no extra images to download).
-   The logo is not tinted: it keeps the brand red in every theme. */
-html.matrix main img:not([alt*="QR"]):not([src*="qr"]) {
-  filter: hue-rotate(120deg) saturate(0.9) brightness(0.9);
-}
+/* Images (articles, home, categories, logo) keep their original red and black colours in every theme. */
 
 /* ===========================
    THEME SWITCH

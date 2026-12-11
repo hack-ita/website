@@ -1228,6 +1228,31 @@ html.matrix .theme-switch button[aria-pressed="true"] {
   .about-visual::after { display: none; }
 }
 
+/* Glitch on the about image (Mr. Robot style), continuous, CSS only.
+   A black layer covers the <img>; a red-only and a cyan-only copy of the same picture, blended with "screen",
+   rebuild it exactly and drift apart by a few pixels (colour split). Two copies cut into thin strips jump
+   sideways now and then; scan lines and a faint terminal on top. With reduced motion the layers are not
+   drawn at all and the plain image shows. */
+.about-visual::after { z-index: 2; } /* keep the existing red scan line above the glitch */
+.about-glitch { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; background: #000; isolation: isolate; pointer-events: none; }
+.about-glitch__ch, .about-glitch__sl { position: absolute; inset: 0; background: var(--glitch-img) center / cover no-repeat; }
+.about-glitch__ch { mix-blend-mode: screen; background-blend-mode: multiply; animation-iteration-count: infinite; animation-timing-function: steps(1); }
+.about-glitch__r { background-color: #f00; animation-name: about-glitch-r; animation-duration: 1.3s; }
+.about-glitch__c { background-color: #0ff; animation-name: about-glitch-c; animation-duration: 1.5s; }
+.about-glitch__sl { z-index: 2; opacity: 0; filter: brightness(1.4) contrast(1.2) saturate(1.2); animation: 2.4s steps(1) infinite; }
+.about-glitch__s1 { animation-name: about-glitch-s1; }
+.about-glitch__s2 { animation-name: about-glitch-s2; animation-duration: 3.3s; filter: brightness(1.4) hue-rotate(160deg); mix-blend-mode: screen; }
+.about-glitch__code { position: absolute; left: 4%; top: 20%; z-index: 3; margin: 0; font: 600 clamp(7px, 1vw, 11px)/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #fff; opacity: .14; white-space: pre; animation: about-glitch-code 2.1s steps(1) infinite; }
+.about-glitch__scan { position: absolute; inset: 0; z-index: 4; background: repeating-linear-gradient(0deg, rgb(0 0 0 / .24) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / .55)); }
+@keyframes about-glitch-r { 0% { transform: translateX(-2px); } 15% { transform: translateX(2px); } 30% { transform: translateX(-4px); } 45% { transform: translateX(1px); } 60% { transform: translateX(-2px); } 75% { transform: translateX(3px); } 90% { transform: none; } }
+@keyframes about-glitch-c { 0% { transform: translateX(2px); } 15% { transform: translateX(-2px); } 30% { transform: translateX(4px); } 45% { transform: translateX(-1px); } 60% { transform: translateX(2px); } 75% { transform: translateX(-3px); } 90% { transform: none; } }
+@keyframes about-glitch-s1 { 0%, 10%, 35%, 45%, 70%, 80%, 100% { opacity: 0; } 3% { opacity: .9; clip-path: inset(40% 0 56% 0); transform: translateX(7%); } 7% { opacity: .9; clip-path: inset(46% 0 51% 0); transform: translateX(-5%); } 38% { opacity: .9; clip-path: inset(72% 0 24% 0); transform: translateX(-8%); } 73% { opacity: .9; clip-path: inset(15% 0 82% 0); transform: translateX(6%); } }
+@keyframes about-glitch-s2 { 0%, 8%, 50%, 58%, 100% { opacity: 0; } 3% { opacity: .75; clip-path: inset(24% 0 73% 0); transform: translateX(-9%); } 53% { opacity: .75; clip-path: inset(58% 0 39% 0); transform: translateX(7%); } }
+@keyframes about-glitch-code { 0% { opacity: .14; transform: none; } 25% { opacity: .26; transform: translateX(3px); } 40% { opacity: .1; transform: none; } 70% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) {
+  .about-glitch { display: none; }
+}
+
 /* "Promuovi" buttons of the ad slot: soft pulse of the accent colour, a light
    shine crossing it every few seconds, a small lift on hover. Stops with
    reduced motion. */
@@ -1400,3 +1425,26 @@ html:not(.dark) .code-copy {
   border-color: #000;
   box-shadow: none;
 }
+
+/* ===========================
+   Sponsor page (/sponsor/)
+=========================== */
+.sponsor-hero-glow { background: radial-gradient(ellipse 60% 70% at 85% 10%, color-mix(in oklab, var(--color-primary) 22%, transparent), transparent 60%); }
+.sponsor-cursor { display: inline-block; width: 8px; height: 15px; margin-left: 4px; vertical-align: -2px; background: var(--color-primary); animation: sponsor-blink 1s steps(1) infinite; }
+@keyframes sponsor-blink { 50% { opacity: 0; } }
+.sponsor-term { background: #050505; border: 1px solid #2a2a2a; border-radius: .75rem; overflow: hidden; box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--color-primary) 55%, transparent); font: 14px/1.75 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.sponsor-term__bar { display: flex; gap: 7px; align-items: center; padding: 11px 14px; background: #111; border-bottom: 1px solid #222; }
+.sponsor-term__bar i { width: 11px; height: 11px; border-radius: 50%; background: #333; }
+.sponsor-term__bar i:first-child { background: var(--color-primary); }
+.sponsor-term__bar span { margin-left: auto; color: #777; font-size: 12px; }
+.sponsor-term pre, .sponsor-term pre *, .sponsor-prompt, .about-glitch__code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace !important; font-variant-ligatures: none; }
+.sponsor-term pre { margin: 0; padding: 18px 20px 22px; white-space: pre-wrap; color: #d6d6d6; background: transparent; }
+.sponsor-term b { color: var(--color-primary); }
+.sponsor-term em { color: #6d6d6d; font-style: normal; }
+.sponsor-term s { color: #35c46b; text-decoration: none; }
+.sponsor-big { font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; line-height: 1.05; font-size: clamp(1.9rem, 3vw, 2.6rem); }
+.sponsor-format__n { position: absolute; right: 16px; top: 10px; font: 800 46px/1 var(--font-heading); color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--color-primary) 35%, transparent); transition: -webkit-text-stroke-color .25s; }
+.sponsor-format:hover .sponsor-format__n { -webkit-text-stroke-color: var(--color-primary); }
+.sponsor-step { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--color-primary); color: var(--color-primary); font: 700 13px ui-monospace, Menlo, Consolas, monospace; }
+@media (max-width: 600px) { .sponsor-term { font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { .sponsor-cursor { animation: none; } }

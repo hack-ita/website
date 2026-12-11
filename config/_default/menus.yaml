@@ -11,6 +11,9 @@ main:
   - name: Servizi
     pageRef: /servizi/
     weight: 40
+  - name: Shop
+    url: https://shop.hackita.it/
+    weight: 45
   - name: About
     pageRef: /about/
     weight: 50

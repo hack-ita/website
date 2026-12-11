@@ -12,8 +12,6 @@ about:
   image: /images/hackita-hero.webp
   title: 'Hackita: Ethical Hacking, Pentesting e Cybersecurity'
   content: |-
-    ## Hackita: Ethical Hacking e Sicurezza Informatica
-
     Hackita è un progetto italiano dedicato all’ethical hacking, alla cybersecurity e al penetration testing. Attraverso guide tecniche, tutorial operativi, walkthrough e approfondimenti, aiutiamo appassionati, professionisti e aspiranti ethical hacker a sviluppare competenze concrete nella sicurezza informatica.
 
     I contenuti affrontano otto aree tematiche e approfondiscono tecniche, strumenti e metodologie utilizzati nella sicurezza dei sistemi e delle reti. Dal Web Hacking all’enumerazione di Windows e Linux, da Active Directory al networking e all’analisi delle vulnerabilità, Hackita propone risorse pratiche per comprendere come funzionano gli attacchi, individuare i punti deboli e imparare a testarli in ambienti autorizzati.

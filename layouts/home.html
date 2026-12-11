@@ -29,9 +29,9 @@
           {{ range $i, $p := first 5 (where (where .Site.RegularPages "Section" "articoli") "Params.image" "!=" nil) }}
           <div class="swiper-slide cursor-pointer {{ if eq $i 0 }}pb-5 swiper-slide-active{{ else }}py-5{{ end }}">
             <article class="space-y-2 px-5">
-              <h2 class="heading-sm text-dark dark:text-light transition-colors title">
+              <h3 class="heading-sm text-dark dark:text-light transition-colors title">
                 <a href="{{ .RelPermalink }}" class="hover:underline">{{ .Title }}</a>
-              </h2>
+              </h3>
               <div class="dets space-y-2">
                 <a href="{{ .RelPermalink }}" class="block" tabindex="-1" aria-hidden="true">
                   <p class="text-dark dark:text-light line-clamp-4">
@@ -234,6 +234,26 @@
         {{- /* about-visual: slow float, breathing red glow and a scan line, all CSS (no extra download) */}}
         <div class="about-visual lg:w-150 mx-auto">
           {{ partial "components/image.html" (dict "src" .image "alt" .Title "class" "w-full rounded-md" "width" 1200 "height" 1200) }}
+          {{- /* glitch layers (Mr. Robot style), CSS only. They use the very same resized file as the <img> above
+                 (same Fit + Process as components/image.html), so the browser downloads nothing extra. Hidden with
+                 prefers-reduced-motion: the plain image shows. */}}
+          {{ with resources.Get .image }}
+          {{ $g := (.Fit "1200x1200").Process "webp" }}
+          <div class="about-glitch" style="--glitch-img: url('{{ $g.RelPermalink }}')" aria-hidden="true" data-pagefind-ignore>
+            <span class="about-glitch__ch about-glitch__r"></span>
+            <span class="about-glitch__ch about-glitch__c"></span>
+            <span class="about-glitch__sl about-glitch__s1"></span>
+            <span class="about-glitch__sl about-glitch__s2"></span>
+            <pre class="about-glitch__code">root@hackita:/# nmap -sV 10.10.10.4
+PORT    STATE SERVICE
+22/tcp  open  ssh
+445/tcp open  microsoft-ds
+access denied
+root@hackita:/# whoami
+hackita</pre>
+            <span class="about-glitch__scan"></span>
+          </div>
+          {{ end }}
         </div>
       </figure>
 
@@ -260,7 +280,7 @@
     <div class="grid lg:grid-cols-2 gap-5"  >
       {{ range $i, $p := . }}
       {{ $odd := modBool $i 2 }}
-      <article class="flex {{ if not $odd }}flex-row-reverse{{ end }} gap-5 items-center justify-between p-7 bg-glass rounded-md border border-dark/20 dark:border-transparent hover:border-primary transition-all group hover:scale-125 relative hover:z-10">
+      <article class="flex {{ if not $odd }}flex-row-reverse{{ end }} gap-5 items-center justify-between p-7 bg-glass rounded-md border border-dark/20 dark:border-transparent hover:border-primary transition-all group hover:scale-[1.03] relative hover:z-10">
 
         <!-- Text Content -->
         <div class="space-y-5 w-2/3">
@@ -288,6 +308,18 @@
 </section>
 {{ end }}
 {{/* /services */}} 
+
+{{/* partners: invitation to sponsor; when real sponsors arrive their white logos go here (same size, rel="sponsored") */}}
+<section class="bg-mask py-16 px-5 relative overflow-hidden" aria-labelledby="partners-title">
+  <span class="absolute top-0 left-1/2 -translate-x-1/2 h-px w-full max-w-xl bg-linear-to-r from-transparent via-primary to-transparent" aria-hidden="true"></span>
+  <div class="max-w-3xl mx-auto flex flex-col items-center gap-y-5 text-center">
+    <span class="sponsor-prompt font-bold text-sm text-primary" aria-hidden="true">&gt; partner</span>
+    <h2 id="partners-title" class="text-dark dark:text-light uppercase text-pretty">Il tuo brand su <span class="text-primary">HackITA</span></h2>
+    <p class="text-dark dark:text-light text-balance">Raggiungi chi la sicurezza informatica la studia e la fa ogni giorno, in 6 lingue.</p>
+    {{ partial "components/button.html" (dict "link" "true" "label" "Diventa partner" "url" "/sponsor/") }}
+  </div>
+</section>
+{{/* /partners */}}
 
 {{/* cta */}}
 <section class="bg-mask py-10">

@@ -40,5 +40,5 @@ social:
 
 # Article ad slot (layouts/_partials/components/ad-slot.html): where "Promuovi la tua attività" points
 advertising:
-  url: /contatto/
+  url: /sponsor/
   email: info@hackita.it

@@ -1,0 +1,157 @@
+{{ define "main" }}
+{{- /* Sponsor page. Every promise here (48h reply, end-of-campaign report, one sponsor per category, the six formats)
+       is an owner commitment: change the text if one stops being true. No audience numbers on purpose: they come
+       back only with a source (GA4 / Search Console). */ -}}
+
+{{/* hero */}}
+<header class="relative overflow-hidden pt-40 pb-20 lg:pt-48 lg:pb-28 px-5 bg-mask">
+  <div class="absolute inset-0 sponsor-hero-glow" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto grid lg:grid-cols-[1.45fr_1fr] gap-12 items-center">
+    <div class="flex flex-col gap-y-6">
+      <span class="sponsor-prompt font-bold text-sm text-primary" aria-hidden="true">&gt; sponsor --hackita<span class="sponsor-cursor"></span></span>
+      <h1 class="text-dark dark:text-light uppercase text-pretty">Sponsorizza HackITA: il tuo brand davanti a chi <span class="text-primary">difende</span> le reti</h1>
+      <p class="text-dark dark:text-light text-pretty max-w-2xl">HackITA è la piattaforma di ethical hacking nata in Italia e pubblicata in 6 lingue: guide tecniche, Academy e servizi per pentester, red teamer, analisti SOC e chi sta entrando nel settore. Qui il tuo brand non è un banner: è dentro i contenuti che il tuo pubblico usa per lavorare.</p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#proposta" class="ad-cta-fx inline-flex items-center rounded-md bg-primary px-7 h-12 font-bold uppercase text-light">Richiedi la tua proposta &rarr;</a>
+        {{ partial "components/button.html" (dict "link" "true" "label" "Vedi i formati" "url" "#formati") }}
+      </div>
+      <p class="text-sm text-dark/60 dark:text-light/60">Risposta entro 48 ore lavorative. Nessun impegno.</p>
+    </div>
+    <div class="sponsor-term" aria-hidden="true">
+      <div class="sponsor-term__bar"><i></i><i></i><i></i><span>hackita — sponsor</span></div>
+<pre><b>$</b> hackita sponsor --list
+<em># formati disponibili</em>
+<s>[+]</s> partner del sito
+<s>[+]</s> guida sponsorizzata
+<s>[+]</s> categoria "presented by"
+<s>[+]</s> guest post
+<s>[+]</s> sponsor dell'Academy
+<s>[+]</s> campagna su misura
+
+<b>$</b> hackita sponsor --lingue
+it  en  de  fr  es  pt
+
+<b>$</b> _</pre>
+    </div>
+  </div>
+</header>
+{{/* /hero */}}
+
+{{/* why: same red band as "Impara la sicurezza informatica" on the homepage */}}
+<section class="bg-primary red-mask relative overflow-hidden" aria-labelledby="perche-title">
+  <div class="bg-light dark:bg-dark bg-mask h-23 w-17 sm:h-40 sm:w-28.5 lg:h-65 lg:w-40.5 xl:h-76 xl:w-48 absolute -top-5 -left-5" aria-hidden="true">
+    <div class="mt-9 ml-9 sm:mt-13 sm:ml-13 lg:mt-17 lg:ml-16 xl:mt-16 xl:ml-15 size-full bg-primary red-mask"></div>
+  </div>
+  <div class="bg-light dark:bg-dark bg-mask h-23 w-17 sm:h-40 sm:w-28.5 lg:h-65 lg:w-40.5 xl:h-76 xl:w-48 absolute -bottom-5 -right-5 rotate-180" aria-hidden="true">
+    <div class="mt-9 ml-9 sm:mt-13 sm:ml-13 lg:mt-17 lg:ml-16 xl:mt-16 xl:ml-15 size-full bg-primary red-mask"></div>
+  </div>
+  <div class="max-w-7xl py-14 px-5 mx-auto grid gap-y-10 relative">
+    <div class="flex flex-col gap-y-4 text-center">
+      <h2 id="perche-title" class="text-light">Perché sponsorizzare HackITA</h2>
+      <p class="text-light text-balance">Non vendiamo impressioni: mettiamo il tuo brand dove il tuo cliente sta già imparando e lavorando.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="flex flex-col gap-y-3 text-center bg-dark p-6">
+        <span class="sponsor-big text-primary">Zero</span>
+        <h3 class="text-light lg:text-xl">Traffico sprecato</h3>
+        <p class="text-light/85 text-sm">Chi arriva cerca Active Directory, web hacking, privilege escalation: è chi valuta, consiglia e compra prodotti di sicurezza.</p>
+      </article>
+      <article class="flex flex-col gap-y-3 text-center bg-light p-6">
+        <span class="sponsor-big text-primary">6 lingue</span>
+        <h3 class="text-dark lg:text-xl">Un solo pubblico</h3>
+        <p class="text-dark/85 text-sm">Italiano, inglese, tedesco, francese, spagnolo e portoghese. Una campagna, lettori in Italia e all'estero.</p>
+      </article>
+      <article class="flex flex-col gap-y-3 text-center bg-dark p-6">
+        <span class="sponsor-big text-primary">Evergreen</span>
+        <h3 class="text-light lg:text-xl">Visibilità che dura</h3>
+        <p class="text-light/85 text-sm">Le guide tecniche si posizionano su Google e lavorano per mesi, anche dopo la fine della campagna.</p>
+      </article>
+      <article class="flex flex-col gap-y-3 text-center bg-light p-6">
+        <span class="sponsor-big text-primary">100%</span>
+        <h3 class="text-dark lg:text-xl">Contenuti dichiarati</h3>
+        <p class="text-dark/85 text-sm">Ogni contenuto sponsorizzato è dichiarato e tecnicamente accurato: il tuo brand eredita la fiducia dei lettori.</p>
+      </article>
+    </div>
+  </div>
+</section>
+{{/* /why */}}
+
+{{/* formats */}}
+<section id="formati" class="bg-mask py-16 px-5 scroll-mt-30" aria-labelledby="formati-title">
+  <div class="max-w-7xl mx-auto space-y-10">
+    <div class="space-y-3">
+      <h2 id="formati-title" class="text-dark dark:text-light uppercase text-pretty">Formati: guide sponsorizzate, guest post e partnership</h2>
+      <p class="text-dark/70 dark:text-light/70">Sei modi per entrare in campo. Si possono combinare in un unico piano.</p>
+    </div>
+    {{ $formats := slice
+      (dict "n" "01" "t" "Partner del sito" "d" "Il tuo logo nella sezione partner di home, articoli, categorie e servizi, con link al tuo sito." "tag" "Awareness")
+      (dict "n" "02" "t" "Guida sponsorizzata" "d" "Un articolo tecnico approfondito sul problema che il tuo prodotto risolve, scritto dal team HackITA e ottimizzato per la ricerca." "tag" "Consigliato" "hot" true)
+      (dict "n" "03" "t" "Categoria \"presented by\"" "d" "Il tuo brand associato a un'intera area tematica, per esempio Active Directory o Web Hacking. Un solo sponsor per categoria." "tag" "Esclusiva")
+      (dict "n" "04" "t" "Guest post" "d" "Un tuo articolo tecnico su HackITA, firmato dal tuo team, rivisto dalla nostra redazione e con link al tuo sito." "tag" "Thought leadership")
+      (dict "n" "05" "t" "Sponsor dell'Academy" "d" "Il tuo brand nei percorsi formativi HackITA: logo nei corsi e nei laboratori, davanti a chi sceglierà gli strumenti di domani." "tag" "Formazione")
+      (dict "n" "06" "t" "Campagna su misura" "d" "Serie di contenuti, lancio di un prodotto, recruiting di talenti tecnici. Costruiamo insieme il piano." "tag" "Custom")
+    }}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {{ range $formats }}
+      <article class="sponsor-format group relative overflow-hidden flex flex-col gap-3 p-6 rounded-md bg-glass border {{ if .hot }}border-primary{{ else }}border-dark/20 dark:border-light/10{{ end }} hover:border-primary transition-all hover:-translate-y-1">
+        <span class="sponsor-format__n" aria-hidden="true">{{ .n }}</span>
+        <h3 class="heading-sm text-dark dark:text-light group-hover:text-primary transition-colors pr-16">{{ .t }}</h3>
+        <p class="text-dark/80 dark:text-light/80 text-sm flex-1">{{ .d }}</p>
+        <span class="self-start font-mono text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded {{ if .hot }}bg-primary text-light{{ else }}border border-dark/20 dark:border-light/20 text-dark/70 dark:text-light/70{{ end }}">{{ .tag }}</span>
+      </article>
+      {{ end }}
+    </div>
+    <ul class="flex flex-wrap gap-3 text-sm text-dark dark:text-light">
+      <li class="rounded-full border border-dark/20 dark:border-light/15 px-4 py-2"><span class="text-primary font-bold">&check;</span> Contenuti sponsorizzati sempre dichiarati</li>
+      <li class="rounded-full border border-dark/20 dark:border-light/15 px-4 py-2"><span class="text-primary font-bold">&check;</span> Indipendenza editoriale</li>
+      <li class="rounded-full border border-dark/20 dark:border-light/15 px-4 py-2"><span class="text-primary font-bold">&check;</span> Link rel="sponsored", come chiede Google</li>
+      <li class="rounded-full border border-dark/20 dark:border-light/15 px-4 py-2"><span class="text-primary font-bold">&check;</span> Report dei risultati a fine campagna</li>
+    </ul>
+  </div>
+</section>
+{{/* /formats */}}
+
+{{/* proposal form (Netlify Forms, same anti-spam as the contact form) */}}
+<section id="proposta" class="bg-mask pb-20 px-5 scroll-mt-30" aria-labelledby="proposta-title">
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-10 items-start rounded-md border border-primary/40 bg-glass p-6 sm:p-10 shadow-[0_0_40px_-16px_var(--color-primary)]">
+    <div class="space-y-5">
+      <span class="sponsor-prompt font-bold text-sm text-primary" aria-hidden="true">&gt; contatta --commerciale</span>
+      <h2 id="proposta-title" class="text-dark dark:text-light uppercase text-pretty">Richiedi una <span class="text-primary">proposta</span> commerciale</h2>
+      <p class="text-dark dark:text-light text-pretty">Lasciaci due righe: ti mandiamo una proposta costruita sui tuoi obiettivi, con formati, tempi e investimento.</p>
+      <ol class="space-y-3 text-dark dark:text-light">
+        <li class="flex items-center gap-3"><span class="sponsor-step">1</span>Compili il modulo, un minuto</li>
+        <li class="flex items-center gap-3"><span class="sponsor-step">2</span>Ricevi la proposta entro 48 ore lavorative</li>
+        <li class="flex items-center gap-3"><span class="sponsor-step">3</span>Decidi tu, senza impegno</li>
+      </ol>
+    </div>
+    <form name="sponsor" method="POST" action="/grazie/" data-netlify="true" netlify-honeypot="bot-field" data-captcha-form class="flex flex-col gap-5">
+      <input type="hidden" name="form-name" value="sponsor">
+      <p class="hidden"><label>Don't fill this out if you're human: <input name="bot-field" type="text"></label></p>
+      <div class="grid sm:grid-cols-2 gap-5">
+        {{ partial "components/input.html" (dict "type" "text" "required" "true" "for" "Nome") }}
+        {{ partial "components/input.html" (dict "type" "text" "required" "true" "for" "Azienda") }}
+      </div>
+      {{ partial "components/input.html" (dict "type" "email" "required" "true" "for" "Email aziendale") }}
+      <div class="hn-input-orbit hn-input-orbit-red">
+        <div class="hn-input-orbit-border">
+          <label for="obiettivo" class="sr-only">Obiettivo</label>
+          <select id="obiettivo" name="Obiettivo" required class="hn-input hn-field" aria-label="Obiettivo">
+            <option value="">Obiettivo della collaborazione…</option>
+            <option>Far conoscere il brand</option>
+            <option>Generare contatti commerciali</option>
+            <option>Lanciare un prodotto</option>
+            <option>Pubblicare un guest post</option>
+            <option>Sponsorizzare l'Academy</option>
+            <option>Trovare talenti tecnici</option>
+            <option>Altro</option>
+          </select>
+        </div>
+      </div>
+      {{ partial "components/input.html" (dict "type" "textarea" "for" "Messaggio") }}
+      {{ partial "shared/fake-captcha.html" . }}
+      <button type="submit" class="hn-btn hn-btn-red submit-btn submit-hidden" style="justify-content: center;">Richiedi la tua proposta</button>
+    </form>
+  </div>
+</section>
+{{/* /proposal form */}}
+{{ end }}

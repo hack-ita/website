@@ -6,17 +6,17 @@ images:
 # GTranslate AND its CNAME resolves (https://<code>.hackita.it returns 200).
 # A dead sub-domain here would point hreflang/switcher at nothing (bad SEO).
 # Each entry drives the language switcher, hreflang, and og:locale:alternate.
+# 13/12/2026: GTranslate subscription ended and the sub-domains now redirect (302) to
+# hackita.it (see static/_redirects). Switcher, hreflang and og:locale:alternate are off
+# until real translations are back. To restore, set enable: true and uncomment the list.
 gtranslate:
-  enable: true
-  languages:
-    - code: en
-      name: English
-      locale: en_US
-      flag: gb
-    - { code: de, name: Deutsch, locale: de_DE, flag: de }
-    - { code: fr, name: "Français", locale: fr_FR, flag: fr }
-    - { code: es, name: "Español", locale: es_ES, flag: es }
-    - { code: pt, name: "Português", locale: pt_PT, flag: pt }
+  enable: false
+  languages: []
+  #  - { code: en, name: English, locale: en_US, flag: gb }
+  #  - { code: de, name: Deutsch, locale: de_DE, flag: de }
+  #  - { code: fr, name: "Français", locale: fr_FR, flag: fr }
+  #  - { code: es, name: "Español", locale: es_ES, flag: es }
+  #  - { code: pt, name: "Português", locale: pt_PT, flag: pt }
 description: 'Hackita è il blog italiano di cybersecurity, sicurezza informatica ed ethical hacking: guide pratiche su penetration testing, red team, Active Directory e CTF.'
 reading_speed: 315
 header:

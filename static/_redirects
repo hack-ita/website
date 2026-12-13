@@ -1,3 +1,12 @@
+# Temporary (302): GTranslate subscription ended. The language subdomains now point to this
+# site and send each page to the same path on hackita.it until real translations are back.
+# Host rules must stay at the top of this file.
+https://en.hackita.it/*  https://hackita.it/:splat  302!
+https://de.hackita.it/*  https://hackita.it/:splat  302!
+https://fr.hackita.it/*  https://hackita.it/:splat  302!
+https://es.hackita.it/*  https://hackita.it/:splat  302!
+https://pt.hackita.it/*  https://hackita.it/:splat  302!
+
 # Hackita.it — 301 redirects to fix 404s
 # Format: <from>  <to>  <status>.  Netlify matches <from> with or without trailing slash.
 # Verified each target slug against content/articoli/ frontmatter on 2026-06-17.

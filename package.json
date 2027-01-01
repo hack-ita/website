@@ -2,7 +2,7 @@
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "@tinacms/cli": "^4.0.5",
+    "@tinacms/cli": "^4.0.7",
     "@types/node": "^24.19.4",
     "dotenv": "^18.0.10",
     "dotenv-cli": "^11.1.0",
@@ -17,7 +17,7 @@
     "test": "node --test \"tests/*.test.mjs\""
   },
   "dependencies": {
-    "tinacms": "^3.15.2"
+    "tinacms": "^3.15.4"
   },
   "overrides": {
     "@tailwindcss/typography": {

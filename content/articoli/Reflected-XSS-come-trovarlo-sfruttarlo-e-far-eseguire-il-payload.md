@@ -292,8 +292,8 @@ Il problema vero del reflected XSS lato dev è che spesso il vettore è dimentic
 
 ###### Vuoi migliorare davvero?
 
-Per la formazione 1:1 visita la **[pagina dei servizi Hackita](/servizi/)**.
-Se vuoi testare la sicurezza della tua azienda, trovi tutto su **[https://hackita.it/formazione](/formazione)**.
+Per la formazione 1:1 visita la **[pagina dei servizi Hackita](/servizi/formazione/)**.
+Se vuoi testare la sicurezza della tua azienda, trovi tutto su **[https://hackita.it/formazione](/servizi/formazione/)**.
 Se invece vuoi supportare HackIta, puoi farlo qui:
 
-[https://hackita.it/supporto](/supporto)
+[https://hackita.it/supporto](/supporto/)

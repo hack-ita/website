@@ -1,0 +1,8 @@
+{{- /* Where "advertise here" leads: the sponsor page on the Italian site, an e-mail on the translated ones, because
+       that page is in Italian. Returns a URL. */ -}}
+{{- $ad := site.Params.advertising | default dict -}}
+{{- $url := $ad.url | default "/contatto/" | relURL -}}
+{{- if ne site.Language.Lang "it" -}}
+  {{- $url = printf "mailto:%s?subject=HackITA%%20sponsor" ($ad.email | default "info@hackita.it") | safeURL -}}
+{{- end -}}
+{{- return $url -}}

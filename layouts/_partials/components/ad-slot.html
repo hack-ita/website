@@ -11,38 +11,38 @@
 */ -}}
 {{- $variant := .variant | default "rail" -}}
 {{- $ad := site.Params.advertising | default dict -}}
-{{- $url := $ad.url | default "/contatto/" -}}
 {{- $email := $ad.email | default "info@hackita.it" -}}
+{{- /* /sponsor/ is written in Italian: on the translated pages the slot opens an e-mail instead */ -}}
+{{- $url := partial "shared/sponsor-url.html" . -}}
 
 {{ if eq $variant "rail" }}
-<aside data-pagefind-ignore aria-label="Spazio pubblicitario"
+<aside data-pagefind-ignore aria-label="{{ T "spazio_pubblicitario" }}"
   class="ad-slot rounded-md border border-primary bg-light-bg dark:bg-accent p-5 flex flex-col gap-4 relative overflow-hidden shadow-xl">
   <span class="absolute top-0 left-0 h-1 w-full bg-primary" aria-hidden="true"></span>
 
   <span class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-dark dark:text-light">
     <span class="ad-slot__dot size-2 rounded-full bg-primary" aria-hidden="true"></span>
-    Opportunità pubblicitaria
+    {{ T "pubblicita_opportunita" }}
   </span>
 
   <p class="heading font-bold uppercase text-[1.6rem] leading-[1.05] tracking-wide text-dark dark:text-light">
-    Vuoi far conoscere il tuo brand?
+    {{ T "pubblicita_domanda" }}
   </p>
   <p class="heading font-bold uppercase text-xl leading-[1.1] text-primary">
-    Mettilo in primo piano su HackITA.
+    {{ T "pubblicita_invito" }}
   </p>
 
   <p class="text-sm text-dark/80 dark:text-light/80 text-pretty">
-    Promuovi la tua azienda, i tuoi prodotti o i tuoi servizi. Raggiungi una community
-    appassionata di tecnologia e cybersecurity.
+    {{ T "pubblicita_testo" }}
   </p>
 
-  <a href="{{ $url | relURL }}"
+  <a href="{{ $url }}"
     class="ad-slot__cta ad-cta-fx block text-center rounded-md bg-primary px-3 py-3 font-bold uppercase text-sm text-light">
-    Promuovi la tua attività &rarr;
+    {{ T "pubblicita_bottone" }} &rarr;
   </a>
 
   <p class="text-xs text-dark/60 dark:text-light/60 text-center leading-relaxed">
-    Scopri le opportunità pubblicitarie<br>
+    {{ T "pubblicita_scopri" }}<br>
     <a href="mailto:{{ $email }}" class="text-primary hover:underline">{{ $email }}</a>
   </p>
 </aside>
@@ -50,16 +50,16 @@
 {{- /* sponsor strip: white header band (label, black text) on top, black body with the red message and the red
        "Promuovi" button below. The HackITA dot texture runs on all three surfaces, so they read as one card.
        The whole card is one link. */}}
-<a href="{{ $url | relURL }}" data-pagefind-ignore aria-label="Spazio pubblicitario: il tuo brand qui, davanti a chi fa cybersecurity. Promuovi la tua attività"
+<a href="{{ $url }}" data-pagefind-ignore aria-label="{{ T "pubblicita_striscia_etichetta" }}"
   class="ad-strip group block rounded-md border-2 border-primary overflow-hidden bg-dark hover:shadow-[0_0_18px_-4px_var(--color-primary)] transition-shadow">
   <span class="ad-strip__band flex items-center justify-center gap-2 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.3em] text-dark">
     <span class="ad-slot__dot size-1.5 rounded-full bg-primary" aria-hidden="true"></span>
-    Spazio pubblicitario
+    {{ T "spazio_pubblicitario" }}
   </span>
   <span class="ad-strip__body flex items-center justify-center gap-x-5 gap-y-2 flex-wrap px-3 py-2.5 text-center">
-    <span class="text-sm font-bold uppercase leading-snug text-primary">Il tuo brand qui, davanti a chi fa cybersecurity</span>
+    <span class="text-sm font-bold uppercase leading-snug text-primary">{{ T "pubblicita_striscia" }}</span>
     <span class="ad-strip__btn ad-shine relative overflow-hidden shrink-0 rounded-md bg-primary px-3 py-1.5 text-xs font-bold uppercase whitespace-nowrap text-dark transition-transform group-hover:-translate-y-0.5">
-      Promuovi &rarr;
+      {{ T "promuovi" }} &rarr;
     </span>
   </span>
 </a>

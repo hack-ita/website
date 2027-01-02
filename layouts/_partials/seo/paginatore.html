@@ -1,0 +1,6 @@
+{{- /* The pager of a long list, or false. Only category, tag and subcategory pages are divided: 24 articles each
+       (pagination.pagerSize in hugo.yaml), at <page>/page/2/ and so on. Every template asks here, so the head, the
+       structured data and the list always speak of the same page number. */ -}}
+{{- $p := false -}}
+{{- if eq .Kind "term" -}}{{- $p = .Paginate .Pages -}}{{- end -}}
+{{- return $p -}}

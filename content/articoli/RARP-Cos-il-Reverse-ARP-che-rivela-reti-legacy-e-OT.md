@@ -321,7 +321,7 @@ Riferimento ufficiale: [RFC 903 — A Reverse Address Resolution Protocol](https
 Vuoi migliorare le tue competenze in network security con percorsi 1:1 o hai bisogno
 di un penetration test professionale sulla tua infrastruttura?
 
-Visita [hackita.it/servizi](/servizi).
+Visita [hackita.it/servizi](/servizi/).
 
 Se HackITA ti è utile e vuoi supportare il progetto:
-[hackita.it/supporto](/supporto)
+[hackita.it/supporto](/supporto/)

@@ -583,6 +583,6 @@ Una connessione IRC genera log immediati sul daemon: IP sorgente, nickname, time
 
 Tutti i comandi e le tecniche descritti in questo articolo sono destinati esclusivamente ad ambienti autorizzati: penetration test con contratto firmato, laboratori personali, piattaforme CTF. Riferimento tecnico: RFC 1459 (IRC Protocol), RFC 2812 (IRC Client Protocol), RFC 7194 (IRC TLS).
 
-***Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).***\
+***Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).***\
 \
 Leggi anche questa guida utile per penetration/CTF. [https://www.verylazytech.com/network-pentesting/irc-ports-194-6667-6660-7000](https://www.verylazytech.com/network-pentesting/irc-ports-194-6667-6660-7000)

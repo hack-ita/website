@@ -1,0 +1,11 @@
+{{- /* The texts main.js writes on the page, in the language of the page. Few words: the rest is already in the HTML. */ -}}
+{{- $testi := dict -}}
+{{- range slice "tutte" "seleziona_categoria" "ricerca_in_corso" "ricerca_vuota" "ricerca_errore" "copia" "copiato" "errore"
+    "copiato_negli_appunti" "copia_non_riuscita" "newsletter_ok" "newsletter_email_errata" "newsletter_errore" "connessione_fallita" -}}
+  {{- $testi = merge $testi (dict . (T .)) -}}
+{{- end -}}
+{{- if and (eq site.Language.Lang "it") (eq (partial "seo/content-lang.html" .) "en") -}}
+  {{- /* an article written in English on the Italian site: its copy buttons were already in English */ -}}
+  {{- $testi = merge $testi (dict "copia" "Copy" "copiato" "Copied ✓" "errore" "Error") -}}
+{{- end -}}
+<script type="application/json" id="testi">{{ $testi | jsonify | safeJS }}</script>

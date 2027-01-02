@@ -332,4 +332,4 @@ Sì — BlueKeep è una vulnerabilità nel protocollo RDP, non nella porta. Qual
 
 Riferimento: Microsoft RDP Security, CVE-2019-0708, MITRE ATT\&CK T1021.001, HackTricks RDP. Uso esclusivo in ambienti autorizzati. [https://hacktricks.wiki/en/network-services-pentesting/pentesting-rdp.html](https://hacktricks.wiki/en/network-services-pentesting/pentesting-rdp.html)
 
-> La tua azienda ha RDP esposto su Internet — su qualsiasi porta? [Il penetration test HackIta](/servizi) lo trova e lo testa. Per imparare il lateral movement Windows completo: [formazione Active Directory 1:1](/formazione).
+> La tua azienda ha RDP esposto su Internet — su qualsiasi porta? [Il penetration test HackIta](/servizi/penetration-testing/) lo trova e lo testa. Per imparare il lateral movement Windows completo: [formazione Active Directory 1:1](/servizi/formazione/).

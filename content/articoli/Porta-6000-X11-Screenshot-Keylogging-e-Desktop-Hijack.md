@@ -300,4 +300,4 @@ Hostname e IP catturati dal keylogging o visibili nei terminali → nuovi target
 
 Riferimento: X Window System Protocol, HackTricks X11, OSCP methodology. Uso esclusivo in ambienti autorizzati. [https://www.pentestpad.com/port-exploit/port-6000-x11-x-window-system](https://www.pentestpad.com/port-exploit/port-6000-x11-x-window-system)
 
-> Vuoi mettere in sicurezza la tua infrastruttura o crescere professionalmente nell'ethical hacking? Scopri la [formazione 1:1 con HackIta](/formazione) o [testa la sicurezza della tua azienda](/servizi).
+> Vuoi mettere in sicurezza la tua infrastruttura o crescere professionalmente nell'ethical hacking? Scopri la [formazione 1:1 con HackIta](/servizi/formazione/) o [testa la sicurezza della tua azienda](/servizi/penetration-testing/).

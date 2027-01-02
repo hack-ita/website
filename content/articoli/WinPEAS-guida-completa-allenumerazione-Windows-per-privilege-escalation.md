@@ -321,4 +321,4 @@ Usalo solo su sistemi di tua proprietà o con autorizzazione scritta, o in lab d
 * [PEASS-ng: repository ufficiale](https://github.com/peass-ng/PEASS-ng)
 * [HackTricks: Windows Local Privilege Escalation](https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation)
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](https://hackita.it/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](https://hackita.it/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*

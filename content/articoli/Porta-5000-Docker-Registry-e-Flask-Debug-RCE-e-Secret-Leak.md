@@ -393,4 +393,4 @@ Scarica il manifest (`/v2/REPO/manifests/TAG`) e i singoli layer (`/v2/REPO/blob
 
 Riferimento: Docker Registry API v2, Werkzeug debugger docs, OWASP Docker Security, HackTricks. Uso esclusivo in ambienti autorizzati. [https://www.pentestpad.com/port-exploit/port-5000-upnp-docker-registry-custom-apis](https://www.pentestpad.com/port-exploit/port-5000-upnp-docker-registry-custom-apis)
 
-> Le immagini Docker della tua azienda contengono credenziali di produzione scaricabili da chiunque? [Penetration test HackIta](/servizi) per verificare. Per padroneggiare l'exploitation di container e microservizi: [formazione 1:1](/servizi).
+> Le immagini Docker della tua azienda contengono credenziali di produzione scaricabili da chiunque? [Penetration test HackIta](/servizi/penetration-testing/) per verificare. Per padroneggiare l'exploitation di container e microservizi: [formazione 1:1](/servizi/formazione/).

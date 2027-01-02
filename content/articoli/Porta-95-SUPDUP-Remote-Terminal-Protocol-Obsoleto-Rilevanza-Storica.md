@@ -197,4 +197,4 @@ Low priority. Se aperta, investigate brevemente ma non aspettarti SUPDUP.
 
 > **Disclaimer:** SUPDUP è puramente storico. Porta 95 nel 2026 non è SUPDUP. L'autore e HackIta declinano responsabilità.
 
-Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto).
+Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/).

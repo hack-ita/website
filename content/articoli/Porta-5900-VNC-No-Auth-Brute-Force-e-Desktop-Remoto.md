@@ -383,4 +383,4 @@ Nel traffico intercettato:
 Riferimento: RFB Protocol specification, HackTricks VNC, OSCP methodology. Uso esclusivo in ambienti autorizzati.
 [https://www.pentestpad.com/port-exploit/port-5900-vnc-virtual-network-computing](https://www.pentestpad.com/port-exploit/port-5900-vnc-virtual-network-computing)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

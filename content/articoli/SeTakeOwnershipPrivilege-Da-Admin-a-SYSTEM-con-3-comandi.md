@@ -352,4 +352,4 @@ SeTakeOwnershipPrivilege è il master key per qualsiasi oggetto Windows protetto
 
 **Riferimenti:** [SetACL](https://helgeklein.com/setacl/) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/take-ownership-of-files-or-other-objects)
 
-Per assessment della superficie nella tua infrastruttura: [hackita.it/servizi](/servizi)
+Per assessment della superficie nella tua infrastruttura: [hackita.it/servizi](/servizi/penetration-testing/)

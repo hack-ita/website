@@ -8,7 +8,7 @@
   "headline": {{ .Title | jsonify | safeJS }},
   "description": {{ $desc | jsonify | safeJS }},
   "url": "{{ .Permalink }}",
-  "inLanguage": "{{ cond (eq (partial "seo/content-lang.html" .) "it") "it-IT" (partial "seo/content-lang.html" .) }}",
+  "inLanguage": "{{ partial "seo/codice-lingua.html" . }}",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "{{ .Permalink }}"
@@ -25,10 +25,11 @@
   {{ end }}
   "author": { "@id": "{{ $org }}" },
   "publisher": { "@id": "{{ $org }}" }
-  {{- with .Params.categories }},
-  "articleSection": {{ jsonify . | safeJS }}
+  {{- with .Params.categories }}{{ $sezioni := slice }}
+  {{- range . }}{{ $sezioni = $sezioni | append (partial "shared/etichetta.html" (dict "gruppo" "cat" "nome" .)) }}{{ end }},
+  "articleSection": {{ jsonify $sezioni | safeJS }}
   {{- end }}
-  {{- with .Params.tags }},
+  {{- with cond (eq site.Language.Lang "it") .Params.tags slice }},
   "keywords": {{ (delimit . ", ") | jsonify | safeJS }}
   {{- end }}
 }

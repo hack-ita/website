@@ -530,4 +530,4 @@ Su [SMB](/articoli/smb/) il meccanismo è analogo ma il protocollo è diverso. `
 
 > **Disclaimer:** Tutti i comandi e le tecniche descritte sono destinati esclusivamente all'uso in ambienti autorizzati: laboratori personali, macchine CTF e penetration test con autorizzazione scritta. L'autore e HackIta declinano ogni responsabilità per usi impropri. Documentazione ufficiale Microsoft NTLM: [https://docs.microsoft.com/en-us/windows/win32/secauthn/microsoft-ntlm](https://docs.microsoft.com/en-us/windows/win32/secauthn/microsoft-ntlm)
 
-Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).
+Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).

@@ -357,7 +357,7 @@ Riferimento ufficiale: [IEEE 802.1AB — Station and Media Access Control Connec
 ***
 
 Stai preparando una certificazione offensiva o vuoi approfondire il network pentesting con un percorso strutturato?
-Su [hackita.it/servizi](/servizi) trovi formazione 1:1 e servizi di penetration testing professionale.
+Su [hackita.it/servizi](/servizi/) trovi formazione 1:1 e servizi di penetration testing professionale.
 
 Se il contenuto ti è stato utile e vuoi contribuire a mantenere HackITA gratuito:
-[hackita.it/supporto](/supporto)
+[hackita.it/supporto](/supporto/)

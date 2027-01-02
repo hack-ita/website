@@ -166,4 +166,4 @@ L'endpoint `/forgot-password` generava il link di reset usando `request.host`. H
 
 Satellite della [Guida Completa Injection Attacks](/articoli/injection-attacks-guida-completa/). Vedi anche: [CRLF Injection](/articoli/crlf-injection/), [SSRF](/articoli/ssrf/).
 
-> I tuoi reset password usano l'header Host? [Penetration test HackIta](/servizi). Per padroneggiare le Header Injection: [formazione 1:1](/formazione).
+> I tuoi reset password usano l'header Host? [Penetration test HackIta](/servizi/penetration-testing/). Per padroneggiare le Header Injection: [formazione 1:1](/servizi/formazione/).

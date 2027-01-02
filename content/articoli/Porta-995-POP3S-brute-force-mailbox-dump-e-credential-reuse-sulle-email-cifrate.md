@@ -493,4 +493,4 @@ POP3S cifra il contenuto — il dump è invisibile a livello rete. Usa `keep` pe
 
 Riferimento: RFC 1939 (POP3), RFC 2595 (TLS for POP3). Uso esclusivo in ambienti autorizzati. Approfondimento: [https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=995](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=995)
 
-> Vuoi supportare HackIta? [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> Vuoi supportare HackIta? [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

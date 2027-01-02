@@ -347,4 +347,4 @@ Sniffing = invisibile. Injection genera UDP/520 rilevabile. IP spoofing del rout
 
 Riferimento: RFC 2453 (RIPv2), RFC 1058 (RIPv1). Uso esclusivo in ambienti autorizzati. [https://www.speedguide.net/port.php?port=520](https://www.speedguide.net/port.php?port=520)
 
-> [hackita.it/supporto](/supporto) per donazioni · [hackita.it/servizi](/servizi) per formazione 1:1.
+> [hackita.it/supporto](/supporto/) per donazioni · [hackita.it/servizi](/servizi/penetration-testing/) per formazione 1:1.

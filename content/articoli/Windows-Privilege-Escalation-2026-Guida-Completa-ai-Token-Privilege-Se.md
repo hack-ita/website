@@ -347,6 +347,6 @@ Guida operativa completa per ogni privilegio Windows sfruttabile in un pentest:
 
 ***
 
-Hai trovato un privilegio non in questa lista o hai bisogno di supporto su un engagement specifico? [hackita.it/supporto](/supporto)
+Hai trovato un privilegio non in questa lista o hai bisogno di supporto su un engagement specifico? [hackita.it/supporto](/supporto/)
 
-Per assessment completi di privilege escalation e Active Directory: [hackita.it/servizi](/servizi)
+Per assessment completi di privilege escalation e Active Directory: [hackita.it/servizi](/servizi/penetration-testing/)

@@ -1,0 +1,7 @@
+{{- /* The published versions of a page, itself included, for hreflang and og:locale: real pages only, never noindex
+       ones nor the "page not found" one. Hugo pairs them by file name (content/articoli/x.md and traduzioni/en/articoli/x.md). */ -}}
+{{- $versioni := slice -}}
+{{- range .AllTranslations -}}
+  {{- if not (or .Params.noindex (eq .Kind "404")) -}}{{- $versioni = $versioni | append . -}}{{- end -}}
+{{- end -}}
+{{- return $versioni -}}

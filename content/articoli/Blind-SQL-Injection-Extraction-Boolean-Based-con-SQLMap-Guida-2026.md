@@ -444,8 +444,8 @@ Sì — è il suo punto forte. Usa `--technique=B` per forzare boolean-based, `-
 
 Satellite della [Guida Completa SQL Injection](/articoli/sql-injection/). Vedi anche: [SQLi Classica](/articoli/sql-injection-classica/), [Time-Based SQLi](/articoli/time-based-sql-injection/), [SQLi su API REST](/articoli/sql-injection-api-rest/), [SQLi su ORM](/articoli/sql-injection-orm/).
 
-> La tua applicazione non mostra errori SQL? Non significa che sia sicura. Le **Blind SQL Injection** (Boolean e Time-Based) sono le più diffuse e spesso invisibili agli scanner. Testa ogni parametro con un [Penetration test HackIta](/servizi).\
-> Vuoi padroneggiare davvero la Blind SQLi (detection manuale + automazione con SQLMap)? Vai su [formazione 1:1](/formazione).\\
+> La tua applicazione non mostra errori SQL? Non significa che sia sicura. Le **Blind SQL Injection** (Boolean e Time-Based) sono le più diffuse e spesso invisibili agli scanner. Testa ogni parametro con un [Penetration test HackIta](/servizi/penetration-testing/).\
+> Vuoi padroneggiare davvero la Blind SQLi (detection manuale + automazione con SQLMap)? Vai su [formazione 1:1](/servizi/formazione/).\\
 
 **LINK ESTERNI:
 [https://portswigger.net/web-security/sql-injection/blind](https://portswigger.net/web-security/sql-injection/blind)

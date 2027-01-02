@@ -53,3 +53,9 @@ ignore = "bash scripts/netlify-ignore.sh"
   [headers.values]
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The diagrams of the articles (layouts/_markup/render-image.html): the name ends with the hash of the drawing.
+[[headers]]
+  for = "/diagrammi/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

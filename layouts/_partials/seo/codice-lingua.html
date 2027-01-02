@@ -1,0 +1,5 @@
+{{- /* The language with its country, for JSON-LD: "it-IT", "en-US", "pt-BR"... */ -}}
+{{- $lang := partial "seo/content-lang.html" . -}}
+{{- $codice := $lang -}}
+{{- if eq $lang "it" -}}{{- $codice = "it-IT" -}}{{- else if eq $lang site.Language.Lang -}}{{- $codice = site.Language.LanguageCode -}}{{- end -}}
+{{- return $codice -}}

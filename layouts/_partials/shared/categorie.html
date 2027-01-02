@@ -1,0 +1,24 @@
+{{- /* The categories in the order of the Italian site, each with the articles of the current language:
+       a list of (dict "id" "nome" "etichetta" "sotto" "url" "tutti" "pagine"); "id" is the word used in the front matter. The translated sites have no category pages of their
+       own (taxonomies are off there), so "url" is empty, "pagine" is found from the front matter and a category
+       without articles is left out. */ -}}
+{{- $it := eq site.Language.Lang "it" -}}
+{{- $voci := slice -}}
+{{- range where site.Home.AllTranslations "Language.Lang" "it" -}}
+{{- with .Site.GetPage "/categories" -}}
+  {{- range .Pages.ByWeight -}}
+    {{- $id := .Data.Term | urlize -}}{{- $nome := .Title -}}{{- $pagine := .Pages -}}
+    {{- if not $it -}}
+      {{- $pagine = slice -}}
+      {{- range where site.RegularPages "Section" "articoli" -}}
+        {{- if in (apply (.Params.categories | default slice) "urlize" ".") $id -}}{{- $pagine = $pagine | append . -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if or $it $pagine -}}
+    {{- $voci = $voci | append (dict "id" $id "nome" $nome "etichetta" (cond $it $nome (partial "shared/etichetta.html" (dict "gruppo" "cat" "nome" $id)))
+        "sotto" (.Params.subcategories | default slice) "url" (cond $it .RelPermalink "") "tutti" .Params.tutti_label "pagine" $pagine) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- end -}}
+{{- return $voci -}}

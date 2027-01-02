@@ -1,11 +1,11 @@
 ---
-title: 'Maltego: Cos’è e Come Usarlo per OSINT e Transform (2026)'
+title: "Maltego: cos'è, download e come usarlo per l'OSINT"
 slug: maltego
-description: 'Come Installare Maltego per OSINT e reconnaissance: usa Entity, Transform, pivot e graph analysis per correlare domini, IP, email, persone e infrastrutture.'
+description: "Maltego spiegato semplice: cos'è, se è gratis, download e prima ricerca. Poi Transform, Machine, esempi OSINT per il pentest e come verificare i risultati."
 image: /maltego-osint-visual-analysis.webp
 draft: false
 date: 2026-02-08T00:00:00.000Z
-lastmod: 2026-10-03T00:00:00.000Z
+lastmod: 2027-01-01T00:00:00.000Z
 categories:
   - tools
 subcategories:
@@ -17,421 +17,267 @@ tags:
   - Digital Footprinting
   - Attack Surface Discovery
 ---
+**Maltego è un programma che cerca informazioni pubbliche su domini, email, persone e reti e le mostra come una mappa di collegamenti.** C'è una versione gratuita. Qui vedi come installarla, come fare la prima ricerca e come usarla in un test di sicurezza senza scambiare un indizio per una prova.
 
-# Maltego OSINT: Reconnaissance, Transform e Graph Analysis
+## Cos'è Maltego e a cosa serve
 
-**Maltego è uno strumento di OSINT e reconnaissance che serve a trovare, collegare e visualizzare informazioni su un obiettivo.** Inserisci un dato iniziale — per esempio un dominio, un indirizzo IP, un'email o un nome — e Maltego può cercare informazioni correlate attraverso diverse fonti e mostrarti come sono collegate tra loro.
+Maltego è un programma di **OSINT**, cioè di ricerca nelle fonti pubbliche. Parti da un dato, per esempio un dominio, un'email o un indirizzo IP. Maltego interroga diverse fonti e disegna una **mappa** di quello che è collegato.
 
-Il risultato non è una semplice lista di dati, ma una **mappa delle relazioni**: un dominio può portare a un IP, l'IP a un ASN, l'ASN a un'organizzazione, l'organizzazione ad altri domini o infrastrutture e così via. Questo permette di fare **pivot** da un'informazione all'altra e scoprire connessioni che sarebbero difficili da individuare analizzando i dati separatamente.
+Serve quando i dati sono tanti e contano i legami: due siti sullo stesso server, la stessa persona dietro due aziende, un vecchio sottodominio dimenticato. Chi attacca lo usa per preparare un test autorizzato. Chi difende lo usa per vedere che cosa si trova in giro sulla propria azienda.
 
-Maltego utilizza **Entity** per rappresentare gli elementi che stai analizzando e **Transform** per ottenere nuovi dati collegati a quegli elementi. Può interrogare fonti come DNS, WHOIS, certificati, breach database, social media e API di servizi esterni. È qui che emerge la sua differenza rispetto a strumenti come [TheHarvester](/articoli/theharvester/) e [Recon-ng](/articoli/reconng/): Maltego è pensato soprattutto per **correlare e visualizzare le informazioni raccolte**, costruendo un grafo che rende immediatamente visibili le relazioni tra i dati.
+Cinque parole bastano per capire il programma:
 
-## Maltego in 30 Secondi
+| Parola | Che cosa vuol dire | Esempio |
+| --- | --- | --- |
+| **Entity** | Un punto sulla mappa | `example.com`, un IP, un'email |
+| **Transform** | La ricerca che parte da un punto e ne trova altri | Dal dominio ai suoi IP |
+| **Link** | La linea fra due punti | Questo dominio usa questo IP |
+| **Pivot** | Ripartire da un punto appena trovato | Dall'IP agli altri siti ospitati lì |
+| **Machine** | Più Transform lanciate in fila | Footprint L1 su un dominio |
 
-```text
-Entity iniziale (es. domain.com)
-        |
-   Transform (DNS / WHOIS / certificati / breach / social)
-        |
-  Nuova entity scoperta
-        |
-     Pivot (usa la nuova entity come punto di partenza)
-        |
-   Correlazione nel grafo
-        |
-  Validazione (Nmap, Shodan, verifica manuale — mai il solo grafo)
-        |
-      Finding
-```
+![Maltego chiede alle fonti e disegna i collegamenti](data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYwIDQ5MSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZGF0YS1zcGVjPSJbJnF1b3Q7c2VxdWVuY2UmcXVvdDssIFsmcXVvdDtUdSB8IE1hbHRlZ28gfCBGb250aSBwdWJibGljaGUmcXVvdDssICZxdW90OzEgJmd0OyAyIHwgSW5zZXJpc2NpIHVuIGRvbWluaW8mcXVvdDssICZxdW90OzIgJmd0OyAzIHwgVHJhbnNmb3JtOiBjaGUgY29zYSBzYWk/JnF1b3Q7LCAmcXVvdDszICZndDsgMiB8IElQLCBlbWFpbCwgc290dG9kb21pbmkmcXVvdDssICZxdW90OzIgJmd0OyAxIHwgTWFwcGEgZGVpIGNvbGxlZ2FtZW50aSZxdW90OywgJnF1b3Q7MSAmZ3Q7IDIgfCBQaXZvdCBzdSB1biBwdW50byBudW92byZxdW90O11dIj4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImFycm93IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjZmZmZmZmIi8+CiAgICA8L21hcmtlcj4KICAgIDxtYXJrZXIgaWQ9ImFycm93UmVkIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjZmYwMTAzIi8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSI0OTEiIGZpbGw9IiM2YjAwMDEiLz4KICA8bGluZSB4MT0iMTAxLjMzMyIgeTE9IjEwMCIgeDI9IjEwMS4zMzMiIHkyPSI0NzkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiLz4KICA8bGluZSB4MT0iMjgwIiB5MT0iMTAwIiB4Mj0iMjgwIiB5Mj0iNDc5IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNiw0Ii8+CiAgPGxpbmUgeDE9IjQ1OC42NjciIHkxPSIxMDAiIHgyPSI0NTguNjY3IiB5Mj0iNDc5IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNiw0Ii8+CiAgPHJlY3QgeD0iNzQuMjc3NSIgeT0iMTE0IiB3aWR0aD0iMjMyLjc3OCIgaGVpZ2h0PSIzNSIgcng9IjYiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSIxOTAuNjY3IiB5PSIxMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPjEuIEluc2VyaXNjaSB1biBkb21pbmlvPC90ZXh0PgogIDxsaW5lIHgxPSIxMDEuMzMzIiB5MT0iMTYzIiB4Mj0iMjc2IiB5Mj0iMTYzIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIyMjcuMzI4IiB5PSIxODciIHdpZHRoPSIyODQuMDEiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMzY5LjMzMyIgeT0iMjA5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj4yLiBUcmFuc2Zvcm06IGNoZSBjb3NhIHNhaT88L3RleHQ+CiAgPGxpbmUgeDE9IjI4MCIgeTE9IjIzNiIgeDI9IjQ1NC42NjciIHkyPSIyMzYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjI0Ny43NDQiIHk9IjI2MCIgd2lkdGg9IjI0My4xNzkiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMzY5LjMzMyIgeT0iMjgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj4zLiBJUCwgZW1haWwsIHNvdHRvZG9taW5pPC90ZXh0PgogIDxsaW5lIHgxPSI0NTguNjY3IiB5MT0iMzA5IiB4Mj0iMjg0IiB5Mj0iMzA5IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSI2MC42MDI5IiB5PSIzMzMiIHdpZHRoPSIyNjAuMTI4IiBoZWlnaHQ9IjM1IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjE5MC42NjciIHk9IjM1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+NC4gTWFwcGEgZGVpIGNvbGxlZ2FtZW50aTwvdGV4dD4KICA8bGluZSB4MT0iMjgwIiB5MT0iMzgyIiB4Mj0iMTA1LjMzMyIgeTI9IjM4MiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHJlY3QgeD0iNTkuNDQ3MyIgeT0iNDA2IiB3aWR0aD0iMjYyLjQzOSIgaGVpZ2h0PSIzNSIgcng9IjYiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSIxOTAuNjY3IiB5PSI0MjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPjUuIFBpdm90IHN1IHVuIHB1bnRvIG51b3ZvPC90ZXh0PgogIDxsaW5lIHgxPSIxMDEuMzMzIiB5MT0iNDU1IiB4Mj0iMjc2IiB5Mj0iNDU1IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIyMCIgeT0iMjQiIHdpZHRoPSIxNjIuNjY3IiBoZWlnaHQ9Ijc2IiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxMDEuMzMzIiB5PSI2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+VHU8L3RleHQ+CiAgPHJlY3QgeD0iMTk4LjY2NyIgeT0iMjQiIHdpZHRoPSIxNjIuNjY3IiBoZWlnaHQ9Ijc2IiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIyODAiIHk9IjY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5NYWx0ZWdvPC90ZXh0PgogIDxyZWN0IHg9IjM3Ny4zMzMiIHk9IjI0IiB3aWR0aD0iMTYyLjY2NyIgaGVpZ2h0PSI3NiIgcng9IjgiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDU4LjY2NyIgeT0iNTYuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+Rm9udGk8L3RleHQ+CiAgPHRleHQgeD0iNDU4LjY2NyIgeT0iODEuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+cHViYmxpY2hlPC90ZXh0Pgo8L3N2Zz4K)
 
-## Concetti Fondamentali
+## Maltego è gratis? Piani e prezzi
 
-| Concetto     | Cosa significa                                              | Esempio                                 |
-| ------------ | ----------------------------------------------------------- | --------------------------------------- |
-| Entity       | Un oggetto rappresentato nel grafo                          | `example.com`, un IP, un'email          |
-| Transform    | Un'operazione che parte da un'entity e ne genera altre      | Domain → DNS Name                       |
-| Relationship | Il collegamento visualizzato tra due entity                 | Domain → IPv4                           |
-| Pivot        | Usare un'entity appena trovata come nuovo punto di partenza | IP → Netblock → altri IP                |
-| Machine      | Una sequenza di transform preconfigurata                    | Domain → footprint completo in un click |
+Sì, esiste un piano gratuito senza scadenza. Si chiama **Basic** e comprende la Community Edition, spesso abbreviata in Maltego CE. Questi sono i prezzi letti sul sito ufficiale il 1° gennaio 2027:
 
-**Pivot** è il concetto che rende Maltego diverso da una semplice query: ogni salto aumenta la superficie informativa raccolta, ma aumenta anche il rischio di introdurre risultati non correlati o falsi positivi — un pivot non validato può portarti fuori strada tanto quanto uno buono ti porta a un finding reale.
+| Piano | Prezzo | Crediti al mese |
+| --- | --- | --- |
+| Basic | 0 euro | 200 |
+| Basic+ | 0 euro, con email governativa o di un'organizzazione | 1.000 |
+| Entry | 3.000 euro all'anno | 10.000 |
+| Professional | 7.500 euro all'anno | 20.000 o 40.000 |
+| Enterprise | Su richiesta | Da concordare |
 
-## Setup e Installazione
+La versione gratuita ha due limiti che noterai presto: **24 risultati per ogni Transform** e **10.000 entity per grafo**. I crediti servono per i dati venduti da Maltego e quelli non usati si perdono a fine mese.
 
-Richiede Java 11+ e un account Paterva/Maltego.
+Nelle guide vecchie trovi ancora i nomi Classic e XL: oggi non sono più nella pagina dei prezzi. Se devi usare il piano gratuito per lavoro, controlla prima il contratto sul sito.
 
-```bash
-# Linux
-wget https://downloads.maltego.com/maltego-v4/linux/Maltego.v4.8.0.deb
-sudo dpkg -i Maltego.v4.8.0.deb
-```
+### Maltego license key, keygen e crack
 
-Su macOS e Windows: download da maltego.com, installer grafico standard.
+Non ti serve una chiave di licenza per il piano gratuito: accedi con un account, il **Maltego ID**. I «keygen» e i «crack» sono programmi di sconosciuti da eseguire sul tuo PC, cioè il modo più classico per prendersi un malware. In più, le ricerche passano dai server di Maltego e di altri fornitori, quindi un programma modificato non ti regala i dati a pagamento.
 
-| Edition   | Limiti indicativi                                    | Uso commerciale    |
-| --------- | ---------------------------------------------------- | ------------------ |
-| Community | Transform per run limitati, dimensione grafo ridotta | No, solo personale |
-| Classic   | Transform illimitati, grafo più grande               | Sì                 |
-| XL        | Nessun limite pratico, grafo illimitato              | Sì                 |
+## Maltego download e installazione
 
-I limiti esatti e i prezzi cambiano nel tempo — verifica sempre il piano corrente sul sito ufficiale prima di decidere, non fidarti di cifre trovate in guide vecchie (comprese quelle di Hackita).
+Scaricalo solo da **maltego.com**. Serve Java a 64 bit, versione 8, 11 o 17, e almeno 8 GB di RAM.
 
-Dopo l'installazione, dal Transform Hub installi i pacchetti che ti servono (Shodan, VirusTotal, Have I Been Pwned, e altri, alcuni richiedono API key propria). Verifica funzionamento: trascina un'entity Domain, imposta `example.com`, esegui "To DNS Name - NS" e controlla che tornino nameserver reali.
+| Sistema | Che cosa scegliere |
+| --- | --- |
+| Windows | Il file EXE con Java compreso, se non hai già Java |
+| Mac | Il file DMG, da trascinare in Applicazioni |
+| Linux | Il pacchetto DEB, RPM oppure ZIP |
+| Kali Linux | Il pacchetto `maltego`, con `apt` |
 
-## Workflow 1: Domain Investigation
-
-**Obiettivo:** mappare l'infrastruttura esposta di un dominio target.
-
-**Input:** entity Domain, valore `targetcorp.com`.
-
-**Transform:** esegui i transform DNS/WHOIS/netblock disponibili sull'entity.
-
-**Output tipico:**
-
-```text
-[targetcorp.com]
-    +-- [DNS Name: www.targetcorp.com]
-    +-- [DNS Name: mail.targetcorp.com]
-    +-- [MX Record: mail.targetcorp.com]
-    +-- [NS Record: ns1.targetcorp.com]
-    +-- [IPv4: 203.0.113.1]
-    +-- [Netblock: 203.0.113.0/24]
-```
-
-**Interpretazione:** ogni relazione qui è "il transform ha trovato questo dato", non "questo dato è confermato attivo". Un NS record vecchio o un IP non più in uso possono comparire lo stesso.
-
-**Pivot:** dall'IP, prova un transform verso Shodan per vedere porte e servizi esposti.
-
-**Validazione:** conferma con una query diretta — l'IP risponde davvero, il servizio indicato è ancora in ascolto:
+Su Kali:
 
 ```bash
-nmap -sV -p- 203.0.113.1
+sudo apt update
+sudo apt install maltego
 ```
 
-**Rilevanza offensiva:** questo primo giro ti dà la lista grezza di asset da prioritizzare, non ancora target validati.
+Su Ubuntu e Debian scarica il DEB e, dalla stessa cartella, usa il suo nome al posto di quello dell'esempio:
 
-## Workflow 2: Email → Person
-
-**Obiettivo:** costruire un profilo a partire da un indirizzo email aziendale.
-
-```text
-[john.doe@targetcorp.com]
-    +-- [Person: John Doe]
-        +-- [Profilo social pubblico]
-        +-- [Possibile breach exposure]
+```bash
+sudo apt install ./Maltego.deb
 ```
 
-**Interpretazione corretta della catena breach:** trovare un'email in un breach database significa che **quell'account è comparso in un dataset esposto**, non che hai una password in chiaro utilizzabile. La catena corretta da tenere a mente è:
+Al primo avvio scegli **Maltego ID**, poi **Online Activation** e **Browser Login**. Fai l'accesso nel browser e torna nel programma.
 
-```text
-Email
-  |
-Breach exposure (fonte, data)
-  |
-Servizio coinvolto nel breach
-  |
-Metadata della credenziale (hash, formato, se disponibile)
-  |
-Ipotesi di password reuse — da VALIDARE, mai da assumere
+## Come usare Maltego: la prima ricerca
+
+1. Apri un grafo nuovo.
+2. Trascina sul foglio un'entity **Domain** e scrivi il dominio: il tuo, o uno per cui hai un permesso.
+3. Fai clic destro: compare l'elenco delle Transform adatte a un dominio.
+4. Lancia prima quelle sul DNS: trovano nomi, server di posta e indirizzi IP.
+5. Scegli un risultato interessante e riparti da lì. Questo è il pivot.
+
+Lancia una Transform alla volta. Con «tutte insieme» consumi crediti e riempi il grafo di dati che non hai chiesto.
+
+### Le Machine: una ricerca già pronta
+
+Una Machine esegue più passaggi da sola. Premi **Run Machine**, scegline una, inserisci il dominio e premi **Finish**. Queste sono già comprese e gratuite:
+
+| Machine | Quando usarla |
+| --- | --- |
+| Footprint L1 | Primo sguardo a un dominio |
+| Footprint L2 e L3 | Ricerca più ampia, con più risultati da ripulire |
+| Footprint XXL | Aziende con molti domini |
+| Company Stalker | Email legate a un dominio |
+| Person - Email Address | Email di una persona |
+
+Parti da L1. Le altre allargano la ricerca e, con essa, anche gli errori.
+
+## Maltego OSINT: tre ricerche utili in un penetration test
+
+Gli esempi usano `example.com`. Usa le stesse mosse solo sul perimetro scritto nel tuo incarico.
+
+### Dal dominio ai server dimenticati
+
+È la ricerca che rende di più. Parti dal dominio, trova i sottodomini e guarda i nomi: `old`, `dev`, `staging` e `vpn` indicano spesso macchine che nessuno aggiorna.
+
+Una fonte ottima sono i **certificati HTTPS**: ogni certificato pubblico finisce in un registro aperto a tutti, con i nomi dei siti. Puoi leggerlo anche senza Maltego:
+
+```bash
+curl -s "https://crt.sh/?q=example.com&output=json" | jq -r '.[].name_value' | sort -u > subdomains.txt
 ```
 
-Se il dataset include un hash, va craccato offline con [hashcat](/articoli/hashcat/) prima di poter anche solo ipotizzare un riutilizzo; se include solo l'email, hai un indizio di esposizione, non una credenziale. Maltego ti dà la correlazione, non la prova.
+Dagli IP trovati vai verso [Shodan](/articoli/shodan/), che mostra porte e servizi già visti da altri senza che tu tocchi il server.
 
-**Pivot:** dal profilo LinkedIn trovato, un transform verso "Company from LinkedIn" ti dà lo storico datore di lavoro — utile per costruire pattern di username aziendali.
+### Dall'email alla persona
 
-## Workflow 3: IP → Infrastructure Mapping
+Da un indirizzo aziendale puoi risalire al nome, ai profili pubblici e allo schema delle email, per esempio nome punto cognome. Lo schema serve a preparare l'elenco degli utenti per una prova di password autorizzata.
 
-```text
-1. IPv4: 203.0.113.50
-2. Transform: To Netblock → 203.0.113.0/24
-3. Transform: To All IPs in block → fino a 256 IP
-4. Transform: To Websites → siti ospitati per IP
+Se l'email compare in una fuga di dati, hai trovato un **indizio, non una password**. Bisogna vedere che cosa contiene quella fuga. Se c'è un hash, va provato offline con [Hashcat](/articoli/hashcat/); se c'è solo l'email, sai soltanto che quell'account esisteva.
+
+### Dall'IP agli altri siti
+
+Dall'IP puoi passare alla rete e agli altri siti ospitati lì. Attenzione agli **hosting condivisi**: sullo stesso indirizzo possono vivere centinaia di siti di altre persone. Trovarsi vicini non vuol dire appartenere alla stessa azienda.
+
+## Controllare un risultato prima di crederci
+
+Una linea sul grafo dice «una fonte ha collegato questi due dati». Non dice che sia vero oggi. Prima di scriverlo in un report fatti tre domande: da quale fonte arriva, di quando è, lo conferma una seconda fonte?
+
+Per un dominio bastano tre comandi. I primi due chiedono informazioni a servizi pubblici, il terzo **contatta davvero il server**, quindi serve il permesso:
+
+```bash
+dig +short example.com A
+whois example.com
+nmap -Pn -sV -p 80,443 example.com
 ```
 
-**Filtro rumore:** dopo un pivot così ampio, filtra le entity senza relazioni (`Select → Filter → Remove entities without edges`) per tenere solo IP con siti attivi.
+## Importare dati da theHarvester in Maltego
 
-**Co-hosting:** da un sito trovato, "To Domains on same IP" rivela virtual host co-locati sullo stesso server — utile per scoprire domini collegati che non erano nello scope iniziale ma condividono infrastruttura.
+[theHarvester](/articoli/theharvester/) è più veloce a raccogliere email e sottodomini, Maltego è più bravo a mostrarli. Usali insieme. Prima raccogli e salva in JSON:
 
-## Attack Surface Discovery
-
-Non è una funzione builtin isolata, è il modo in cui incateni i workflow sopra con un obiettivo preciso:
-
-```text
-Domain
-  |
-Subdomain enumeration
-  |
-DNS resolution
-  |
-IP
-  |
-ASN / Netblock
-  |
-Servizi esposti (via Shodan o Nmap)
-  |
-Asset prioritizzati
+```bash
+theHarvester -d example.com -b crtsh -f harvest
 ```
 
-Maltego non sostituisce Nmap: Maltego correla intelligence passiva, Nmap valida attivamente cosa gira davvero su una porta. Usali in sequenza, non uno al posto dell'altro.
-
-### Forgotten Asset Discovery
-
-Un pivot particolarmente utile in un assessment: enumerare i sottodomini e cercare pattern che tradiscono ambienti dimenticati.
-
-```text
-target.com
-  |
-subdomain enumeration
-  |
-old.target.com / dev.target.com / staging.target.com / vpn.target.com
-  |
-DNS resolution di ciascuno
-  |
-verifica servizio attivo
-```
-
-Sono spesso i target più preziosi in un engagement proprio perché nessuno li patcha più: pannelli admin dimenticati, VPN gateway, ambienti di staging con credenziali di default.
-
-### Certificate Transparency come Fonte di Subdomain
-
-```text
-Domain
-  |
-Certificato TLS emesso
-  |
-Subject Alternative Names (SAN)
-  |
-Nuovi subdomain non trovati via DNS enumeration classica
-  |
-IP / servizio
-```
-
-I log di Certificate Transparency sono pubblici per policy dei CA — qualunque certificato emesso per un subdomain finisce lì, anche se quel subdomain non è mai stato pubblicizzato altrove.
-
-## Employee → Infrastructure Pivot
-
-```text
-Company
-  |
-Employee (LinkedIn/social)
-  |
-Corporate email (formato dedotto o trovato)
-  |
-Pattern username
-  |
-Verifica su infrastruttura pubblica (VPN, webmail, portali)
-```
-
-Utile per costruire una lista di username plausibili prima di una fase di password spraying autorizzata — la lista resta un'ipotesi da validare, non un elenco di account confermati.
-
-## Toolchain: Maltego + Altri Strumenti
-
-**Maltego → Nmap.** L'OSINT ti dà `dominio → IP → host prioritario`; Nmap verifica `IP → porte → servizi → versioni`. Sono fasi diverse, non intercambiabili.
-
-**Maltego → Shodan.** Transform diretto da IP a Shodan per porte, banner e tecnologie note senza scansionare tu stesso l'host.
-
-**Maltego → TheHarvester / Recon-ng / SpiderFoot.** Questi tool sono spesso più veloci per la raccolta grezza iniziale; puoi importare il loro output in Maltego per la fase di correlazione visuale:
+Poi salva questo script come `harvest_to_csv.py`. Crea una tabella con il dominio nella prima colonna e quello che è stato trovato nella seconda:
 
 ```python
-# Esempio: da output TheHarvester (JSON) a CSV importabile in Maltego
+import csv
 import json
+import sys
 
-with open('harvest.json') as f:
+domain, source, target = sys.argv[1:4]
+with open(source) as f:
     data = json.load(f)
-
-with open('maltego_import.csv', 'w') as out:
-    out.write("entity.type,entity.value\n")
-    for email in data.get('emails', []):
-        out.write(f"maltego.EmailAddress,{email}\n")
-    for host in data.get('hosts', []):
-        out.write(f"maltego.Domain,{host.split(':')[0]}\n")
+found = data.get("hosts", []) + data.get("emails", [])
+with open(target, "w", newline="") as f:
+    table = csv.writer(f)
+    table.writerow(["domain", "found"])
+    for value in sorted(set(found)):
+        table.writerow([domain, value.split(":")[0]])
+print(len(set(found)), "rows")
 ```
 
-Poi in Maltego: `File → Import → Entities from CSV`.
+```bash
+python3 harvest_to_csv.py example.com harvest.json maltego.csv
+```
 
-## Custom Transform in Python
+Con un file di prova il risultato è questo:
 
-Per data source non coperti dal Transform Hub — un database interno, un'API proprietaria — puoi scrivere un transform locale:
+```text
+domain,found
+example.com,info@example.com
+example.com,mail.example.com
+example.com,www.example.com
+```
+
+In Maltego apri la scheda **Import | Export**, scegli **Import a 3rd Party Table** e indica che cosa contiene ogni colonna. Il programma disegna le linee da solo.
+
+## Creare una Transform in Python
+
+Se hai una fonte tua, per esempio un inventario interno, puoi collegarla. Molte guide usano ancora `maltego-trx`, ma quel progetto è stato archiviato nel luglio 2026. Quello attuale si chiama **maltego-transforms** e vuole Python 3.11 o successivo.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install maltego-transforms maltego-transforms-std-entities
+```
+
+Questo `project.py` prende un dominio e restituisce i suoi indirizzi IP:
 
 ```python
-#!/usr/bin/env python3
-from maltego_trx.entities import IPAddress
-from maltego_trx.transform import DiscoverableTransform
+import socket
 
-class DomainToIP(DiscoverableTransform):
-    """Domain -> IP via query a un DB interno"""
+from maltego.entities import Domain, IPv4Address
+from maltego.model.context import MaltegoContext
+from maltego.server import MaltegoServerSettings, ServerHTTPSettings, register_transform, run_server
 
-    @classmethod
-    def create_entities(cls, request, response):
-        domain = request.Value
-        ips = query_internal_db(domain)
-        for ip in ips:
-            response.addEntity(IPAddress, ip)
-        return response
 
-def query_internal_db(domain):
-    # sostituisci con la query reale al tuo datastore
-    return ["203.0.113.1", "203.0.113.2"]
+@register_transform(display_name="Domain to IP [Lab]", transform_set="Lab")
+async def domain_to_ip(input_entity: Domain, context: MaltegoContext) -> list[IPv4Address]:
+    found = socket.getaddrinfo(input_entity.value, None, socket.AF_INET, socket.SOCK_STREAM)
+    return [IPv4Address(item[4][0]) for item in found]
+
+
+if __name__ == "__main__":
+    run_server(settings=MaltegoServerSettings(
+        server_name="Lab", ns="lab.dns", author="Lab",
+        http_settings=ServerHTTPSettings(protocol="http"),
+    ))
 ```
+
+Avvialo e, da un altro terminale, controlla che la Transform ci sia:
 
 ```bash
-pip install maltego-trx
-python transform.py --register
+python project.py
+curl -s http://127.0.0.1:3000/transforms
 ```
 
-Poi registri il transform in `Transforms → New Local Transform`, indicando entity di input/output e comando da eseguire.
+In laboratorio la funzione, con il dominio `localhost`, ha restituito `127.0.0.1`. Per usarla nel programma aggiungi a Maltego l'indirizzo del server locale, che finisce con `/seed`. Lascia il server solo sul tuo PC: chi lo raggiunge può usare la tua fonte.
 
-Per un transform basato su API HTTP esterna, lo schema è identico ma la query interna diventa una `requests.get(...)`: gestisci sempre errori (mai far crashare il transform, restituisci una response vuota), rate limiting e caching per evitare query duplicate sulla stessa entity.
+## Maltego lascia tracce?
 
-## Machine vs Transform Manuali
+Di solito il bersaglio non vede nulla, perché Maltego chiede a fonti esterne. Ci sono però due eccezioni:
 
-Le **Machine** incatenano più transform in un'unica esecuzione (es. da un dominio a un footprint completo in pochi minuti). Comode per un primo giro rapido, ma il set esatto di transform eseguiti e i tempi dipendono dalla versione installata e dai transform disponibili nel tuo Transform Hub — non assumere che una Machine con lo stesso nome faccia esattamente le stesse query in ogni installazione.
+- **alcune Transform contattano il sito**, per esempio quelle che ne fanno una copia o uno screenshot;
+- **il fornitore dei dati sa che cosa hai cercato**, con quale account e quando.
 
-Per un lavoro mirato (un dominio specifico, un filtro preciso), eseguire i transform uno alla volta ti dà più controllo su cosa stai davvero interrogando e quanto rumore stai generando verso le API di terze parti.
+Per un cliente usa account e chiavi separati, leggi la descrizione della Transform prima di lanciarla e a fine lavoro cancella grafi e chiavi. Ricorda anche che stai raccogliendo dati di persone vere: in Europa vale il GDPR, anche quando l'informazione è pubblica.
 
-## Validare un Risultato Prima di Trattarlo come Finding
+## Come difendersi: ridurre quello che Maltego trova su di te
 
-Correlazione non è prova. Prima di riportare qualcosa come finding, verifica:
+- **Fai la ricerca sul tuo dominio** un paio di volte all'anno e confronta le mappe.
+- **Spegni i sottodomini vecchi** e togli anche il record DNS.
+- **Non mettere nomi riservati nei certificati**: finiscono in un registro pubblico.
+- **Controlla le email aziendali** nelle fughe di dati e cambia le password coinvolte.
+- **Togli i dettagli tecnici** da annunci di lavoro, profili e documenti pubblicati. Autore e programmi nascosti nei file si trovano con [FOCA](/articoli/foca/).
 
-1. **Source** — quale transform/provider ha generato il dato.
-2. **Timestamp** — quanto è recente l'informazione (un DNS record di 3 anni fa può non valere più).
-3. **Second source** — un'altra fonte indipendente conferma lo stesso dato?
-4. **Manual validation** — hai verificato attivamente (Nmap, connessione diretta) quando applicabile e autorizzato?
+## Alternative a Maltego
 
-```text
-Maltego: example.com -> IP 203.0.113.10
-Shodan:  porta 443 aperta su quell'IP
-DNS:     hostname coerente
-Cert. Transparency: certificato valido per lo stesso dominio
-```
+| Programma | Scelta giusta quando |
+| --- | --- |
+| [theHarvester](/articoli/theharvester/) | Vuoi email e sottodomini in fretta |
+| [SpiderFoot](/articoli/spiderfoot/) | Vuoi lanciare molti controlli in automatico |
+| [Recon-ng](/articoli/reconng/) | Lavori da terminale e vuoi ripetere gli stessi passaggi |
+| Maltego | Devi capire e mostrare i collegamenti |
 
-Quattro fonti indipendenti che convergono sono un finding solido. Una singola relazione nel grafo, da sola, è un'ipotesi.
+Sono tutti utilizzabili gratis, almeno in una versione. Un percorso comodo è raccogliere con uno dei primi tre, mettere in ordine con Maltego e verificare a mano.
 
-## Graph Layout e Filtro
+## Problemi comuni
 
-Layout disponibili: Organic (default, force-directed, buono sotto le poche centinaia di nodi), Hierarchical (per catene/timeline), Circular (per analisi hub-and-spoke), Block (per output da presentazione).
+| Problema | Causa probabile | Soluzione |
+| --- | --- | --- |
+| Maltego non parte | Java manca o è della versione sbagliata | Installa Java 17 a 64 bit, o il pacchetto Windows con Java compreso |
+| Zero risultati | Manca una chiave, oppure i crediti sono finiti | Controlla le impostazioni della Transform e il tuo account |
+| Sempre 24 risultati | È il limite della versione gratuita | Parti da un dato più preciso |
+| Grafo illeggibile | Troppi punti | Cancella quelli senza collegamenti e dividi in più file |
 
-```text
-Edit → Select → By Type → filtra per tipo di entity
-Filter Tab → condizioni su proprietà (es. IP che inizia con un prefisso specifico)
-Right-click → Hide Selection → nascondi rumore senza cancellare
-```
+## Domande frequenti
 
-## Performance e Scala
+**Maltego è sicuro e affidabile?** Il programma ufficiale sì, se lo scarichi dal sito. I risultati invece vanno controllati: dipendono dalle fonti.
 
-Su grafi grandi (migliaia di entity), le prestazioni degradano — quanto esattamente dipende da versione, hardware e piano, quindi evita di fidarti di numeri precisi trovati altrove senza verificarli sulla tua installazione. Strategie pratiche indipendenti dalla versione:
+**Maltego è legale?** Sì. Conta come lo usi: raccogliere dati su una persona senza un motivo valido può violare la privacy, e provare ad accedere ai sistemi trovati senza permesso è reato.
 
-* dividi un'investigazione ampia in più file di grafo invece di un unico grafo enorme;
-* rimuovi periodicamente entity senza relazioni;
-* preferisci transform locali a chiamate API quando possibile, sono più veloci e non consumano quota.
+**Si può usare Maltego online?** Sì, esiste una versione di Maltego Graph per il browser. Dal tuo account vedi se il tuo piano la comprende.
 
-Se l'interfaccia rallenta pesantemente, aumenta l'heap Java nello script di avvio (`-Xmx` nel file di configurazione) — il valore giusto dipende dalla RAM disponibile sulla tua macchina, non esiste un numero universale corretto.
+**Maltego scansiona le porte?** No, non è il suo lavoro. Può mostrarti dati già raccolti da altri, come quelli di Shodan. Per una scansione usa Nmap.
 
-## OPSEC: Cosa Vede Realmente il Target
+## Fonti
 
-Distingui sempre tra due categorie di transform:
-
-**Passive (la maggioranza)** — interrogano fonti terze (WHOIS, DNS pubblico, Certificate Transparency, breach database, API commerciali). Il target normalmente non riceve traffico diretto da te; il *provider* della fonte, però, registra la tua query: account, API key, timestamp, IP sorgente usato per interrogarlo.
-
-**Active** — alcuni transform (in particolare quelli che fanno screenshot o verifiche dirette su un servizio) generano traffico che arriva davvero al target. Verifica sempre cosa fa uno specifico transform prima di assumere che sia "solo OSINT passivo" — non esiste una regola valida per tutti i transform indistintamente.
-
-Pratiche utili in un engagement autorizzato:
-
-* account/API key separati per cliente, revocati a fine assessment;
-* se serve, instrada le query tramite proxy;
-* preferisci i transform locali quando la fonte lo permette, per ridurre la dipendenza da servizi terzi che loggano ogni interrogazione.
-
-```bash
-# cleanup post-engagement
-rm -rf ~/.maltego/graphs/*
-rm -rf ~/.maltego/cache/*
-# revoca le API key configurate per quel cliente
-```
-
-## Troubleshooting
-
-**"Transform returned 0 results"** — verifica prima l'API key nel Transform Manager (`Test`), poi la quota residua sul dashboard del provider, poi la connettività/proxy.
-
-**`OutOfMemoryError: Java heap space`** — aumenta `-Xmx` nello script di avvio in base alla RAM disponibile.
-
-**UI lenta su grafi grandi** — filtra entity orfane, chiudi pannelli non necessari, disabilita animazioni nelle preferenze, o dividi il grafo.
-
-**Transform Hub non si installa** — scarica il pacchetto `.mtz` manualmente e importalo via `Transforms → Import Configuration`.
-
-## Maltego vs Alternative
-
-| Tool                                                      | Punto di forza                   | Limite                                    | Uso tipico                                      |
-| --------------------------------------------------------- | -------------------------------- | ----------------------------------------- | ----------------------------------------------- |
-| Maltego                                                   | Correlazione visuale multi-hop   | Dipende da transform/provider configurati | OSINT + attack surface, presentazione risultati |
-| [Recon-ng](/articoli/reconng/)          | Workflow CLI scriptabile         | Nessuna visualizzazione grafica nativa    | Recon automatizzato/ripetibile                  |
-| [SpiderFoot](/articoli/spiderfoot/)     | Automazione molto ampia, GUI web | Genera più rumore, meno controllo fine    | Broad OSINT, monitoraggio continuo              |
-| [TheHarvester](/articoli/theharvester/) | Velocissimo per email/subdomain  | Scope volutamente ristretto               | Primo giro rapido di recon                      |
-| Gephi                                                     | Analisi di grafo pura            | Non raccoglie dati OSINT da solo          | Analisi su dataset già estratti                 |
-
-Non sono necessariamente in competizione: un workflow comune è raccolta rapida con TheHarvester/Recon-ng, poi correlazione visuale in Maltego, poi validazione attiva con Nmap/Shodan sui candidati emersi.
-
-## Hardening: Ridurre la Propria Esposizione OSINT
-
-* minimizza le informazioni aziendali pubbliche non necessarie (filing, job posting con dettagli tecnici);
-* monitora periodicamente i log di Certificate Transparency per il tuo dominio: ogni certificato emesso è pubblico comunque tu lo voglia o no;
-* rimuovi subdomain dimenticati invece di lasciarli risolvere silenziosamente;
-* privacy guard su WHOIS dove disponibile;
-* monitoraggio breach (es. Have I Been Pwned) per gli indirizzi aziendali principali;
-* formazione dei dipendenti su cosa pubblicano su LinkedIn/social a livello di dettaglio tecnico interno.
-
-Quello che non puoi mitigare: dati storici già indicizzati (Archive.org, cache), filing regolatori pubblici, documenti di tribunale, breach già avvenuti e pubblicati.
-
-## Cheat Sheet
-
-```text
-# ENTITY
-Trascina dalla palette -> canvas
-Doppio click -> modifica valore
-Click destro -> Run Transform -> seleziona
-
-# TRANSFORM
-Click destro -> All Transforms (esegue tutti gli applicabili)
-Click destro -> Run Machine -> workflow preconfigurato
-
-# LAYOUT
-View -> Layout -> Organic / Hierarchical / Circular / Block
-
-# FILTRO
-Edit -> Select -> By Type
-Filter Tab -> condizioni su proprietà
-Click destro -> Hide Selection
-
-# EXPORT
-File -> Save Graph -> .mtgx
-File -> Export -> PDF / GEXF / GraphML / CSV
-File -> Import -> Entities from CSV
-
-# SVILUPPO TRANSFORM
-pip install maltego-trx
-class extends DiscoverableTransform
-Transforms -> New Local Transform
-```
-
-## FAQ
-
-**Cos'è Maltego?**
-Una piattaforma di OSINT e graph analysis che collega entity da fonti diverse tramite transform, visualizzando le relazioni scoperte come grafo.
-
-**Maltego fa port scanning?**
-Non è il suo scopo principale. Alcuni transform di terze parti (es. Shodan) restituiscono dati già raccolti da scan altrui; per una validazione attiva diretta usa uno strumento dedicato come Nmap.
-
-**Maltego è passivo?**
-Dipende dal transform specifico. La maggior parte lo è (interroga fonti terze), ma alcuni generano traffico diretto verso il target — verifica sempre il comportamento del singolo transform prima di darlo per scontato.
-
-**Qual è la differenza tra Entity e Transform?**
-L'entity è l'oggetto (un dominio, un IP, un'email); il transform è l'operazione che, partendo da quell'entity, ne trova di nuove correlate.
-
-**Trovare un'email in un breach dà accesso a una password?**
-No. Dà un'indicazione di esposizione, non una credenziale utilizzabile. Serve verificare cosa contiene davvero il dataset (email soltanto, hash, o altro) prima di ipotizzare qualsiasi riutilizzo.
-
-**Maltego è utile in un penetration test?**
-Sì, soprattutto nella fase di reconnaissance passiva e mappatura dell'attack surface — ma resta un tool di intelligence e correlazione, non di exploitation: la validazione attiva richiede altri strumenti.
-
-***
-
-**Uso consentito solo su target per cui hai autorizzazione scritta esplicita.** L'uso per investigazioni non autorizzate può violare normative sulla privacy (GDPR incluso) e i termini di servizio dei provider di dati integrati. L'uso commerciale richiede licenza Classic o XL — verifica i termini aggiornati sul sito ufficiale di Maltego.
+- [Maltego Docs: limiti della Community Edition](https://docs.maltego.com/support/solutions/articles/15000018947-what-is-maltego-graph-community-edition-ce-)
+- [Maltego Docs: installazione, requisiti e attivazione](https://docs.maltego.com/support/solutions/articles/15000008704-installing-maltego-graph-desktop-)
+- [Maltego Docs: Machines e importazione di tabelle](https://docs.maltego.com/support/solutions/articles/15000047415-introduction-to-maltego-machines)

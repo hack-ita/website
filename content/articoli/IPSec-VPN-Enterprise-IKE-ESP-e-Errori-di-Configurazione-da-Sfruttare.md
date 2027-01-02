@@ -393,7 +393,7 @@ Riferimento ufficiale: [RFC 4301 — Security Architecture for the Internet Prot
 ***
 
 Le VPN IPSec sono spesso considerate sicure per definizione. Un penetration test dedicato può rivelare configurazioni legacy o errori di deployment che i tool automatici non trovano.
-Scopri il servizio su [hackita.it/servizi](/servizi).
+Scopri il servizio su [hackita.it/servizi](/servizi/).
 
 Se HackITA ti aiuta nel percorso verso l'offensive security:
-[hackita.it/supporto](/supporto)
+[hackita.it/supporto](/supporto/)

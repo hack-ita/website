@@ -1,4 +1,9 @@
 defaultContentLanguage: it
+# Category, tag and subcategory pages are divided: 24 articles each, at <page>/page/2/ and so on
+# (layouts/_partials/seo/paginatore.html). disableAliases: no /page/1/ that only sends back.
+pagination:
+  pagerSize: 24
+  disableAliases: true
 enableRobotsTXT: true
 enableEmoji: true
 enableGitInfo: false
@@ -24,7 +29,7 @@ outputs:
     - rss
 baseURL: 'https://hackita.it'
 languageCode: it
-title: Ethical Hacking | Pentest e Sicurezza Informatica | Hackita
+title: Ethical Hacking | Pentest e Sicurezza Informatica | HackITA
 
 # Google Analytics 4. Paste the client's Measurement ID (G-XXXXXXXXXX) below to
 # activate. While empty, Hugo's internal GA template emits nothing, so the site
@@ -32,3 +37,44 @@ title: Ethical Hacking | Pentest e Sicurezza Informatica | Hackita
 services:
   googleAnalytics:
     ID: 'G-8WZE2PK022'
+
+# Six addresses belong to two articles each, and the build kept the one that came last by chance. These are the six files
+# the public site does not serve (read on 1/1/2027): they stay in the repository, without a page and outside every list,
+# so the address always opens the same article. Here and not in their front matter: TinaCMS does not know the field.
+cascade:
+  - build:
+      render: never
+      list: never
+    target:
+      path: /articoli/web-cache-poisoning-cos-come-funziona-e-come-sfruttarlo
+      lang: it
+  - build:
+      render: never
+      list: never
+    target:
+      path: /articoli/injection-attack-guida-completa-a-tutti-i-tipi-di-iniezione
+      lang: it
+  - build:
+      render: never
+      list: never
+    target:
+      path: /articoli/lazagne-estrazione-password-da-browser-e-applicazioni
+      lang: it
+  - build:
+      render: never
+      list: never
+    target:
+      path: /articoli/ldapsearch-enumerazione-ldap-e-active-directory-da-linux
+      lang: it
+  - build:
+      render: never
+      list: never
+    target:
+      path: /articoli/smbexec-esecuzione-remota-smb-e-lateral-movement-in-active-directory
+      lang: it
+  - build:
+      render: never
+      list: never
+    target:
+      path: /articoli/sshuttle-pivoting-e-tunneling-trasparente-via-ssh-verso-reti-interne
+      lang: it

@@ -348,4 +348,4 @@ SeSecurityPrivilege è il privilegio per l'OpSec del red teamer — ma prima di 
 
 **Riferimenti:** [SetACL](https://helgeklein.com/setacl/) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/manage-auditing-and-security-log)
 
-Per approfondire le tecniche red team e OpSec su Windows: [hackita.it/servizi](/servizi)
+Per approfondire le tecniche red team e OpSec su Windows: [hackita.it/servizi](/servizi/)

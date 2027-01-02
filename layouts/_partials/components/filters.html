@@ -1,11 +1,11 @@
 {{/* =====================================
    TAXONOMY FILTERS (CATEGORY + SUBCATEGORY)
    Source of truth:
-   - Categories  → .Site.Taxonomies.categories
+   - Categories  → shared/categorie.html (the Italian /categories pages)
    - Subcategories → category _index.md (subcategories)
 ===================================== */}}
 
-{{ $site := .Site }}
+{{ $categorie := sort (partialCached "shared/categorie.html" . site.Language.Lang) "nome" }}
 {{ $currentCategory := "" }}
 {{ $isCategoryPage := false }}
 
@@ -18,7 +18,7 @@
 {{ end }}
 
 <div class="flex flex-col gap-5 sm:flex-row sm:justify-between sm:items-center mb-10">
-  <h4 class="heading-sm text-dark dark:text-light">Filtri</h4>
+  <h4 class="heading-sm text-dark dark:text-light">{{ T "filtri" }}</h4>
 
   <div
     id="taxonomyFilters"
@@ -28,7 +28,7 @@
     {{/* CATEGORY FILTER */}}
     <div class="flex flex-col gap-1">
       <label class="text-sm font-medium uppercase text-dark dark:text-light">
-        Categoria
+        {{ T "categoria" }}
       </label>
       <select
         id="filter-category"
@@ -39,10 +39,10 @@
                py-2 text-sm uppercase
                text-dark dark:text-light
                focus:outline-none focus:ring-2 focus:ring-primary transition">
-        <option value="all">TUTTE</option>
-        {{ range $site.Taxonomies.categories }}
-          <option value="{{ .Page.Title | urlize }}">
-            {{ .Page.Title }}
+        <option value="all">{{ T "tutte" }}</option>
+        {{ range $categorie }}
+          <option value="{{ .id }}">
+            {{ .etichetta }}
           </option>
         {{ end }}
       </select>
@@ -51,7 +51,7 @@
     {{/* SUBCATEGORY FILTER */}}
     <div class="flex flex-col gap-1">
       <label class="text-sm font-medium uppercase text-dark dark:text-light">
-        Sottocategoria
+        {{ T "sottocategoria" }}
       </label>
       <select
         id="filter-subcategory"
@@ -62,14 +62,14 @@
                text-dark dark:text-light
                opacity-60 cursor-not-allowed
                focus:outline-none focus:ring-2 focus:ring-primary transition">
-        <option>SELEZIONA CATEGORIA</option>
+        <option>{{ T "seleziona_categoria" }}</option>
       </select>
     </div>
 
     <button
       type="button"
       class="text-sm font-medium text-primary hover:underline transition uppercase clear-filters text-start sm:text-center">
-      Azzera filtri
+      {{ T "azzera_filtri" }}
     </button>
 
   </div>
@@ -81,15 +81,14 @@
 <script type="application/json" id="categorySubcategoryMap">
 {
 {{- $first := true -}}
-{{- range $term, $termPages := $site.Taxonomies.categories -}}
-  {{- $catPage := $termPages.Page -}}
+{{- range $categorie -}}
   {{- if not $first }},{{ end -}}
-  "{{ $term | urlize }}": [
-    {{- with $catPage.Params.subcategories -}}
+  "{{ .id }}": [
+    {{- with .sotto -}}
       {{- range $i, $sc := . -}}
         {{- if $i }},{{ end -}}
         {
-          "label": "{{ $sc }}",
+          "label": "{{ partial "shared/etichetta.html" (dict "gruppo" "sub" "nome" $sc) }}",
           "value": "{{ $sc | urlize }}"
         }
       {{- end -}}

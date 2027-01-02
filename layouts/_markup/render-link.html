@@ -1,10 +1,9 @@
 {{- /*
-  Link render hook. Converts absolute internal links (https://hackita.it/...)
-  to root-relative paths so they resolve on whichever language sub-domain the
-  visitor is on (GTranslate keeps relative links on the current host). Runs at
-  build time, so it covers every current and future article regardless of how
-  the link was authored in TinaCMS. shop./en./de./... sub-domains and external
-  links are left untouched.
+  Link render hook, at build time, for every article however the link was written in TinaCMS.
+  - Absolute internal links (https://hackita.it/...) become root-relative; shop. and external links are left alone.
+  - On the translated pages a link to an Italian article goes to its version in the same language; when there is
+    none it goes to the Italian page, marked with hreflang="it". The #section is dropped on a translated article:
+    its headings have other names.
 */ -}}
 {{- $u := .Destination -}}
 {{- if eq $u "https://hackita.it" -}}
@@ -12,4 +11,16 @@
 {{- else if strings.HasPrefix $u "https://hackita.it/" -}}
   {{- $u = strings.TrimPrefix "https://hackita.it" $u -}}
 {{- end -}}
-<a href="{{ $u | safeURL }}"{{ with .Title }} title="{{ . | safeHTML }}"{{ end }}{{ if strings.HasPrefix $u "http" }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- $italiano := false -}}
+{{- if and (ne site.Language.Lang "it") (strings.HasPrefix $u "/") (not (strings.HasPrefix $u "//")) -}}
+  {{- $p := strings.TrimSuffix "/" (index (split (index (split $u "#") 0) "?") 0) -}}
+  {{- $nuovo := "" -}}
+  {{- if eq $p "" -}}{{- $nuovo = site.Home.RelPermalink -}}
+  {{- else if eq $p "/articoli" -}}{{- with site.GetPage "/articoli" -}}{{- $nuovo = .RelPermalink -}}{{- end -}}
+  {{- else if strings.HasPrefix $p "/articoli/" -}}
+    {{- with index (partialCached "seo/indirizzi.html" .Page site.Language.Lang) (path.Base $p) -}}{{- $nuovo = .RelPermalink -}}{{- end -}}
+  {{- end -}}
+  {{- if $nuovo -}}{{- $u = $nuovo -}}
+  {{- else if not (strings.HasPrefix $p (printf "/%s/" site.Language.Lang)) -}}{{- $italiano = true -}}{{- end -}}
+{{- end -}}
+<a href="{{ $u | safeURL }}"{{ with .Title }} title="{{ . | safeHTML }}"{{ end }}{{ if $italiano }} hreflang="it"{{ end }}{{ if strings.HasPrefix $u "http" }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>{{- /* no space between a link and the comma after it */ -}}

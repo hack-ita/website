@@ -310,4 +310,4 @@ Potenzialmente miliardi di righe. La REST API con scanner non ha limiti di defau
 
 Riferimento: Apache HBase Reference Guide, HBase REST API, HackTricks Hadoop/HBase. Uso esclusivo in ambienti autorizzati.
 
-> Il tuo cluster HBase è raggiungibile dalla rete aziendale senza autenticazione? [Verifica con un assessment HackIta](/servizi) prima che miliardi di record finiscano nelle mani sbagliate. Per imparare il pentesting Big Data: [formazione 1:1](/formazione).
+> Il tuo cluster HBase è raggiungibile dalla rete aziendale senza autenticazione? [Verifica con un assessment HackIta](/servizi/penetration-testing/) prima che miliardi di record finiscano nelle mani sbagliate. Per imparare il pentesting Big Data: [formazione 1:1](/servizi/formazione/).

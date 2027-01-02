@@ -5,7 +5,7 @@
     <div class="space-y-10">
       {{/* Dripping HackITA wordmark and, below it, the hood: transparent images, so they sit on the footer colour.
            On the light theme a thin shadow keeps the silver "ITA" readable. */}}
-      <a href="{{ "/" | relURL }}" class="inline-flex flex-col items-center gap-3" aria-label="HackITA - home">
+      <a href="{{ site.Home.RelPermalink }}" class="inline-flex flex-col items-center gap-3" aria-label="HackITA - home">
         <img src="{{ "images/hackita-wordmark.webp" | relURL }}" alt="HackITA" width="480" height="160"
              class="w-60 h-auto drop-shadow-[0_1px_1px_rgba(0,0,0,0.85)] dark:drop-shadow-none" loading="lazy" decoding="async">
         <img src="{{ "images/hackita-hood.webp" | relURL }}" alt="" width="160" height="158"
@@ -16,7 +16,7 @@
            so we never emit an empty labelled <ul> to screen readers. */}}
       {{ $s := site.Params.social }}
       {{ if or $s.facebook $s.instagram $s.tiktok $s.youtube $s.telegram $s.twitter $s.linkedin }}
-      <ul class="flex flex-wrap gap-7 items-stretch" aria-label="Follow Hackita on social media">
+      <ul class="flex flex-wrap gap-7 items-stretch" aria-label="Follow HackITA on social media">
         {{/* facebook */}}
         {{ with site.Params.social.facebook }}
         <li>
@@ -93,7 +93,7 @@
 
     <!-- Quick Links -->
     <nav class="flex flex-col gap-5" aria-label="Footer Quick Links">
-      <strong class="heading-sm text-primary">Link rapidi</strong>
+      <strong class="heading-sm text-primary">{{ T "link_rapidi" }}</strong>
       <ul class="flex flex-col gap-3">
         {{ range site.Menus.footer }}
         <li>
@@ -107,7 +107,7 @@
     <!-- Disclaimer -->
     {{ with site.Params.footer.disclaimer }}
     <div class="flex flex-col gap-5">
-      <strong class="heading-sm text-primary">Disclaimer</strong>
+      <strong class="heading-sm text-primary">{{ T "avvertenza" }}</strong>
       <p class="text-dark dark:text-light text-pretty">{{ . }}</p>
     </div>
     {{ end }}
@@ -118,6 +118,6 @@
 
   <!-- Copyright -->
   <div class="px-5 text-dark dark:text-light text-center pb-10">
-    <span class="text-primary">Hackita</span>&copy; {{ now.Year }}. Tutti i diritti riservati.
+    <span class="text-primary">HackITA</span>&copy; {{ now.Year }}. {{ T "diritti_riservati" }}
   </div>
 </footer>

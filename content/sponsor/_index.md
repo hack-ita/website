@@ -1,6 +1,8 @@
 ---
 title: 'Sponsorizza HackITA: Pubblicità e Guest Post'
-description: 'Porta il tuo brand davanti a pentester, red teamer e analisti SOC in 6 lingue: guide sponsorizzate, guest post e partnership su HackITA. Richiedi una proposta.'
+seo_title: "Sponsorizza HackITA: pubblicità e guest post | HackITA"
+hero_title: "Sponsorizza HackITA"
+description: "Porta il tuo prodotto davanti a chi studia e lavora nella sicurezza offensiva: guide sponsorizzate, guest post e partnership, sempre dichiarati ai lettori."
 sitemap:
   disable: false
 ---

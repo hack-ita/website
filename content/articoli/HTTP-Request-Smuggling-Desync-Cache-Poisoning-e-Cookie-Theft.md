@@ -329,4 +329,4 @@ IMPATTO
 
 ***
 
-> Il tuo proxy e il backend concordano su Content-Length vs Transfer-Encoding? [Penetration test HackIta](/servizi). Dal desync al credential theft: [formazione 1:1](/formazione).
+> Il tuo proxy e il backend concordano su Content-Length vs Transfer-Encoding? [Penetration test HackIta](/servizi/penetration-testing/). Dal desync al credential theft: [formazione 1:1](/servizi/formazione/).

@@ -167,4 +167,4 @@ Identico alla porta 1900: disabilita UPnP se non necessario. Limita alla LAN. Fi
 
 Riferimento: UPnP Device Architecture 2.0, UPnP IGD specification. Uso esclusivo in ambienti autorizzati.
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

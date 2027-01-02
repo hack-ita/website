@@ -1,18 +1,21 @@
+{{- /* for: the field name Netlify stores (Italian in every language, so all messages land in the same columns);
+       the visible label is the translation of that name. */ -}}
 {{ $id := .for | urlize }}
+{{ $label := T (printf "campo_%s" ($id | replaceRE "[^a-z0-9]+" "_")) | default .for }}
 <div class="hn-input-orbit hn-input-orbit-red{{ if eq .type "textarea" }} hn-input-orbit-area{{ end }}">
     <div class="hn-input-orbit-border">
-        <label for="{{ $id }}" class="sr-only">{{ .for }}</label>
+        <label for="{{ $id }}" class="sr-only">{{ $label }}</label>
         {{ if eq .type "textarea" }}
         <textarea
             id="{{ $id }}"
             name="{{ .for }}"
             rows="4"
-            placeholder="{{ .for }}"
+            placeholder="{{ $label }}"
             class="hn-input hn-field hn-input-area"
-            aria-label="{{ .for }}"
+            aria-label="{{ $label }}"
             {{ if eq .required "true" }}required{{ end }}
             {{ with .minlength }}minlength="{{ . }}"
-            oninvalid="this.setCustomValidity('Il messaggio deve contenere almeno {{ . }} caratteri.')"
+            oninvalid="this.setCustomValidity({{ T "messaggio_minimo" (dict "n" .) }})"
             oninput="this.setCustomValidity('')"{{ end }}
         ></textarea>
         {{ else }}
@@ -20,9 +23,9 @@
             id="{{ $id }}"
             type="{{ .type }}"
             name="{{ .for }}"
-            placeholder="{{ .for }}"
+            placeholder="{{ $label }}"
             class="hn-input hn-field"
-            aria-label="{{ .for }}"
+            aria-label="{{ $label }}"
             {{ if eq .required "true" }}required{{ end }}
             {{ with .minlength }}minlength="{{ . }}"{{ end }}
         />

@@ -211,4 +211,4 @@ IMPATTO
 
 ***
 
-> I tuoi record DNS puntano a servizi ancora attivi? I cookie hanno `Domain=.target.com`? [Penetration test HackIta](/servizi). Dal CNAME dimenticato all'account takeover: [formazione 1:1](/formazione).
+> I tuoi record DNS puntano a servizi ancora attivi? I cookie hanno `Domain=.target.com`? [Penetration test HackIta](/servizi/penetration-testing/). Dal CNAME dimenticato all'account takeover: [formazione 1:1](/servizi/formazione/).

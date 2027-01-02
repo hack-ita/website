@@ -1,0 +1,16 @@
+{{- /* The <title>: "seo_title" of the front matter when there is one (written whole, name of the site included),
+       else the title of the page and the name of the site. The "title" of a category cannot change: the menu, the
+       filters and the articles use it. */ -}}
+{{- $marca := site.Params.brand | default "HackITA" -}}
+{{- $t := "" -}}
+{{- if eq .Kind "404" -}}{{- $t = printf "%s | %s" (T "pagina_non_trovata") $marca -}}
+{{- else if .Params.seo_title -}}{{- $t = .Params.seo_title -}}
+{{- else if .IsHome -}}{{- $t = site.Title -}}
+{{- else -}}{{- $t = printf "%s | %s" .Title $marca -}}
+{{- end -}}
+{{- $n := partial "seo/numero-pagina.html" . -}}
+{{- if gt $n 1 -}}
+  {{- $coda := printf " | %s" $marca -}}
+  {{- $t = printf "%s, %s%s" (strings.TrimSuffix $coda $t) (T "pagina_numero" (dict "n" $n)) $coda -}}
+{{- end -}}
+{{- return $t -}}

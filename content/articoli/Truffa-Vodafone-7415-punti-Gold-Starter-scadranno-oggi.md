@@ -6,7 +6,7 @@ image: /truffa-vodafone-7415-punti-smishing-settembre-2026.webp
 draft: false
 date: 2026-09-04T00:00:00.000Z
 categories:
-  - guides-resources
+  - truffe-phishing
 subcategories:
   - tecniche
 tags:

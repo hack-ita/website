@@ -1,13 +1,30 @@
+{{- /* the web site of this language; the organization is one for all */ -}}
+{{- $sito := cond (eq site.Language.Lang "it") site.BaseURL site.Home.Permalink -}}
+{{- $url := partial "seo/indirizzo.html" . -}}
+{{- /* lists of articles are a CollectionPage that names its articles; about and contact have their own types */ -}}
+{{- $raccolta := or (eq .Kind "term") (eq .Kind "taxonomy") (and .IsSection (eq .Section "articoli")) -}}
+{{- $tipo := cond $raccolta "CollectionPage" (index (dict "about" "AboutPage" "contatto" "ContactPage") .Section | default "WebPage") -}}
+{{- $d := dict "@context" "https://schema.org" "@type" $tipo "@id" (printf "%s#webpage" $url) "url" $url
+      "name" (partial "seo/h1.html" .) "inLanguage" (partial "seo/codice-lingua.html" .)
+      "isPartOf" (dict "@id" (printf "%s#website" $sito)) -}}
+{{- if in (slice "AboutPage" "ContactPage") $tipo -}}
+  {{- $d = merge $d (dict "about" (dict "@id" (printf "%s#organization" site.BaseURL))) -}}
+{{- end -}}
+{{- if $raccolta -}}
+  {{- /* a category: the articles of this page, in order; the index of categories: the categories; /articoli/: the 24
+         newest, because the page holds them all and a list of hundreds would only weigh */ -}}
+  {{- $primo := 0 -}}{{- $voci := slice -}}{{- $totale := .Pages.Len -}}
+  {{- with partial "seo/paginatore.html" . -}}
+    {{- $primo = mul (sub .PageNumber 1) .PagerSize -}}{{- $voci = .Pages -}}
+  {{- else -}}
+    {{- $voci = cond (eq .Kind "taxonomy") .Pages.ByWeight (first 24 .RegularPages) -}}
+  {{- end -}}
+  {{- $elementi := slice -}}
+  {{- range $i, $p := $voci -}}
+    {{- $elementi = $elementi | append (dict "@type" "ListItem" "position" (add $primo $i 1) "url" $p.Permalink "name" $p.Title) -}}
+  {{- end -}}
+  {{- $d = merge $d (dict "mainEntity" (dict "@type" "ItemList" "numberOfItems" $totale "itemListElement" $elementi)) -}}
+{{- end }}
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "{{ .Permalink }}#webpage",
-  "url": "{{ .Permalink }}",
-  "name": "{{ .Title }}",
-  "inLanguage": "{{ cond (eq (partial "seo/content-lang.html" .) "it") "it-IT" (partial "seo/content-lang.html" .) }}",
-  "isPartOf": {
-    "@id": "{{ site.BaseURL }}#website"
-  }
-}
+{{ $d | jsonify (dict "indent" "  ") | safeJS }}
 </script>

@@ -408,7 +408,7 @@ Riferimento ufficiale: [RFC 5905 — Network Time Protocol Version 4](https://da
 ***
 
 Un server NTP con monlist attivo in un assessment è sempre una finding. Se vuoi sapere quante ne trovi nella tua infrastruttura:
-[hackita.it/servizi](/servizi)
+[hackita.it/servizi](/servizi/)
 
 HackITA è il tuo riferimento tecnico gratuito. Tienilo attivo:
-[hackita.it/supporto](/supporto)
+[hackita.it/supporto](/supporto/)

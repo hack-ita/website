@@ -14,7 +14,7 @@
         class="uppercase text-secondary border border-secondary rounded-full py-1 px-3 text-sm"
         aria-hidden="true"
       >
-        Newsletter <span class="text-primary">Hackita</span>
+        Newsletter <span class="text-primary">HackITA</span>
       </span>
 
       <!-- Heading -->
@@ -22,12 +22,12 @@
         id="newsletter-title"
         class="text-dark dark:text-light text-center text-3xl uppercase font-bold hero-heading"
       >
-        DIVENTA PARTE DELL’ÉLITE DELL’HACKING ETICO.
+        {{ T "newsletter_titolo" }}
       </h2>
 
       <!-- Description -->
       <p class="text-dark dark:text-light text-center">
-        Accedi a risorse avanzate, lab esclusivi e strategie usate dai veri professionisti della cybersecurity.
+        {{ T "newsletter_testo" }}
       </p>
 
       <!-- Newsletter Form -->
@@ -50,7 +50,7 @@
               type="email"
               name="email"
               class="hn-input"
-              placeholder="La tua email migliore"
+              placeholder="{{ T "newsletter_email" }}"
               required
               autocomplete="email"
               inputmode="email"
@@ -63,7 +63,7 @@
         {{ partial "shared/fake-captcha.html" . }}
 
         <button type="submit" class="hn-btn submit-btn submit-hidden" style="justify-content: center;">
-          Iscrivimi
+          {{ T "newsletter_bottone" }}
         </button>
       </form>
 
@@ -72,8 +72,8 @@
         id="newsletter-disclaimer"
         class="text-xs text-secondary text-center"
       >
-        Iscrivendoti accetti di ricevere la newsletter di HACKITA.
-        Ti puoi disiscrivere in qualsiasi momento.
+        {{ T "newsletter_nota_1" }}
+        {{ T "newsletter_nota_2" }}
       </p>
 
     </div>

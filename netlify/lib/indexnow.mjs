@@ -19,6 +19,16 @@ export function sitemapEntries(xml) {
   return entries;
 }
 
+/** With several languages Hugo turns /sitemap.xml into an index: the sitemaps of `host` it lists, [] for a plain sitemap. */
+export function sitemapIndex(xml, host) {
+  const maps = [];
+  for (const [, block] of String(xml).matchAll(/<sitemap>([\s\S]*?)<\/sitemap>/g)) {
+    const loc = block.match(/<loc>\s*([^<\s]+)\s*<\/loc>/)?.[1];
+    if (loc && URL.canParse(loc) && new URL(loc).host === host) maps.push(loc);
+  }
+  return maps;
+}
+
 /**
  * The URLs of `host` changed in the last `days` days, newest first, at most MAX_URLS.
  * Entries without a valid lastmod are skipped: resubmitting the whole site on every

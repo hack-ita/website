@@ -4,30 +4,15 @@
       
       <!-- Logo -->
       <div class="grow shrink-0">
-        <a href="{{ site.BaseURL }}" aria-label="{{ site.Title }} homepage" class="inline-block shrink-0">
+        <a href="{{ site.Home.Permalink }}" aria-label="{{ site.Title }} homepage" class="inline-block shrink-0">
           {{- /* square logo: fixed square box + object-contain, so a crowded phone header can never squash it */}}
           {{ partial "components/image.html" (dict "src" site.Params.header.logo "alt" site.Title "class" "size-14 min-[400px]:size-20 sm:size-25 max-w-none object-contain header-logo transition-all" "highFetchPrio" "true") }}
         </a>
       </div>
 
-      <div class="lg:order-3 flex items-center mr-3 lg:mr-0">{{ partial "shared/gtranslate.html" . }}</div>
-      <div class="lg:order-3 mr-3 lg:mr-0">
-        <div class="theme-switch flex items-center gap-0.5 p-1 rounded-md border border-primary/50 bg-light dark:bg-dark" role="group" aria-label="Tema del sito">
-          <button type="button" data-theme-btn="light" aria-pressed="false" title="Chiaro" aria-label="Tema chiaro"
-            class="size-8 grid place-items-center rounded text-dark/60 dark:text-light/60 hover:text-primary dark:hover:text-primary transition-colors cursor-pointer">
-            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          </button>
-          <button type="button" data-theme-btn="dark" aria-pressed="false" title="Scuro" aria-label="Tema scuro"
-            class="size-8 grid place-items-center rounded text-dark/60 dark:text-light/60 hover:text-primary dark:hover:text-primary transition-colors cursor-pointer">
-            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          </button>
-          <button type="button" data-theme-btn="matrix" aria-pressed="false" title="Matrix" aria-label="Tema Matrix"
-            class="h-8 px-2 grid place-items-center rounded font-mono text-xs font-bold text-dark/60 dark:text-light/60 hover:text-[#00c02a] transition-colors cursor-pointer">
-            &gt;_
-          </button>
-        </div>
-      </div>
-      
+      <!-- Language -->
+      {{ with partial "shared/lingue.html" . }}<div class="lg:order-3 mr-3 lg:mr-0">{{ . }}</div>{{ end }}
+
       <!-- Mobile Menu Toggle -->
       <button 
         class="flex flex-col items-end cursor-pointer gap-y-3 menuToggler lg:hidden"
@@ -52,13 +37,13 @@
           {{ range site.Menus.main }}
             {{ if eq $.Page.RelPermalink .URL }}
               <span
-                class="cursor-pointer lg:px-5 text-sm font-bold uppercase relative after:absolute text-primary after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:w-full after:origin-bottom after:scale-x-100 after:bg-primary after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.65_0.05_0.36_1)]"
+                class="cursor-pointer lg:px-2 xl:px-5 lg:whitespace-nowrap text-sm font-bold uppercase relative after:absolute text-primary after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:w-full after:origin-bottom after:scale-x-100 after:bg-primary after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.65_0.05_0.36_1)]"
                 aria-current="page"
               >
                 {{ .Name }}
               </span>
             {{ else }}
-              {{ partial "components/link.html" (dict "label" .Name "url" .URL "class" "lg:px-6") }}
+              {{ partial "components/link.html" (dict "label" .Name "url" .URL "class" "lg:px-2 xl:px-6 lg:whitespace-nowrap") }}
             {{ end }}
           {{ end }}
         </nav>
@@ -66,7 +51,8 @@
         <!-- CTA Button -->
         <div class="flex gap-3 items-stretch lg:justify-end">
           {{ if site.Params.header.cta.enable }}
-          {{ partial "components/button.html" (dict "link" "true" "label" site.Params.header.cta.label "url" site.Params.header.cta.link "size" "full" "class" "lg:w-auto" ) }}
+          {{ $it := eq site.Language.Lang "it" }}
+          {{ partial "components/button.html" (dict "link" "true" "label" (cond $it site.Params.header.cta.label (T "contattami")) "url" (cond $it site.Params.header.cta.link (site.GetPage "/contatto").RelPermalink) "size" "full" "class" "lg:w-auto" ) }}
           {{ end }}
         </div>
       </div>

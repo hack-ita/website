@@ -473,10 +473,10 @@ Alcune organizzazioni bloccano certutil via AppLocker/WDAC. In quel caso, usa al
 
 **È legale usare Certutil per pentest?**
 
-Solo su sistemi autorizzati. Per penetration test Windows professionali, [hackita.it/servizi](/servizi).
+Solo su sistemi autorizzati. Per penetration test Windows professionali, [hackita.it/servizi](/servizi/penetration-testing/).
 
 ***
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*
 
 **Risorse**: [LOLBAS Certutil](https://lolbas-project.github.io/lolbas/Binaries/Certutil/) | [Microsoft Docs](https://docs.microsoft.com/en-us/windows-server/administration/windows-commands/certutil)

@@ -474,10 +474,10 @@ Usa `--rate-limit` per delay, `--threads=1` per sequenziale, e password spray in
 
 **È legale usare Patator?**
 
-Solo su sistemi autorizzati. Per pentest professionali, [hackita.it/servizi](/servizi).
+Solo su sistemi autorizzati. Per pentest professionali, [hackita.it/servizi](/servizi/penetration-testing/).
 
 ***
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*
 
 **Risorse**: [Patator GitHub](https://github.com/lanjelot/patator)

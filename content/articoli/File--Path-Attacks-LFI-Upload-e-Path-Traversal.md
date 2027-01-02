@@ -991,4 +991,4 @@ Vedi anche: [Injection Attacks](/articoli/injection-attacks-guida-completa/), [S
 
 Riferimento: OWASP Path Traversal, OWASP File Upload, PortSwigger File Path Traversal labs, HackTricks LFI, Snyk Zip Slip research. Uso esclusivo in ambienti autorizzati.
 
-> I tuoi file sono al sicuro? I tuoi upload validano lato server? La tua .git è esposta? [Penetration test applicativo HackIta](/servizi) per scoprire ogni vettore di file & path attack. Per padroneggiare l'exploitation dalla LFI alla cloud compromise: [formazione 1:1](/formazione).
+> I tuoi file sono al sicuro? I tuoi upload validano lato server? La tua .git è esposta? [Penetration test applicativo HackIta](/servizi/penetration-testing/) per scoprire ogni vettore di file & path attack. Per padroneggiare l'exploitation dalla LFI alla cloud compromise: [formazione 1:1](/servizi/formazione/).

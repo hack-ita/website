@@ -621,4 +621,4 @@ DCSync genera eventi 4662 con i GUID di replica — facilmente filtrabili. MDI r
 
 Riferimento: Benjamin Delpy (Mimikatz), SpecterOps "An ACE Up the Sleeve", Rhino Security, Microsoft MS-DRSR documentation. Uso esclusivo in ambienti autorizzati.
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/).

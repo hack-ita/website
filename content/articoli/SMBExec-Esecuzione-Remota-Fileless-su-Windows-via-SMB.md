@@ -400,10 +400,10 @@ Sì: eventi creazione servizio, connessioni SMB nei log, potenziali artefatti in
 
 **È legale usare SMBExec?**
 
-Solo su sistemi con autorizzazione scritta. Per penetration test Active Directory professionali, [hackita.it/servizi](/servizi).
+Solo su sistemi con autorizzazione scritta. Per penetration test Active Directory professionali, [hackita.it/servizi](/servizi/penetration-testing/).
 
 ***
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*
 
 **Risorse**: [Impacket GitHub](https://github.com/fortra/impacket) | [Impacket Docs](https://www.secureauth.com/labs/open-source-tools/impacket/)

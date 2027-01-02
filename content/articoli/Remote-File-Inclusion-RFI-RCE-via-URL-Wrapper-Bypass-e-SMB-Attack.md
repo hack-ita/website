@@ -654,4 +654,4 @@ if (isset($allowed[$page])) {
 
 Satellite della [Guida Completa File & Path Attacks](/articoli/file-path-attacks-guida-completa/). Vedi anche: [LFI](/articoli/lfi/), [Path Traversal](/articoli/path-traversal/), [SSRF](/articoli/ssrf/).
 
-> I tuoi parametri PHP accettano URL remote? `allow_url_include` è veramente Off? [Penetration test applicativo HackIta](/servizi) per trovare ogni vettore RFI — inclusi SMB e wrapper bypass. Per padroneggiare l'exploitation dalla RFI al Domain Admin: [formazione 1:1](/formazione).
+> I tuoi parametri PHP accettano URL remote? `allow_url_include` è veramente Off? [Penetration test applicativo HackIta](/servizi/penetration-testing/) per trovare ogni vettore RFI — inclusi SMB e wrapper bypass. Per padroneggiare l'exploitation dalla RFI al Domain Admin: [formazione 1:1](/servizi/formazione/).

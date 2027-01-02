@@ -266,4 +266,4 @@ Log Poisoning (search field) → PHP in search.log → LFI include search.log �
 
 Satellite della [Guida Completa Injection Attacks](/articoli/injection-attacks-guida-completa/). Vedi anche: [Porta 514 Syslog](/articoli/porta-514-syslog/), [CRLF Injection](/articoli/crlf-injection/), [LFI](/articoli/lfi/).
 
-> I tuoi log scrivono input utente non sanitizzato? Log4j è aggiornato? [Penetration test HackIta](/servizi). Per padroneggiare la Log Injection: [formazione 1:1](/formazione).
+> I tuoi log scrivono input utente non sanitizzato? Log4j è aggiornato? [Penetration test HackIta](/servizi/penetration-testing/). Per padroneggiare la Log Injection: [formazione 1:1](/servizi/formazione/).

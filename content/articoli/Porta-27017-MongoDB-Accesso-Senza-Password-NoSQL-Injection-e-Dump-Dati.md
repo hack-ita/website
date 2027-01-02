@@ -507,4 +507,4 @@ Diversamente pericolosa: non puoi fare `UNION SELECT` per leggere tabelle arbitr
 
 Riferimento: MongoDB Security Checklist, OWASP NoSQL injection, HackTricks MongoDB. Uso esclusivo in ambienti autorizzati. [https://hacktricks.wiki/en/network-services-pentesting/27017-27018-mongodb.html](https://hacktricks.wiki/en/network-services-pentesting/27017-27018-mongodb.html)
 
-> MongoDB senza password è come una cassaforte aperta in piazza. [Penetration test HackIta](/servizi) per verificare la tua configurazione. Per diventare un esperto di exploitation NoSQL: [formazione 1:1 con lab dedicati](/formazione).
+> MongoDB senza password è come una cassaforte aperta in piazza. [Penetration test HackIta](/servizi/penetration-testing/) per verificare la tua configurazione. Per diventare un esperto di exploitation NoSQL: [formazione 1:1 con lab dedicati](/servizi/formazione/).

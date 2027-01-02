@@ -1,11 +1,11 @@
 ---
-title: 'Nmap per Pentesting: Port Scanning, Network Recon e NSE'
+title: "Nmap: cos'è, comandi e come scansionare le porte"
 slug: nmap
-description: 'Nmap per penetration testing e network recon: comandi, host discovery, port scanning TCP/UDP, service detection, OS fingerprinting, NSE ed enumeration.'
+description: "Nmap spiegato semplice: download, comandi pronti e scansione di tutte le porte. Poi script NSE, UDP, firewall e come accorgersi di chi ti sta scansionando."
 image: /nmap-pentesting-port-scanning-network-recon-nse.webp
 draft: false
 date: 2026-02-20T00:00:00.000Z
-lastmod: 2026-09-15T00:00:00.000Z
+lastmod: 2027-01-01T00:00:00.000Z
 categories:
   - tools
 subcategories:
@@ -17,695 +17,321 @@ tags:
   - NSE
   - Network Reconnaissance
 ---
-
-# Nmap: Scansione Porte, Enumeration e NSE
-
-Nmap è uno dei principali strumenti open source nel pentest per **network discovery, port scanning e security auditing**. Viene utilizzato per identificare host raggiungibili,enumerare porte esposte, servizi, versioni software, sistemi operativi e informazioni aggiuntive tramite il **Nmap Scripting Engine (NSE)**.
-
-Nel penetration testing, però, Nmap non dovrebbe essere considerato semplicemente uno scanner di porte. Il suo valore sta soprattutto nella capacità di trasformare uno scan superficie di rete sconosciuta in una sequenza di informazioni utili per le fasi successive:
-
-```text
-Target
-  ↓
-Host Discovery
-  ↓
-Port Scanning
-  ↓
-Service / Version Detection
-  ↓
-OS Detection
-  ↓
-NSE
-  ↓
-Interpretazione
-  ↓
-Enumeration mirata
-  ↓
-Validation
-```
-
-Questa guida è un tutorial pratico a Nmap che copre installazione, host discovery, TCP e UDP scanning, service detection, OS fingerprinting, NSE, enumeration per servizio, output, performance, troubleshooting, tecniche di evasion e automazione con **myNmap**. Un Nmap scan tipico parte proprio dall'host discovery e prosegue con port scanning, service detection, OS fingerprinting e NSE, nell'ordine mostrato sopra.
-
-> Esegui scansioni esclusivamente su sistemi, reti e infrastrutture per cui disponi di autorizzazione.
-
-## Comandi Nmap Essenziali: Quale Usare e Quando
-
-| Comando                | Cosa fa                                 | Quando usarlo                                                       |
-| ---------------------- | --------------------------------------- | ------------------------------------------------------------------- |
-| `nmap target`          | Scan base sulle porte più comuni        | Prima ricognizione veloce                                           |
-| `nmap -p- target`      | Tutte le 65535 porte TCP                | Enumerazione completa, non perdere servizi su porte non standard    |
-| `nmap -sV target`      | Rileva servizio e versione              | Dopo aver trovato porte aperte, prima di scegliere il prossimo tool |
-| `nmap -sC target`      | Script NSE della categoria default      | Enumerazione iniziale automatica                                    |
-| `nmap -sS target`      | SYN scan (richiede privilegi)           | Scansione TCP standard con root/sudo disponibile                    |
-| `nmap -sT target`      | Connect scan                            | Senza privilegi raw-packet                                          |
-| `nmap -sU target`      | UDP scan                                | Servizi UDP (DNS, SNMP, NTP...)                                     |
-| `nmap -Pn target`      | Salta l'host discovery                  | L'host sembra down ma sospetti sia filtrato l'ICMP                  |
-| `nmap -O target`       | OS fingerprinting                       | Serve stimare il sistema operativo remoto                           |
-| `nmap -A target`       | OS + version + NSE default + traceroute | Enumerazione approfondita in un solo comando                        |
-| `nmap -oA scan target` | Salva in tutti i formati principali     | Sempre, quando i risultati vanno riusati o riportati                |
+**Nmap è il programma gratuito che ti dice quali computer ci sono su una rete e quali porte hanno aperte.** Qui lo installi, lanci la prima scansione e trovi i comandi pronti da copiare. Poi vedi il percorso completo per un penetration test, gli script più utili e le tracce che una scansione lascia.
 
 ## Cos'è Nmap e a cosa serve
 
-Nmap può essere utilizzato per diverse fasi della reconnaissance:
+Nmap, cioè **Network Mapper**, è un programma gratuito e open source che manda pacchetti a un computer e guarda come risponde. Da quelle risposte capisce quattro cose:
 
-| Funzione          | Obiettivo                                                   |
-| ----------------- | ----------------------------------------------------------- |
-| Host Discovery    | Identificare host raggiungibili                             |
-| Port Scanning     | Individuare porte TCP e UDP accessibili                     |
-| Service Detection | Identificare il servizio presente su una porta              |
-| Version Detection | Determinare prodotto e versione quando possibile            |
-| OS Detection      | Stimare il sistema operativo remoto                         |
-| NSE               | Automatizzare discovery, enumeration e security checks      |
-| Output            | Salvare e processare i risultati                            |
-| Timing            | Controllare velocità e carico della scansione               |
-| Scan Evasion      | Modificare caratteristiche delle probe in scenari specifici |
+- quali macchine sono accese;
+- quali **porte** sono aperte, cioè quali servizi accettano connessioni;
+- quale programma risponde su ogni porta, e spesso la versione;
+- quale sistema operativo c'è probabilmente dietro.
 
-Un risultato Nmap non è necessariamente il finding finale. Spesso è il punto di partenza di un workflow — la sezione [Porte Principali](#porte-principali-cosa-fare-dopo) più sotto è la mappa completa porta→prossimo tool.
+Chi attacca lo usa per scegliere da dove entrare. Chi difende lo usa per scoprire che cosa ha lasciato aperto. Il comando è lo stesso, cambia chi ti ha dato il permesso.
 
-## Installazione Nmap e Setup
+## Nmap download: Windows, Linux, Mac e Android
 
-La versione di Nmap installata può essere verificata con `nmap --version`. Per scaricare la release corrente è consigliabile utilizzare la pagina ufficiale di download, evitando di hardcodare una versione specifica nel contenuto della guida.
+| Sistema | Come si installa |
+| --- | --- |
+| Windows | Scarica il file `setup.exe` da **nmap.org**. Dentro trovi anche Zenmap e Npcap |
+| Kali Linux | È già installato |
+| Ubuntu e Debian | `sudo apt install nmap` |
+| Mac | Pacchetto `.dmg` da nmap.org |
+| Android | Nell'app Termux: `pkg install nmap`. Senza root alcune scansioni non funzionano |
 
-### Nmap su Linux — Debian e Ubuntu
+Su Linux aggiorni l'elenco e installi così, poi controlli la versione:
 
 ```bash
-sudo apt update
-sudo apt install nmap -y
+sudo apt update && sudo apt install nmap
 nmap --version
 ```
 
-La versione presente nel repository della distribuzione può essere diversa da quella distribuita più recentemente dal progetto Nmap.
+Su Windows installa il file scaricato da nmap.org, poi apri il Prompt dei comandi o PowerShell. I comandi di Nmap di questa guida sono gli stessi, senza `sudo`. Le scansioni avanzate vogliono una finestra aperta come amministratore.
 
-### Nmap su Kali Linux
+### Zenmap e Nmap online
 
-```bash
-nmap --version
-sudo apt update && sudo apt install --only-upgrade nmap
-```
+**Zenmap** è l'interfaccia grafica ufficiale: scegli un profilo, scrivi l'indirizzo e vedi il comando che sta usando. È un buon modo per iniziare.
 
-### Nmap su Windows
+**Nmap online** sono siti che lanciano la scansione dai loro server. Vanno bene per vedere le porte aperte del tuo indirizzo pubblico. Non vedono la tua rete interna e conoscono sia il bersaglio sia il risultato, quindi non usarli con i sistemi di un cliente.
 
-Nmap dispone di un installer ufficiale per Windows e utilizza Npcap per diverse funzionalità di packet capture e packet manipulation.
+## Come usare Nmap: la prima scansione
 
-```powershell
-nmap --version
-nmap -sV 192.168.1.100
-```
-
-### Nmap su macOS
+Negli esempi il bersaglio è `192.168.56.20`, una macchina di laboratorio. Parti da qui:
 
 ```bash
-nmap --version
+nmap 192.168.56.20
 ```
 
-### Compilazione da sorgente
+Senza altre opzioni Nmap controlla le 1.000 porte TCP più usate. Se invece non sai quali macchine ci sono, cerca prima quelle accese:
 
 ```bash
-tar xvf nmap-<version>.tar.bz2
-cd nmap-<version>
-./configure
-make
-sudo make install
+nmap -sn 192.168.56.0/24
+nmap -sn 192.168.56.0/24 -oG - | awk '/Up/{print $2}' > hosts.txt
+nmap -iL hosts.txt
 ```
 
-Tarball delle release: [nmap.org/download.html](https://nmap.org/download.html)
+`-sn` trova i dispositivi senza guardare le porte. Il secondo comando salva solo gli indirizzi attivi, il terzo li scansiona tutti. Sulla rete locale Nmap usa l'ARP, che funziona anche quando il ping è bloccato.
 
-### Privilegi necessari
+## Comandi Nmap: la tabella da tenere aperta
 
-Le tecniche che inviano e ricevono raw packet, come la SYN scan, richiedono normalmente privilegi appropriati su Linux e Unix. La TCP connect scan può invece essere eseguita senza privilegi raw-packet equivalenti.
+| Opzione | Che cosa fa | Quando serve |
+| --- | --- | --- |
+| `-p 22,80` | Controlla solo quelle porte | Sai già che cosa cerchi |
+| `-p-` | Controlla tutte le 65535 porte TCP | Sempre, in un test serio |
+| `-F` | Solo le 100 porte più comuni | Hai fretta |
+| `-sS` | SYN scan, veloce; richiede `sudo` | È la scelta predefinita da root |
+| `-sT` | Connessione completa, senza privilegi | Non sei root o passi da un proxy |
+| `-sU` | Porte UDP | DNS, SNMP, TFTP |
+| `-sV` | Programma e versione | Porta aperta, non sai chi risponde |
+| `-sC` | Script di base | Prime informazioni senza rischi particolari |
+| `-O` | Sistema operativo | Devi capire se è Windows, Linux o altro |
+| `-A` | `-O`, `-sV`, `-sC` e traceroute insieme | Laboratorio: fa molto rumore |
+| `-Pn` | Salta il controllo «è acceso?» | Il ping è bloccato |
+| `-n` | Non cerca i nomi DNS | Vuoi andare più veloce |
+| `-T4` | Accelera | Rete stabile |
+| `--open` | Mostra solo le porte aperte | Troppi risultati |
+| `--reason` | Dice perché una porta ha quello stato | Un risultato non ti convince |
+| `-oA scan` | Salva in tre formati | Sempre |
+
+## Vedere quali porte sono aperte con Nmap
+
+Ecco i casi più frequenti: una porta, più porte, un intervallo, tutte.
 
 ```bash
-sudo nmap -sS target   # richiede privilegi
-nmap -sT target        # alternativa senza raw packet
+nmap -p 22 192.168.56.20
+nmap -p 80,443 192.168.56.20
+nmap -p 1-1024 192.168.56.20
+nmap -p- 192.168.56.20
 ```
 
-## Come funziona una scansione Nmap
+Per cercare la stessa porta su tutta la rete, per esempio SSH:
+
+```bash
+nmap -p 22 --open 192.168.56.0/24
+```
+
+### Open, closed e filtered: che cosa vogliono dire
+
+| Stato | Che cosa è successo |
+| --- | --- |
+| `open` | Un programma ha accettato la connessione |
+| `closed` | La macchina risponde, ma lì non c'è nessun programma |
+| `filtered` | Nessuna risposta: di solito c'è un firewall |
+| `open / filtered` | Nmap non riesce a distinguere. Capita spesso con UDP |
+| `unfiltered` | La porta si raggiunge, ma questa scansione non dice se è aperta |
+
+Con `--reason` vedi la prova. In questa scansione di laboratorio la porta 8888 era bloccata apposta da un firewall:
 
 ```text
-1. Host Discovery
-2. Port Scanning
-3. Service Detection
-4. Version Detection
-5. OS Detection
-6. NSE
-7. Interpretation
-8. Targeted Enumeration
+PORT     STATE    SERVICE        REASON
+22/tcp   closed   ssh            reset ttl 64
+80/tcp   open     http           syn-ack ttl 64
+8888/tcp filtered sun-answerbook no-response
 ```
 
-La sequenza può essere ridotta o ampliata in base all'obiettivo — ogni fase risponde a una domanda specifica: quali host sono raggiungibili, quali porte rispondono, quale servizio le usa, quale versione, quale OS, cosa aggiunge NSE, e infine quale tool specifico usare dopo.
+Il nome nella colonna **SERVICE** senza `-sV` è solo quello abituale di quella porta: qui `sun-answerbook` non c'entra nulla.
 
-## Sintassi Nmap
+### SYN scan e connect scan: la differenza
+
+![Nel SYN scan la connessione non viene mai completata](data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYwIDMyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZGF0YS1zcGVjPSJbJnF1b3Q7c2VxdWVuY2UmcXVvdDssIFsmcXVvdDtObWFwIHwgQmVyc2FnbGlvJnF1b3Q7LCAmcXVvdDsxICZndDsgMiB8IFNZTjogcG9zc28gY29sbGVnYXJtaT8mcXVvdDssICZxdW90OzIgJmd0OyAxIHwgU1lOIEFDSzogcG9ydGEgYXBlcnRhJnF1b3Q7LCAmcXVvdDsxICZndDsgMiB8IFJTVDogbGFzY2lhIHN0YXJlJnF1b3Q7XV0iPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3ciIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDwvbWFya2VyPgogICAgPG1hcmtlciBpZD0iYXJyb3dSZWQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmZjAxMDMiLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iIzZiMDAwMSIvPgogIDxsaW5lIHgxPSIxNDYiIHkxPSI3NSIgeDI9IjE0NiIgeTI9IjMwOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjYsNCIvPgogIDxsaW5lIHgxPSI0MTQiIHkxPSI3NSIgeDI9IjQxNCIgeTI9IjMwOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjYsNCIvPgogIDxyZWN0IHg9IjE0NS42OTkiIHk9Ijg5IiB3aWR0aD0iMjY4LjYwMiIgaGVpZ2h0PSIzNSIgcng9IjYiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSIyODAiIHk9IjExMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+MS4gU1lOOiBwb3NzbyBjb2xsZWdhcm1pPzwvdGV4dD4KICA8bGluZSB4MT0iMTQ2IiB5MT0iMTM4IiB4Mj0iNDEwIiB5Mj0iMTM4IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIxNDkuMzU4IiB5PSIxNjIiIHdpZHRoPSIyNjEuMjgzIiBoZWlnaHQ9IjM1IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjI4MCIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj4yLiBTWU4gQUNLOiBwb3J0YSBhcGVydGE8L3RleHQ+CiAgPGxpbmUgeDE9IjQxNCIgeTE9IjIxMSIgeDI9IjE1MCIgeTI9IjIxMSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHJlY3QgeD0iMTc1LjU1MiIgeT0iMjM1IiB3aWR0aD0iMjA4Ljg5NiIgaGVpZ2h0PSIzNSIgcng9IjYiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSIyODAiIHk9IjI1NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+My4gUlNUOiBsYXNjaWEgc3RhcmU8L3RleHQ+CiAgPGxpbmUgeDE9IjE0NiIgeTE9IjI4NCIgeDI9IjQxMCIgeTI9IjI4NCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHJlY3QgeD0iMjAiIHk9IjI0IiB3aWR0aD0iMjUyIiBoZWlnaHQ9IjUxIiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxNDYiIHk9IjU2LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPk5tYXA8L3RleHQ+CiAgPHJlY3QgeD0iMjg4IiB5PSIyNCIgd2lkdGg9IjI1MiIgaGVpZ2h0PSI1MSIgcng9IjgiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDE0IiB5PSI1Ni41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5CZXJzYWdsaW88L3RleHQ+Cjwvc3ZnPgo=)
+
+`-sS` si ferma a metà: è più veloce e molti programmi non registrano la connessione. `-sT` la completa, quindi finisce più facilmente nei log. In tutti e due i casi un firewall o un IDS vede i pacchetti: «stealth» è un nome, non una garanzia.
+
+## La scansione completa per un penetration test
+
+Scansionare subito tutto con script e versioni è lento. Conviene farlo in due tempi: prima trovi tutte le porte TCP, poi approfondisci solo quelle aperte.
 
 ```bash
-nmap [options] target
+target=192.168.56.20
+ports=$(nmap -p- -n -Pn --min-rate 1000 -oG - $target | grep -oP '\d+(?=/open/tcp)' | paste -sd,)
+echo $ports
+nmap -n -Pn -sV -sC -p $ports -oA scan $target
 ```
 
-```bash
-nmap -sV -p 22,80,443 192.168.1.100
-```
-
-`-sV` abilita la service/version detection, `-p` seleziona le porte, `192.168.1.100` è il target.
-
-## Parametri Nmap fondamentali
-
-| Opzione     | Funzione                                                  | Esempio                    |
-| ----------- | --------------------------------------------------------- | -------------------------- |
-| `-sS`       | TCP SYN scan                                              | `sudo nmap -sS target`     |
-| `-sT`       | TCP connect scan                                          | `nmap -sT target`          |
-| `-sU`       | UDP scan                                                  | `sudo nmap -sU target`     |
-| `-sV`       | Service e version detection                               | `nmap -sV target`          |
-| `-O`        | OS detection                                              | `sudo nmap -O target`      |
-| `-p`        | Specifica le porte                                        | `nmap -p 22,80,443 target` |
-| `-p-`       | Scansiona le porte TCP 1–65535                            | `nmap -p- target`          |
-| `-sC`       | Esegue gli script NSE della categoria `default`           | `nmap -sC target`          |
-| `-A`        | OS detection, version detection, default NSE e traceroute | `sudo nmap -A target`      |
-| `-Pn`       | Salta l'host discovery                                    | `nmap -Pn target`          |
-| `-n`        | Disabilita la risoluzione DNS                             | `nmap -n target`           |
-| `-sn`       | Host discovery senza port scan                            | `nmap -sn target`          |
-| `-sL`       | Elenca i target senza eseguire il port scan               | `nmap -sL 192.168.1.0/24`  |
-| `-T0`–`-T5` | Timing template                                           | `nmap -T4 target`          |
-| `-oA`       | Salva i principali formati di output                      | `nmap -oA scan target`     |
-
-## Uso base di Nmap
-
-```bash
-nmap 192.168.1.100          # singolo host
-nmap 192.168.1.1-50         # range
-nmap 192.168.1.0/24         # subnet
-nmap -iL targets.txt        # da file
-nmap -sL 192.168.1.0/24     # elenca senza scansionare
-```
+La seconda riga mette le porte aperte in una variabile. Ecco una parte del risultato su una macchina di prova:
 
 ```text
-PORT     STATE  SERVICE
-22/tcp   open   ssh
-80/tcp   open   http
-443/tcp  open   https
+PORT    STATE SERVICE      VERSION
+21/tcp  open  ftp          pyftpdlib 2.2.0
+80/tcp  open  http         SimpleHTTPServer 0.6 (Python 3.13.18)
+|_http-title: Directory listing for /
+445/tcp open  microsoft-ds
+| smb2-security-mode:
+|   2:0:2:
+|_    Message signing enabled but not required
 ```
 
-`-sL` è utile quando vuoi verificare quali indirizzi appartengono a un range e come vengono risolti i nomi, senza eseguire il normale port scan.
+Si legge così: il sito elenca i file della cartella, quindi vale la pena aprirlo. Su SMB la firma non è obbligatoria, quindi quella macchina può essere un bersaglio per l'NTLM relay.
 
-## Host Discovery
+> `--min-rate 1000` è adatto a un laboratorio. Su una rete lenta può perdere porte: se il risultato ti sembra strano, ripeti senza.
+
+### Scansione UDP con Nmap
+
+Molti si fermano al TCP e perdono SNMP, DNS e TFTP. L'UDP è lento, perché spesso le porte aperte non rispondono. Parti dalle porte utili:
 
 ```bash
-nmap -sn 192.168.1.0/24              # ping scan
-sudo nmap -sn -PR 192.168.1.0/24     # ARP discovery, efficace in LAN
-sudo nmap -sn -PE -PS443 192.168.1.0/24   # probe combinate ICMP+TCP
+sudo nmap -sU --top-ports 20 192.168.56.20
+sudo nmap -sU -sV -p 53,67,69,123,161,500 192.168.56.20
 ```
 
-### `-Pn`: Skip Host Discovery
+Aggiungere `-sV` aiuta a capire se una porta dubbia è aperta davvero.
+
+## Script Nmap (NSE) per ogni servizio
+
+Gli script, chiamati **NSE**, fanno domande precise a un servizio: se l'FTP accetta utenti anonimi, quali file ci sono su un sito, quale dominio Windows c'è dietro. Questa è la mappa dalla porta al passo successivo:
+
+| Porta | Comando | Poi |
+| --- | --- | --- |
+| 21 FTP | `nmap -p 21 --script ftp-anon 192.168.56.20` | [Porta 21](/articoli/porta-21-ftp/) |
+| 22 SSH | `nmap -p 22 --script ssh-auth-methods 192.168.56.20` | [SSH](/articoli/ssh/) |
+| 25 SMTP | `nmap -p 25 --script smtp-commands,smtp-open-relay 192.168.56.20` | [Porta 25](/articoli/porta-25-smtp/) |
+| 80 e 443 web | `nmap -p 80,443 --script http-title,http-enum 192.168.56.20` | [ffuf](/articoli/ffuf/) e [Burp Suite](/articoli/burp-suite/) |
+| 389 LDAP | `nmap -p 389 --script ldap-rootdse 192.168.56.20` | [ldapsearch](/articoli/ldapsearch/) |
+| 445 SMB | `nmap -p 445 --script smb2-security-mode 192.168.56.0/24` | [SMB](/articoli/smb/) e [NetExec](/articoli/netexec/) |
+| 1433 MSSQL | `nmap -p 1433 --script ms-sql-info 192.168.56.20` | [Porta 1433](/articoli/porta-1433-mssql/) |
+| 2049 NFS | `nmap -p 2049 --script nfs-showmount 192.168.56.20` | Monta la cartella condivisa |
+| 3306 MySQL | `nmap -p 3306 --script mysql-info 192.168.56.20` | [Porta 3306](/articoli/porta-3306-mysql/) |
+| 3389 RDP | `nmap -p 3389 --script rdp-ntlm-info 192.168.56.20` | [Porta 3389](/articoli/porta-3389-rdp/) |
+
+Altri tre controlli utili: il trasferimento di zona [DNS](/articoli/dns/), i cifrari TLS deboli e le informazioni SNMP.
 
 ```bash
-nmap -Pn target
+nmap -p 53 --script dns-zone-transfer --script-args dns-zone-transfer.domain=example.com 192.168.56.20
+nmap -p 443 --script ssl-enum-ciphers 192.168.56.20
+sudo nmap -sU -p 161 --script snmp-info 192.168.56.20
 ```
 
-Nmap salta la fase di host discovery e tratta il target come attivo. `-Pn` non è un bypass universale dei firewall: significa che Nmap non si basa sulla precedente fase di discovery per decidere se continuare la scansione. Utile quando ICMP o altri probe di discovery vengono filtrati, ma il target espone comunque servizi raggiungibili.
+Per trovare uno script e leggere che cosa fa prima di usarlo:
 
 ```bash
-nmap -n target   # disabilita risoluzione DNS, riduce traffico e accelera alcuni workflow
+nmap --script-help ftp-anon
+ls /usr/share/nmap/scripts | grep smb
 ```
 
-## Nmap Port Scanning: Scansione delle Porte
+### Cercare vulnerabilità con Nmap
 
 ```bash
-sudo nmap -sS target       # SYN scan, richiede privilegi raw-packet
-nmap -sT target            # connect scan, senza privilegi
-sudo nmap -sU target       # UDP, più lento e con semantica di risposta diversa
-nmap -p 22,80,443 target   # porte specifiche
-nmap -p 1-1024 target      # range
-nmap -p- target            # tutte le porte TCP
-nmap --top-ports 100 target
-nmap -F target
+nmap -p 445 --script "smb-vuln*" 192.168.56.20
+nmap -sV --script vuln 192.168.56.20
+nmap -sV --script vulners 192.168.56.20
 ```
 
-Un workflow efficace è separare la scoperta delle porte dalla successiva enumeration:
+`smb-vuln*` controlla i vecchi problemi di SMB, compreso MS17-010, quello di EternalBlue. La categoria `vuln` prova davvero alcune debolezze e può far cadere un servizio fragile: in produzione concordala prima.
+
+`vulners` invece confronta la versione con un archivio online di CVE. Attenzione ai falsi allarmi: molte distribuzioni correggono il difetto senza cambiare il numero di versione. Tieni conto anche che lo script manda nomi e versioni dei programmi a un servizio esterno.
+
+### Trovare i domain controller
+
+In una rete Windows cerca le macchine con queste porte aperte insieme: [Kerberos](/articoli/kerberos/), LDAP, SMB e Global Catalog.
 
 ```bash
-nmap -p- target
-nmap -sC -sV -p 22,80,443,445 target
+nmap -n -p 88,389,445,636,3268 --open 192.168.56.0/24
 ```
 
-### Altri Tipi di Scan TCP: ACK, FIN, Null, Xmas
+### Nmap attraverso un tunnel
 
-Oltre a SYN/Connect/UDP, Nmap supporta scan meno usati ma utili in scenari specifici:
+Se raggiungi la rete interna solo passando da una macchina già compromessa, usa proxychains. Serve `-sT`, perché il proxy trasporta connessioni complete e non pacchetti costruiti a mano. Il ping non passa, quindi aggiungi `-Pn`:
 
 ```bash
-sudo nmap -sA target   # ACK scan
-sudo nmap -sF target   # FIN scan
-sudo nmap -sN target   # Null scan (nessun flag)
-sudo nmap -sX target   # Xmas scan (FIN+PSH+URG)
+proxychains4 -q nmap -sT -Pn -n -p 22,80,445 192.168.56.20
 ```
 
-`-sA` non distingue open da closed: dice solo se una porta è `unfiltered` o `filtered`, utile per mappare le regole di un firewall stateless senza determinare quali porte sono realmente in ascolto.
+## Firewall e IDS: cosa funziona davvero
 
-`-sF`, `-sN` e `-sX` sfruttano il comportamento previsto da RFC 793 (porta closed risponde RST, porta open non risponde) per passare inosservati ad alcuni filtri stateless. **Non sono affidabili contro Windows** e molti altri stack TCP moderni, che non seguono quel comportamento e mostrano tutte le porte come closed indipendentemente dallo stato reale — utili soprattutto contro target Unix-like con firewall semplici, non come tecnica primaria.
-
-## Stati delle porte Nmap
-
-Gli stati riconosciuti da Nmap descrivono **come il port scanner vede una porta dal punto di osservazione corrente e con il tipo di scansione utilizzato**, non una proprietà assoluta della porta stessa.
-
-| Stato              | Significato                                                                                           |
-| ------------------ | ----------------------------------------------------------------------------------------------------- |
-| `open`             | Un'applicazione sta accettando connessioni TCP, datagrammi UDP o associazioni SCTP                    |
-| `closed`           | La porta è raggiungibile ma nessuna applicazione sta ascoltando                                       |
-| `filtered`         | Un filtro impedisce a Nmap di determinare se la porta è open o closed                                 |
-| `unfiltered`       | La porta risponde ai probe, ma Nmap non riesce a stabilire se sia open o closed con quel tipo di scan |
-| `open\|filtered`   | Nmap non riesce a distinguere tra open e filtered                                                     |
-| `closed\|filtered` | Nmap non riesce a distinguere tra closed e filtered in determinate condizioni                         |
-
-Una porta `open` non significa automaticamente "vulnerabile". Significa che Nmap ha osservato un servizio raggiungibile e che esiste una superficie da identificare ed eventualmente enumerare.
-
-## Nmap Service e Version Detection
+Prima di provare trucchi, scopri se il filtro c'è. L'ACK scan non cerca porte aperte: dice quali porte il firewall lascia passare.
 
 ```bash
-nmap -sV target
+sudo nmap -sA -p 80,8888 192.168.56.20
 ```
 
-```text
-PORT     STATE SERVICE VERSION
-22/tcp   open  ssh     OpenSSH 9.x
-80/tcp   open  http    Apache httpd
-443/tcp  open  https   nginx
-445/tcp  open  microsoft-ds
-```
+| Tecnica | Comando | Quanto aiuta |
+| --- | --- | --- |
+| Rallentare | `nmap -T2 --max-rate 10 192.168.56.20` | È la più utile: resta sotto le soglie di molti allarmi |
+| Porta sorgente | `sudo nmap --source-port 53 192.168.56.20` | Solo contro firewall configurati male |
+| Frammentare | `sudo nmap -f 192.168.56.20` | Poco: i firewall moderni ricompongono i pacchetti |
+| Esche | `sudo nmap -D RND:5 192.168.56.20` | Confonde i log, ma il tuo indirizzo è nell'elenco |
+| Idle scan | `sudo nmap -sI 192.168.56.30 192.168.56.20` | Nasconde il tuo IP, ma serve una macchina intermedia con caratteristiche ormai rare |
 
-```text
-Port → Protocol → Service → Product → Version
-```
+C'è poi un dettaglio che tradisce quasi tutti: gli script web si presentano con il nome di Nmap. In laboratorio, una sola scansione con `-sV`, `http-title` e `http-enum` ha lasciato **2.212 richieste firmate** nel registro del server. Il nome si cambia così:
 
 ```bash
-nmap -sV --version-intensity 9 target
+nmap -p 80 --script http-title --script-args http.useragent="Mozilla/5.0" 192.168.56.20
 ```
 
-`--version-intensity` accetta valori da 0 a 9; il default con `-sV` è 7. Valori più alti provano più probe e possono identificare servizi su porte non standard o configurazioni insolite, ma aumentano il tempo della scansione — non è garanzia automatica di un risultato migliore in ogni ambiente.
+Il numero di richieste però resta quello, e si nota comunque.
 
-Un risultato come `Apache httpd 2.4.x` non significa automaticamente che Apache sia vulnerabile: è un elemento di reconnaissance da correlare a documentazione del vendor e advisory, poi validare.
+## Salvare i risultati e confrontarli
 
-## Nmap OS Detection e OS Fingerprinting
+Nmap non salva nulla da solo. Con `-oA` ottieni tre file: testo, XML e una versione comoda per `grep`.
 
 ```bash
-sudo nmap -O target
-sudo nmap -O -sV target   # combinazione comune
-```
-
-La precisione dipende dalle risposte ricevute, dalla qualità del fingerprint e dalla presenza di firewall o middlebox che alterano le probe.
-
-## Aggressive Scan
-
-```bash
-sudo nmap -A target
-```
-
-`-A` abilita OS detection, version detection, default NSE scripts e traceroute insieme. Non è semplicemente una modalità "più potente": quando vuoi controllare con precisione ciò che viene eseguito, è spesso preferibile scegliere esplicitamente le funzionalità con `nmap -sC -sV target`.
-
-## Come leggere l'output di Nmap
-
-```text
-PORT     STATE SERVICE VERSION
-22/tcp   open  ssh     OpenSSH 9.x
-80/tcp   open  http    Apache httpd
-443/tcp  open  https   nginx
-445/tcp  open  microsoft-ds
-```
-
-```text
-22 → SSH enumeration
-80 → HTTP enumeration
-443 → HTTPS enumeration
-445 → SMB enumeration
-```
-
-## Porte Principali: Cosa Fare Dopo
-
-Questa è la mappa porta → prossimo strumento che uso io stesso durante un assessment. Non esaustiva, ma copre la maggior parte dei casi reali:
-
-| Porta/e   | Servizio   | Comando Nmap iniziale                                       | Prossimo passo                                                                                                                                                                                                                                                  |
-| --------- | ---------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 21        | FTP        | `nmap -p21 -sV --script ftp-anon target`                    | [Porta 21 FTP](/articoli/porta-21-ftp/)                                                                                                                                                                                                       |
-| 22        | SSH        | `nmap -p22 -sV --script ssh-auth-methods target`            | [SSH](/articoli/ssh/)                                                                                                                                                                                                                         |
-| 25        | SMTP       | `nmap -p25 -sV --script smtp-commands target`               | [Porta 25 SMTP](/articoli/porta-25-smtp/)                                                                                                                                                                                                     |
-| 53        | DNS        | `nmap -p53 --script dns-zone-transfer target`               | [DNS](/articoli/dns/)                                                                                                                                                                                                                         |
-| 80/443    | HTTP/HTTPS | `nmap -p80,443 -sV --script http-title,http-headers target` | [Burp Suite](/articoli/burp-suite/), [ffuf](/articoli/ffuf/), [Gobuster](/articoli/gobuster/)                                                                                                             |
-| 88        | Kerberos   | `nmap -p88 -sV target`                                      | [Kerberos](/articoli/kerberos/), [Kerberoasting](/articoli/kerberoasting/), [AS-REP Roasting](/articoli/as-rep-roasting/)                                                                                 |
-| 135/445   | RPC/SMB    | `nmap -p135,445 --script smb-enum-shares target`            | [SMB](/articoli/smb/), [smbclient](/articoli/smbclient/), [rpcclient](/articoli/rpcclient/), [enum4linux-ng](/articoli/enum4linux-ng/), [NetExec](/articoli/netexec/) |
-| 389/636   | LDAP/LDAPS | `nmap -p389,636 --script ldap-rootdse target`               | [Porta 389 LDAP](/articoli/porta-389-ldap/), [ldapsearch](/articoli/ldapsearch/)                                                                                                                                            |
-| 1433      | MSSQL      | `nmap -p1433 --script ms-sql-info target`                   | [Porta 1433 MSSQL](/articoli/porta-1433-mssql/)                                                                                                                                                                                               |
-| 3306      | MySQL      | `nmap -p3306 --script mysql-info target`                    | [Porta 3306 MySQL](/articoli/porta-3306-mysql/)                                                                                                                                                                                               |
-| 3389      | RDP        | `nmap -p3389 -sV target`                                    | [Porta 3389 RDP](/articoli/porta-3389-rdp/)                                                                                                                                                                                                   |
-| 5985/5986 | WinRM      | `nmap -p5985 -sV target`                                    | [Porta 5985 WinRM](/articoli/porta-5985-winrm/), [Evil-WinRM](/articoli/evilwinrm/)                                                                                                                                         |
-
-## Nmap NSE: lo Scripting Engine
-
-Il **Nmap Scripting Engine (NSE)** estende Nmap tramite script Lua per automatizzare attività di discovery, enumeration, service/version detection, vulnerability detection e, in alcuni casi, exploitation.
-
-```bash
-ls /usr/share/nmap/scripts/            # script installati localmente
-sudo nmap --script-updatedb            # aggiorna il database locale
-ls /usr/share/nmap/scripts/ | grep -i smb
-nmap --script-help smb-enum-shares
-```
-
-```bash
-nmap -sC target          # script della categoria default
-nmap -sC -sV target      # combinazione comune
-```
-
-### Categorie NSE
-
-| Categoria   | Funzione                                     |
-| ----------- | -------------------------------------------- |
-| `auth`      | Attività relative all'autenticazione         |
-| `broadcast` | Discovery tramite broadcast                  |
-| `brute`     | Credential guessing                          |
-| `default`   | Script inclusi nella categoria predefinita   |
-| `discovery` | Raccolta di informazioni                     |
-| `dos`       | Test di denial of service                    |
-| `exploit`   | Script di exploitation                       |
-| `external`  | Interazione con servizi esterni              |
-| `fuzzer`    | Fuzzing                                      |
-| `info`      | Informazioni aggiuntive                      |
-| `intrusive` | Script potenzialmente impattanti             |
-| `malware`   | Rilevamento malware                          |
-| `safe`      | Script classificati come generalmente sicuri |
-| `version`   | Version detection                            |
-| `vuln`      | Vulnerability detection                      |
-
-Gli script NSE non sono sandboxati. Prima di eseguire una categoria ampia o uno script sconosciuto è importante comprenderne il comportamento e il possibile impatto.
-
-### Vulnerability checks con NSE
-
-```bash
-nmap --script vuln target
-```
-
-Non equivale a una piattaforma completa di vulnerability management: Nmap può eseguire security checks mirati tramite NSE, ma strumenti dedicati forniscono inventario, correlazione e gestione su scala più ampia.
-
-## SMB Enumeration
-
-```bash
-nmap -p 445 --script smb-enum-shares target
-nmap -p 445 --script smb-enum-users target
-nmap -p 445 --script smb-enum-sessions target
-nmap -p 445 --script "smb-vuln*" target
-```
-
-```text
-445/tcp → SMB detection → NSE enumeration → strumenti dedicati
-```
-
-Nmap fornisce discovery e prima enumeration; per approfondire passa a [rpcclient](/articoli/rpcclient/), [smbclient](/articoli/smbclient/), [enum4linux-ng](/articoli/enum4linux-ng/) o [NetExec](/articoli/netexec/) — vedi la tabella [Porte Principali](#porte-principali-cosa-fare-dopo) sopra per il quadro completo.
-
-## LDAP e Active Directory Enumeration
-
-```bash
-nmap -p 389,636 --script ldap-rootdse target
-nmap -p 389 --script ldap-search target
-```
-
-```text
-389/636 → LDAP/LDAPS detection → RootDSE → Naming Context → enumerazione
-```
-
-Nmap contribuisce alla discovery iniziale; per l'enumerazione approfondita passa a [ldapsearch](/articoli/ldapsearch/). Attività come [Kerberoasting](/articoli/kerberoasting/) e [AS-REP Roasting](/articoli/as-rep-roasting/) richiedono poi strumenti dedicati, non Nmap direttamente.
-
-## Web Server Enumeration
-
-```bash
-nmap -p 80,443,8080,8443 --open -sV target
-nmap -p 80,443 --script http-title,http-headers,http-methods target
-nmap -p 80,443 --script http-enum target
-nmap -p 80,443 --script http-waf-detect,http-waf-fingerprint target
-```
-
-```text
-80/443/8080/8443 → service detection → HTTP NSE → technology identification → enumerazione mirata
-```
-
-Dopo il fingerprinting iniziale, passa a [Burp Suite](/articoli/burp-suite/), [ffuf](/articoli/ffuf/) o [Gobuster](/articoli/gobuster/) per l'enumerazione web vera e propria.
-
-## SSH Enumeration
-
-```bash
-nmap -p 22 -sV target
-nmap -p 22 --script ssh-auth-methods target
-```
-
-Per l'enumerazione e l'hardening SSH nel dettaglio vedi l'articolo dedicato su [SSH](/articoli/ssh/).
-
-## DNS Enumeration
-
-```bash
-nmap -p 53 --script dns-service-discovery target
-nmap -p 53 --script dns-zone-transfer --script-args dns-zone-transfer.domain=example.com ns.example.com
-```
-
-Per la reconnaissance DNS completa vedi l'articolo su [DNS](/articoli/dns/).
-
-## Database Discovery
-
-```bash
-nmap -p 3306 --script mysql-info target        # MySQL
-nmap -p 1433 --script ms-sql-info target       # MSSQL
-nmap -p 5432 -sV target                        # PostgreSQL, poi script dedicati
-```
-
-```bash
-ls /usr/share/nmap/scripts/ | grep -Ei 'postgres|pgsql'
-nmap --script-help <script>
-```
-
-Per l'attacco mirato ai singoli DBMS vedi [Porta 3306 MySQL](/articoli/porta-3306-mysql/) e [Porta 1433 MSSQL](/articoli/porta-1433-mssql/).
-
-## IoT e OT Discovery
-
-```bash
-nmap -p 502 --script modbus-discover target    # Modbus
-nmap -p 102 --script s7-info target            # Siemens S7
-nmap -p 1883,8883 --open target                # MQTT
-```
-
-In ambienti OT/ICS considera sempre il possibile impatto operativo: tecniche appropriate in una rete IT possono avere conseguenze diverse su sistemi industriali e dispositivi embedded.
-
-## Firewall, IDS e Scan Evasion
-
-Le opzioni di evasion modificano traffico, struttura dei pacchetti o timing delle probe. **Non costituiscono bypass universali di firewall/IDS/IPS e non garantiscono invisibilità.**
-
-```bash
-sudo nmap -f target                    # fragmentation
-sudo nmap -f -f target                 # doppia frammentazione
-sudo nmap --mtu 24 target              # MTU custom
-sudo nmap -D RND:5 target              # decoy random
-sudo nmap -D 192.168.1.50,ME,192.168.1.52 target   # decoy specifici
-sudo nmap --source-port 53 target      # source port spoofing
-nmap --badsum target                   # checksum errato (studio comportamento firewall)
-nmap --data-length 25 target           # dati random aggiuntivi
-```
-
-> Per una prospettiva difensiva su come configurare un firewall per resistere a queste tecniche, vedi la guida di corelab.tech su [OPNsense e security through obscurity](https://corelab.tech/security-through-obscurity-opnsense-guide/).
-
-## Timing e Throttling
-
-| Template | Profilo          |
-| -------- | ---------------- |
-| `T0`     | Molto lento      |
-| `T1`     | Lento            |
-| `T2`     | Ridotto impatto  |
-| `T3`     | Default          |
-| `T4`     | Più aggressivo   |
-| `T5`     | Molto aggressivo |
-
-```bash
-nmap -T4 target
-nmap --scan-delay 5s target
-nmap --max-rate 100 target
-nmap --min-rate 50 target
-```
-
-Timing più aggressivo non significa automaticamente migliore qualità: un aumento eccessivo della velocità può causare packet loss, timeout e maggiore visibilità nei sistemi di monitoraggio. I valori vanno adattati alla rete e al tipo di engagement, non applicati come default universali.
-
-## Idle Scan
-
-```bash
-nmap --script ipidseq 192.168.1.0/24   # cerca host zombie candidati
-nmap -sI zombie_ip:80 target_ip
-```
-
-L'Idle Scan non è una "scansione completamente anonima": può separare in determinati scenari l'origine apparente delle probe dal target, ma non garantisce anonimato assoluto.
-
-## Nmap e Rilevamento
-
-Una scansione può essere rilevata da firewall, IDS/IPS, NDR, EDR con visibilità di rete, log dei servizi e telemetria di rete. Timing, decoy e fragmentation possono modificare il profilo del traffico, ma non esiste un'opzione Nmap che garantisca "rilevamento zero".
-
-## Nmap Output e Reporting
-
-```bash
-nmap -sV target -oN scan.nmap    # normal output
-nmap -sV target -oX scan.xml     # XML, ideale per automazione/parsing
-nmap -sV target -oG scan.gnmap   # grepable, comodo per grep/awk veloci
-nmap -sV target -oA scan         # tutti e tre insieme
-```
-
-## Dove Salva Nmap i Risultati?
-
-Nmap non salva automaticamente ogni scansione su file. Serve specificare esplicitamente `-oN`, `-oX`, `-oG` o `-oA`:
-
-```bash
-nmap -sV target -oA ./results/web_scan
-```
-
-## Riprendere una Scansione Interrotta
-
-```bash
+nmap -sV -oA scan 192.168.56.20
 nmap --resume scan.nmap
+xsltproc scan.xml -o report.html
+ndiff monday.xml friday.xml
 ```
 
-## Workflow Nmap per un Penetration Test
+`--resume` riprende una scansione interrotta. `xsltproc` trasforma l'XML in una pagina da aprire nel browser. `ndiff` confronta due scansioni e mostra che cosa è cambiato: è il modo più semplice per accorgersi di una porta nuova.
 
-### External Reconnaissance
+### myNmap: tutto il percorso in un comando
 
-```bash
-nmap -F target
-nmap -p- target
-nmap -sC -sV -p <porte> target
-```
-
-### Internal Network Recon
-
-```bash
-sudo nmap -sn 10.0.0.0/24 -oG hosts.gnmap
-nmap -p- -iL targets.txt -oA tcp_scan
-```
-
-### Active Directory Recon
-
-```bash
-nmap -p 53,88,135,139,389,445,464,636,3268,3269 --open 10.0.0.0/24
-nmap -p 389 --script ldap-rootdse 10.0.0.0/24
-```
-
-Una combinazione di queste porte suggerisce la presenza di un Domain Controller — usa la tabella [Porte Principali](#porte-principali-cosa-fare-dopo) per il tool giusto su ciascuna.
-
-### Web Reconnaissance
-
-```text
-Network discovery → 80/443/8080/8443 → service detection → HTTP NSE → enumerazione web
-```
-
-## Performance e Scansioni Massive
-
-```bash
-nmap -sn 10.0.0.0/16 -oG hosts.gnmap
-grep "Up" hosts.gnmap | awk '{print $2}' > targets.txt
-nmap --top-ports 1000 -iL targets.txt -oA service_scan
-nmap -sC -sV -p <porte> -iL priority_targets.txt -oA detailed_scan
-```
-
-Separare discovery ed enumeration riduce il lavoro ripetitivo e destina le scansioni più costose solo agli host realmente interessanti.
-
-## Nmap e myNmap
-
-Durante CTF, lab e penetration test autorizzati, la sequenza full scan → service detection → OS detection → NSE → UDP → vulnerability check diventa ripetitiva. **myNmap** è il wrapper open source di Hackita che automatizza questo workflow mantenendo Nmap come motore:
+Per CTF e laboratori abbiamo scritto **myNmap**, uno script open source che lancia in sequenza scansione completa, versioni, script, sistema operativo e UDP. Il motore resta Nmap.
 
 ```bash
 git clone https://github.com/hack-ita/mynmap.git
 cd mynmap
 chmod +x mynmap
-sudo cp mynmap /usr/local/bin/mynmap
+sudo ./mynmap 192.168.56.20
 ```
 
-```bash
-sudo mynmap 10.10.10.10   # con privilegi: usa SYN scan (-sS)
-mynmap 10.10.10.10        # senza sudo: usa connect scan (-sT)
+## Come accorgersi di una scansione Nmap
+
+Ecco che cosa vede chi sta dall'altra parte:
+
+- **Nel firewall**: un solo indirizzo che tocca decine di porte o di macchine in poco tempo.
+- **Nel server web**: una raffica di errori 404 e la scritta `Nmap Scripting Engine`.
+- **In Wireshark**: tanti pacchetti SYN senza una connessione completa.
+
+```text
+GET /HNAP1 Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)
 ```
 
-In un'unica esecuzione copre discovery TCP completa, service/version detection con script NSE default, OS detection, controlli di vulnerabilità sulle porte critiche più comuni e una scansione UDP mirata sulle porte più rilevanti prima di quelle generiche — pensato per il compromesso velocità/copertura di CTF, HTB e Proving Grounds.
+Per difenderti:
 
-| Approccio     | Controllo | Automazione | Quando                                           |
-| ------------- | --------- | ----------- | ------------------------------------------------ |
-| Nmap manuale  | Massimo   | Bassa       | Scansione completamente personalizzata           |
-| Script + Nmap | Alto      | Media       | Workflow ripetibili fatti in casa                |
-| myNmap        | Alto      | Alta        | Prima panoramica rapida target→porte→servizi→NSE |
+- **Chiudi quello che non serve.** Una porta chiusa non si attacca.
+- **Metti un [firewall](/articoli/firewall/)** che blocca tutto e apre solo il necessario, anche fra le reti interne.
+- **Scansionati da solo** una volta a settimana e confronta i risultati con `ndiff`.
+- **Non fidarti di una porta cambiata**: spostare SSH su un'altra porta riduce il rumore, ma `-p-` lo trova lo stesso.
 
-Repository: [github.com/hack-ita/mynmap](https://github.com/hack-ita/mynmap)
+## Nmap è legale?
 
-## Troubleshooting
+Il programma sì. Puoi usarlo sulle tue macchine, nei laboratori e dove hai un permesso scritto. Scansionare sistemi di altri senza permesso è un terreno scivoloso: le leggi cambiano da Paese a Paese, il provider può bloccarti e, se dopo la scansione entri in un sistema, il reato è chiaro.
 
-```bash
-nmap -Pn target                        # host down ma attivo -> ICMP filtrato
-nmap -PS22,80,443 target               # probe su porte note
-nmap -sT target                        # SYN scan non disponibile senza privilegi
-sudo nmap -sU -p 53,67,68,123,161 target   # UDP lento: parti dalle porte rilevanti
-sudo nmap -O -sV target                # OS detection poco precisa
-```
+Anche gli autori di Nmap consigliano di avere sempre un'autorizzazione scritta. Per provare senza problemi c'è **scanme.nmap.org**, una macchina che il progetto mette a disposizione per qualche scansione di prova.
 
-**Porte `filtered`** — non significa che il servizio sia chiuso, significa che Nmap non ha ricevuto informazioni sufficienti per determinarne con certezza lo stato.
+## Errori comuni
 
-**`Operation not permitted`** — la tecnica richiede privilegi raw-packet: usa `sudo` o passa a `-sT`.
+| Problema | Causa probabile | Soluzione |
+| --- | --- | --- |
+| `Host seems down` | Il ping è bloccato | Aggiungi `-Pn` |
+| Tutte le porte `filtered` | Firewall, oppure VPN scollegata | Controlla la rete, poi prova `--reason` |
+| La scansione non finisce mai | `-p-` con script e versioni insieme | Dividi in due tempi |
+| Manca un servizio che sai esserci | È su una porta alta o su UDP | `-p-`, poi `-sU` |
+| Errore di permessi | `-sS`, `-sU` e `-O` vogliono i privilegi | Usa `sudo`, oppure `-sT` |
 
-## FAQ
+## Domande frequenti
 
-**Cos'è Nmap?**
-Uno strumento open source per network discovery e security auditing: identifica host, porte, servizi, versioni software, sistemi operativi e informazioni aggiuntive tramite NSE.
+**Nmap è un rischio per la sicurezza?** Averlo sul PC no. Può dare problemi agli apparecchi vecchi e a quelli industriali, che a volte si bloccano anche con una scansione semplice.
 
-**A cosa serve Nmap?**
-Host discovery, port scanning, service/version detection, OS fingerprinting, enumeration e vulnerability detection tramite NSE.
+**Nmap o Masscan?** [Masscan](/articoli/masscan/) è più veloce su reti enormi, Nmap è più preciso e riconosce i servizi. Spesso si usano uno dopo l'altro.
 
-**Come scansionare tutte le porte con Nmap?**
-`nmap -p- target`, poi `nmap -sC -sV -p <porte> target` sulle porte trovate.
+**Quanto dura una scansione?** Da pochi secondi a ore: dipende da quante porte controlli, da quante macchine e dal firewall. Premi Invio durante la scansione per vedere a che punto è.
 
-**Qual è la differenza tra `-sS` e `-sT`?**
-`-sS` invia SYN e normalmente non completa il three-way handshake; `-sT` usa la `connect()` di sistema e completa la connessione. La differenza non si riduce a "stealth vs non-stealth": il traffico resta osservabile da log e monitoring.
+**Nmap sostituisce uno scanner di vulnerabilità?** No. Trova servizi e qualche difetto noto; per un controllo completo serve un programma dedicato.
 
-**Posso usare Nmap senza essere rilevato?**
-No. Timing, decoy e fragmentation modificano il traffico generato, ma non garantiscono invisibilità.
+## Fonti
 
-**Nmap può fare vulnerability scanning?**
-Sì con `nmap --script vuln target`, ma non equivale a una piattaforma completa di vulnerability management.
-
-**Nmap funziona su Windows?**
-Sì, con installer ufficiale e Npcap per le funzionalità di rete.
-
-**Dove salva Nmap i risultati?**
-Non li salva automaticamente: serve specificare `-oN`, `-oX`, `-oG` o `-oA`.
-
-**Quale formato è migliore per l'automazione?**
-XML (`-oX`), per pipeline e parser dedicati.
-
-**In che linguaggio è scritto Nmap?**
-Il motore principale è in C/C++; il Nmap Scripting Engine (NSE) usa Lua per gli script; Zenmap, la GUI storica, era scritta in Python.
-
-## Cheat Sheet Nmap
-
-```bash
-nmap -sn 192.168.1.0/24        # discovery
-nmap -Pn target                 # skip host discovery
-nmap -sL 192.168.1.0/24         # lista target
-sudo nmap -sS target            # SYN scan
-nmap -sT target                 # connect scan
-sudo nmap -sU target            # UDP
-sudo nmap -sA target            # ACK scan (mappa regole firewall)
-sudo nmap -sF -sN -sX target    # FIN / Null / Xmas (evasion su target Unix-like)
-nmap -p- target                 # tutte le porte TCP
-nmap -p 22,80,443 target        # porte specifiche
-nmap --top-ports 100 target
-nmap -sV target                 # service detection
-sudo nmap -O target             # OS detection
-nmap -sC target                 # default NSE
-nmap -sC -sV target
-sudo nmap -A target             # aggressive
-nmap --script vuln target
-nmap -sV target -oA scan        # tutti i formati
-nmap -sV target -oX scan.xml
-nmap --resume scan.nmap
-nmap -T4 target
-```
-
-## Risorse
-
-* Nmap Official: [nmap.org](https://nmap.org/)
-* Nmap Download: [nmap.org/download.html](https://nmap.org/download.html)
-* Nmap Reference Guide: [nmap.org/book/man.html](https://nmap.org/book/man.html)
-* NSE Documentation: [nmap.org/nsedoc](https://nmap.org/nsedoc/)
-* myNmap — Hackita: [github.com/hack-ita/mynmap](https://github.com/hack-ita/mynmap)
-
-> Utilizza Nmap esclusivamente su sistemi e reti per i quali disponi di autorizzazione. Le tecniche di scanning, enumeration ed evasion possono generare traffico, alert o impatti sui sistemi analizzati.
+- [Nmap Reference Guide: tutte le opzioni](https://nmap.org/book/man-briefoptions.html)
+- [Nmap Reference Guide: stati delle porte, scoperta host e tecniche](https://nmap.org/book/man-port-scanning-basics.html)
+- [Nmap: download e Zenmap](https://nmap.org/download.html)

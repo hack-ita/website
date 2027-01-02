@@ -5,7 +5,7 @@
   Image resolution order, so every article gets its own social-preview image:
     1. page front-matter `images` (list)
     2. page front-matter `image` (single — what the blog collection uses)
-    3. site-wide `params.images` fallback (the Hackita hero)
+    3. site-wide `params.images` fallback (the HackITA hero)
   All image paths are emitted as absolute URLs.
 */ -}}
 {{- $images := slice -}}
@@ -13,25 +13,31 @@
 {{- if not $images }}{{ with .Params.image }}{{ $images = slice . }}{{ end }}{{ end -}}
 {{- if not $images }}{{ with site.Params.images }}{{ $images = . }}{{ end }}{{ end -}}
 
-{{- $title := cond .IsHome site.Title .Title -}}
+{{- $title := partial "seo/titolo-social.html" . -}}
 {{- $desc := "" -}}
 {{- $desc = partial "seo/description.html" (dict "page" . "fallback" "") -}}
 {{- if not $desc }}{{ with .Summary }}{{ $desc = . | plainify }}{{ else }}{{ $desc = site.Params.description }}{{ end }}{{ end -}}
 {{- $ogtype := cond (and .IsPage (eq .Section "articoli")) "article" "website" -}}
 
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ partial "seo/indirizzo.html" . }}">
 <meta property="og:site_name" content="{{ site.Params.brand | default "HackITA" }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $desc | plainify | truncate 200 }}">
 {{- $lang := partial "seo/content-lang.html" . }}
 {{- if eq $lang "it" }}
 <meta property="og:locale" content="it_IT">
-{{- range site.Params.gtranslate.languages }}
-<meta property="og:locale:alternate" content="{{ .locale }}">
-{{- end }}
+{{- else if eq $lang site.Language.Lang }}
+<meta property="og:locale" content="{{ replace site.Language.LanguageCode "-" "_" }}">
 {{- else }}
-{{- /* an article written in English: its own locale, no translated copies */}}
+{{- /* an article written in English on the Italian site: its own locale, no translated copies */}}
 <meta property="og:locale" content="{{ cond (eq $lang "en") "en_US" $lang }}">
+{{- end }}
+{{- if eq $lang site.Language.Lang }}
+{{- range partial "seo/versioni.html" . }}
+{{- if ne .Language.Lang $lang }}
+<meta property="og:locale:alternate" content="{{ cond (eq .Language.Lang "it") "it_IT" (replace .Language.LanguageCode "-" "_") }}">
+{{- end }}
+{{- end }}
 {{- end }}
 <meta property="og:type" content="{{ $ogtype }}">
 {{- range $images }}
@@ -45,9 +51,10 @@
 <meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}">
 {{- end }}
 {{- range .Params.categories }}
-<meta property="article:section" content="{{ . }}">
+<meta property="article:section" content="{{ partial "shared/etichetta.html" (dict "gruppo" "cat" "nome" .) }}">
 {{- end }}
-{{- range .Params.tags }}
+{{- /* tags are written in Italian */}}
+{{- range cond (eq site.Language.Lang "it") .Params.tags slice }}
 <meta property="article:tag" content="{{ . }}">
 {{- end }}
 {{- end }}

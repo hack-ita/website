@@ -25,7 +25,7 @@ is_draft() {  # reads front matter only (between the first two --- lines)
 while IFS= read -r file; do
   case "$file" in
     .github/*|.githooks/*|README*) ;;
-    content/*.md)
+    content/*.md|traduzioni/*.md)
       [ -f "$file" ] || exit 1                                    # deleted: the page must disappear
       is_draft < "$file" || exit 1                                # visible content changed
       if git cat-file -e "$base:$file" 2>/dev/null; then          # a published post turned into a draft

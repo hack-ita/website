@@ -383,4 +383,4 @@ PUT _security/user/backdoor
 
 Riferimento: Elastic Security documentation, CVE-2019-7609, HackTricks Kibana/Elasticsearch. Uso esclusivo in ambienti autorizzati. [https://hackviser.com/tactics/pentesting/services/kibana](https://hackviser.com/tactics/pentesting/services/kibana)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

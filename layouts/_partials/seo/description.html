@@ -3,4 +3,11 @@
 {{- $desc := "" -}}
 {{- with .page.Description }}{{ $desc = . }}{{ else }}{{ with index (site.Data.meta_descriptions | default dict) .page.RelPermalink }}{{ $desc = . }}{{ end }}{{ end -}}
 {{- if not $desc }}{{ $desc = .fallback }}{{ end -}}
+{{- /* the following pages of a long list: what is on that page, not the words of page 1 */ -}}
+{{- with partial "seo/paginatore.html" .page -}}
+  {{- if gt .PageNumber 1 -}}
+    {{- $titoli := slice -}}{{- range first 3 .Pages -}}{{- $titoli = $titoli | append .Title -}}{{- end -}}
+    {{- $desc = printf "%s. %s: %s" $.page.Title (T "pagina_di" (dict "n" .PageNumber "m" .TotalPages)) (delimit $titoli "; ") -}}
+  {{- end -}}
+{{- end -}}
 {{- return $desc -}}

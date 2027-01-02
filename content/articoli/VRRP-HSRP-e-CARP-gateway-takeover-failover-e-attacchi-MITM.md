@@ -437,7 +437,7 @@ Riferimento ufficiale: [RFC 5798 — Virtual Router Redundancy Protocol (VRRP) V
 ***
 
 HSRP e VRRP senza autenticazione sono una finding critica che compare in quasi ogni pentest su reti enterprise. Se vuoi sapere se la tua infrastruttura è esposta:
-[hackita.it/servizi](/servizi)
+[hackita.it/servizi](/servizi/)
 
 Tutto il contenuto di HackITA è scritto e pubblicato gratuitamente. Puoi supportare il progetto qui:
-[hackita.it/supporto](/supporto)
+[hackita.it/supporto](/supporto/)

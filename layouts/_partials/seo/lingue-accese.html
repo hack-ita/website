@@ -1,0 +1,5 @@
+{{- /* The languages the site is really published in, in their order: one that is off has no home page. Texts that name
+       their number or list them ask here, so they are true today and on the day a language is switched on. */ -}}
+{{- $accese := slice -}}
+{{- range site.Home.AllTranslations -}}{{- $accese = $accese | append .Language -}}{{- end -}}
+{{- return $accese -}}

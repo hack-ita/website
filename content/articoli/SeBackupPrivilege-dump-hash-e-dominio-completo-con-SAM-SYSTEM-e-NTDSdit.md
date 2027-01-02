@@ -352,4 +352,4 @@ SeBackupPrivilege non è escalation locale — è la chiave per tutti gli hash d
 
 **Riferimenti:** [BackupOperatorToDA](https://github.com/mpgn/BackupOperatorToDA) · [Impacket](https://github.com/fortra/impacket) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/back-up-files-and-directories)
 
-Per valutare l'esposizione reale dei tuoi account di backup: [hackita.it/servizi](/servizi)
+Per valutare l'esposizione reale dei tuoi account di backup: [hackita.it/servizi](/servizi/penetration-testing/)

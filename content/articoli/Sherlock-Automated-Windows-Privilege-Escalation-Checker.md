@@ -575,6 +575,6 @@ Sherlock no (solo enumeration). L'exploitation può causare instabilità.
 
 ***
 
-*Uso consentito solo in ambienti autorizzati. Per penetration test professionali: [hackita.it/servizi](/servizi). Supporta HackIta: [hackita.it/supporto](/supporto).*
+*Uso consentito solo in ambienti autorizzati. Per penetration test professionali: [hackita.it/servizi](/servizi/penetration-testing/). Supporta HackIta: [hackita.it/supporto](/supporto/).*
 
 **Repository**: [rasta-mouse/Sherlock](https://github.com/rasta-mouse/Sherlock) | Successore: [Watson](https://github.com/rasta-mouse/Watson)

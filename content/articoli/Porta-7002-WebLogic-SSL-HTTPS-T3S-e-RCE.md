@@ -236,4 +236,4 @@ Tutti gli hardening della [porta 7001](/articoli/porta-7001-weblogic/) si applic
 Riferimento: Oracle WebLogic Security, HackTricks WebLogic, TLS best practices. Uso esclusivo in ambienti autorizzati.
 [https://kabaneridev.gitbook.io/pentesting-notes/certification-preparation/cpts-prep/web-application-attacks/attacking-common-applications/other-notable-applications](https://kabaneridev.gitbook.io/pentesting-notes/certification-preparation/cpts-prep/web-application-attacks/attacking-common-applications/other-notable-applications)
 
-> Ogni articolo di HackIta è gratuito e lo resterà. Se ti è utile, considera una [donazione](/dona) per sostenere il progetto. Per un percorso di crescita strutturato: [formazione 1:1 in ethical hacking](/formazione).
+> Ogni articolo di HackIta è gratuito e lo resterà. Se ti è utile, considera una [donazione](/dona) per sostenere il progetto. Per un percorso di crescita strutturato: [formazione 1:1 in ethical hacking](/servizi/formazione/).

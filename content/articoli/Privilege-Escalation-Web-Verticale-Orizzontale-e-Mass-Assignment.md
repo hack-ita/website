@@ -486,4 +486,4 @@ MULTI-TENANT
 
 Satellite della [Guida Auth & Access Control](/articoli/auth-access-control-guida-completa/). Vedi anche: [Broken Access Control](/articoli/broken-access-control/), [IDOR](/articoli/idor/), [JWT Attack](/articoli/jwt/).
 
-> Il tuo endpoint PUT accetta il campo "role"? La registrazione permette di specificare il ruolo? Il tenant\_id è modificabile? [Penetration test HackIta](/servizi) per trovare ogni escalation path. Da user ad admin in una request: [formazione 1:1](/formazione).
+> Il tuo endpoint PUT accetta il campo "role"? La registrazione permette di specificare il ruolo? Il tenant\_id è modificabile? [Penetration test HackIta](/servizi/penetration-testing/) per trovare ogni escalation path. Da user ad admin in una request: [formazione 1:1](/servizi/formazione/).

@@ -545,4 +545,4 @@ location ~* \.(bak|old|sql|sql\.gz|tar\.gz|zip|env|swp|orig|save|~)$ {
 
 Satellite della [Guida Completa File & Path Attacks](/articoli/file-path-attacks-guida-completa/). Vedi anche: [Source Code Disclosure](/articoli/source-code-disclosure/), [Arbitrary File Read](/articoli/arbitrary-file-read/), [Path Traversal](/articoli/path-traversal/).
 
-> Hai file backup nella tua document root? Un `feroxbuster` di 3 minuti lo scopre. [Penetration test applicativo HackIta](/servizi) per trovare ogni file esposto. Dalla discovery al cleanup: [formazione 1:1](/formazione).
+> Hai file backup nella tua document root? Un `feroxbuster` di 3 minuti lo scopre. [Penetration test applicativo HackIta](/servizi/penetration-testing/) per trovare ogni file esposto. Dalla discovery al cleanup: [formazione 1:1](/servizi/formazione/).

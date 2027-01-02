@@ -10,7 +10,7 @@
         </div>
         <div class="flex items-center gap-4">
             <span class="code-lang heading font-bold uppercase text-sm tracking-wider leading-none rounded-md bg-primary text-dark px-3 py-1.5">{{ .Type | default "text" }}</span>
-            <button type="button" class="code-copy" aria-label="Copia il codice">Copia</button>
+            <button type="button" class="code-copy" aria-label="{{ T "copia_codice" }}">{{ T "copia" }}</button>
         </div>
     </div>
   {{ $result.Wrapped | safeHTML }}

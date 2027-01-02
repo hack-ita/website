@@ -564,6 +564,6 @@ Medio. Genera query AD e share enum che possono essere loggati.
 
 ***
 
-*Uso consentito solo in ambienti autorizzati. Per penetration test professionali: [hackita.it/servizi](/servizi). Supporta HackIta: [hackita.it/supporto](/supporto).*
+*Uso consentito solo in ambienti autorizzati. Per penetration test professionali: [hackita.it/servizi](/servizi/penetration-testing/). Supporta HackIta: [hackita.it/supporto](/supporto/).*
 
 **Repository**: [dafthack/HostRecon](https://github.com/dafthack/HostRecon)

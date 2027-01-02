@@ -389,4 +389,4 @@ Tecnicamente sì — WebHDFS non ha limiti. Praticamente, è lento per volumi gr
 
 Riferimento: Apache Hadoop Security, WebHDFS REST API, YARN API, HackTricks Hadoop. Uso esclusivo in ambienti autorizzati.
 
-> Il tuo cluster Hadoop è una porta aperta su petabyte di dati? [Assessment Big Data HackIta](/servizi) per verificare la postura di sicurezza del cluster. Per imparare il pentesting di infrastrutture data: [formazione 1:1](/formazione).
+> Il tuo cluster Hadoop è una porta aperta su petabyte di dati? [Assessment Big Data HackIta](/servizi/penetration-testing/) per verificare la postura di sicurezza del cluster. Per imparare il pentesting di infrastrutture data: [formazione 1:1](/servizi/formazione/).

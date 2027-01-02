@@ -28,6 +28,11 @@ const CategoriesIndex: Collection = {
     },
     {
       type: "string",
+      name: "seo_title",
+      label: "Title for Google (50-60 characters, with | HackITA)",
+    },
+    {
+      type: "string",
       name: "hero_title",
       label: "Hero Title",
       required: false,
@@ -44,6 +49,12 @@ const CategoriesIndex: Collection = {
       type: "image",
       name: "image",
       label: "Featured Image",
+    },
+    {
+      type: "rich-text",
+      name: "body",
+      label: "Text",
+      isBody: true,
     },
   ],
 };

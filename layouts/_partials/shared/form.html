@@ -1,15 +1,15 @@
-<div class="w-full p-5 bg-primary red-mask rounded-md">
+<div{{ if ne site.Language.Lang "it" }} id="contact"{{ end }} class="w-full p-5 bg-primary red-mask rounded-md">
   <form
       name="contact"
       method="POST"
-      action="/grazie/"
+      action="{{ (site.GetPage "/grazie").RelPermalink }}"
       data-netlify="true"
       netlify-honeypot="bot-field"
       data-captcha-form
       class="max-w-3xl mx-auto flex flex-col gap-5">
 
     <h4 class="text-dark dark:text-light text-center text-3xl uppercase font-bold">
-      lascia un messaggio
+      {{ T "lascia_un_messaggio" }}
     </h4>
 
     <!-- Netlify hidden inputs -->
@@ -45,7 +45,7 @@
 
     <!-- Submit button -->
     <button type="submit" class="hn-btn hn-btn-red submit-btn submit-hidden" style="justify-content: center;">
-      Inviare
+      {{ T "invia" }}
     </button>
   </form>
 </div>

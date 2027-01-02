@@ -177,7 +177,7 @@ Bloccare solo la 135 non basta: se il range RPC rimane aperto, molti servizi di 
 ***
 
 Se vuoi sostenere il progetto:
-[https://hackita.it/supporto](/supporto)
+[https://hackita.it/supporto](/supporto/)
 
 Se vuoi testare la sicurezza della tua azienda o ricevere supporto 1:1:
-[https://hackita.it/servizi](/servizi)
+[https://hackita.it/servizi](/servizi/penetration-testing/)

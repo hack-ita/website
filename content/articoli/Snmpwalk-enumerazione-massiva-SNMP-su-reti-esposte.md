@@ -232,7 +232,7 @@ Riferimenti tecnici ufficiali e documentazione:
 * [https://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/7281-snmp-best-practices.html](https://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/7281-snmp-best-practices.html)
 
 Se vuoi migliorare la postura di sicurezza della tua azienda o testare realisticamente queste tecniche in un contesto controllato:
-[https://hackita.it/servizi](/servizi)
+[https://hackita.it/servizi](/servizi/)
 
 Se vuoi supportare il progetto HackITA:
 [https://hackita.it/supporta](/supporta)

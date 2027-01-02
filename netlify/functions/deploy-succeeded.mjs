@@ -11,6 +11,7 @@ import {
   INDEXNOW_ENDPOINT,
   recentUrls,
   sitemapEntries,
+  sitemapIndex,
   submissionBody,
 } from "../lib/indexnow.mjs";
 
@@ -32,11 +33,15 @@ export default async (req) => {
   const key = process.env.INDEXNOW_API_KEY || DEFAULT_INDEXNOW_KEY;
 
   try {
-    const sitemap = await fetch(sitemapUrl);
-    if (!sitemap.ok) throw new Error(`sitemap answered ${sitemap.status}`);
-
+    const read = async (url) => {
+      const sitemap = await fetch(url);
+      if (!sitemap.ok) throw new Error(`sitemap answered ${sitemap.status}`);
+      return sitemap.text();
+    };
     const host = new URL(sitemapUrl).host;
-    const urls = recentUrls(sitemapEntries(await sitemap.text()), host);
+    const first = await read(sitemapUrl);
+    const byLanguage = await Promise.all(sitemapIndex(first, host).map(read));
+    const urls = recentUrls([first, ...byLanguage].flatMap(sitemapEntries), host);
     if (urls.length === 0) {
       console.log("indexnow: no recently changed pages");
       return new Response("nothing to submit");

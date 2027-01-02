@@ -433,7 +433,7 @@ Riferimento ufficiale: [IEEE 802.11 — Wireless LAN Medium Access Control and P
 ***
 
 Vuoi un wireless assessment professionale della tua infrastruttura o un percorso di formazione dedicato al pentesting wireless?
-Tutto su [hackita.it/servizi](/servizi).
+Tutto su [hackita.it/servizi](/servizi/).
 
 HackITA cresce grazie a chi lo usa. Se vuoi fare la tua parte:
-[hackita.it/supporto](/supporto)
+[hackita.it/supporto](/supporto/)

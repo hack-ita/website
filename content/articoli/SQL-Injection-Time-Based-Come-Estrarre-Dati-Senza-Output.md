@@ -418,7 +418,7 @@ No — anzi, la rovina. Con più thread, i delay si sovrappongono e non riesci a
 
 Satellite della [Guida Completa SQL Injection](/articoli/sql-injection/). Vedi anche: [SQLi Classica](/articoli/sql-injection-classica/), [Blind SQLi](/articoli/blind-sql-injection/), [SQLi su API REST](/articoli/sql-injection-api-rest/), [SQLi su ORM](/articoli/sql-injection-orm/).
 
-> Il tuo WAF blocca UNION SELECT ma non pg\_sleep? [Penetration test HackIta](/servizi) testa tutte le varianti, inclusa la Time-Based. Per padroneggiare l'exploitation avanzata: [formazione 1:1](/servizi).
+> Il tuo WAF blocca UNION SELECT ma non pg\_sleep? [Penetration test HackIta](/servizi/penetration-testing/) testa tutte le varianti, inclusa la Time-Based. Per padroneggiare l'exploitation avanzata: [formazione 1:1](/servizi/formazione/).
 
 ## Riferimenti
 

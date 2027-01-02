@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { MAX_URLS, recentUrls, sitemapEntries, submissionBody } from "../netlify/lib/indexnow.mjs";
+import { MAX_URLS, recentUrls, sitemapEntries, sitemapIndex, submissionBody } from "../netlify/lib/indexnow.mjs";
 
 const NOW = new Date("2026-12-05T12:00:00Z");
 
@@ -54,4 +54,14 @@ test("submissionBody names the public key file", () => {
     keyLocation: "https://hackita.it/k123.txt",
     urlList: ["https://hackita.it/"],
   });
+});
+
+test("sitemapIndex: with several languages /sitemap.xml lists one sitemap per language", () => {
+  const index = `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <sitemap><loc>https://hackita.it/it/sitemap.xml</loc><lastmod>2026-12-05T10:00:00+00:00</lastmod></sitemap>
+    <sitemap><loc>https://hackita.it/en/sitemap.xml</loc></sitemap>
+    <sitemap><loc>https://example.com/sitemap.xml</loc></sitemap></sitemapindex>`;
+  assert.deepEqual(sitemapIndex(index, "hackita.it"), [
+    "https://hackita.it/it/sitemap.xml", "https://hackita.it/en/sitemap.xml"]);
+  assert.deepEqual(sitemapIndex(SITEMAP, "hackita.it"), []);
 });

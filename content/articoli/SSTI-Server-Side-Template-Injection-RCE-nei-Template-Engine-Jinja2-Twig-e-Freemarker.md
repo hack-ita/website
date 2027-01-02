@@ -646,4 +646,4 @@ Parte del cluster [Injection Attacks](/articoli/injection-attacks-guida-completa
 
 **Riferimenti esterni**: [PortSwigger Web Security Academy — SSTI](https://portswigger.net/web-security/server-side-template-injection) · [OWASP WSTG — Testing for SSTI](https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/07-Input_Validation_Testing/18-Testing_for_Server-side_Template_Injection) · [PortSwigger Research — SSTI](https://portswigger.net/research/server-side-template-injection)
 
-> I tuoi template engine valutano input utente? [Penetration test HackIta](/servizi). Per padroneggiare la SSTI: [formazione 1:1](/formazione).
+> I tuoi template engine valutano input utente? [Penetration test HackIta](/servizi/penetration-testing/). Per padroneggiare la SSTI: [formazione 1:1](/servizi/formazione/).

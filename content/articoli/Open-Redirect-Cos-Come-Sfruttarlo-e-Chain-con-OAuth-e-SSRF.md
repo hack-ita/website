@@ -260,4 +260,4 @@ CHAIN
 
 ***
 
-> I tuoi parametri di redirect validano l'URL? L'open redirect è chainabile con OAuth? [Penetration test HackIta](/servizi). Dal redirect al token theft: [formazione 1:1](/formazione).
+> I tuoi parametri di redirect validano l'URL? L'open redirect è chainabile con OAuth? [Penetration test HackIta](/servizi/penetration-testing/). Dal redirect al token theft: [formazione 1:1](/servizi/formazione/).

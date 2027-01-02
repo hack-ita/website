@@ -4,7 +4,7 @@
 
     <!-- Image -->
     <figure class="lg:col-span-4">
-      {{ partial "components/image.html" (dict "src" .Params.image "alt" .Params.hero_title "class" "size-full rounded-md lg:h-80 object-cover") }}
+      {{ partial "components/image.html" (dict "src" .Params.image "alt" (.Params.image_alt | default .Title) "class" "size-full rounded-md lg:h-80 object-cover") }}
     </figure>
 
     <!-- Text Content -->
@@ -12,29 +12,29 @@
       {{ partial "components/breadcrumb.html" . }}
 
       <span class="py-1 px-3 rounded-full text-center text-sm border border-primary text-dark dark:text-light uppercase relative">
-        Esplora le categorie
+        {{ T "esplora_le_categorie" }}
       </span>
 
-      <h1 class="text-dark dark:text-light hero-heading uppercase">{{ .Params.hero_title }}</h1>
+      <h1 class="text-dark dark:text-light hero-heading uppercase">{{ partial "seo/h1.html" . }}</h1>
 
       <p class="text-dark dark:text-light">{{ .Description }}</p>
 
       <!-- Stats -->
       <dl class="flex gap-x-10 gap-y-5 items-stretch flex-wrap">
         <div class="flex flex-col gap-2">
-          <dt class="text-dark dark:text-light">Categorie</dt>
+          <dt class="text-dark dark:text-light">{{ T "categorie" }}</dt>
           <dd class="heading-sm text-dark dark:text-light">
-            <span class="text-primary heading-sm">{{ .Data.Terms | len }}</span> Percorsi
+            <span class="text-primary heading-sm">{{ .Data.Terms | len }}</span> {{ T "percorsi" }}
           </dd>
         </div>
         <div class="flex flex-col gap-2">
-          <dt class="text-dark dark:text-light">Articoli</dt>
+          <dt class="text-dark dark:text-light">{{ T "articoli" }}</dt>
           <dd class="heading-sm text-light">
-            <span class="text-primary heading-sm">{{ where $.Site.RegularPages "Section" "articoli" | len }}+</span> Note
+            <span class="text-primary heading-sm">{{ where $.Site.RegularPages "Section" "articoli" | len }}+</span> {{ T "note" }}
           </dd>
         </div>
         <div class="flex flex-col gap-2">
-          <dt class="text-dark dark:text-light">Focus</dt>
+          <dt class="text-dark dark:text-light">{{ T "focus" }}</dt>
           <dd class="heading-sm text-light">
             <span class="text-primary heading-sm">OSCP</span> Red Team
           </dd>
@@ -47,6 +47,9 @@
   <!-- Divider -->
   <div class="h-1 lg:w-1/3 mx-auto bg-linear-to-r from-transparent via-primary to-transparent"></div>
 </section>
+
+{{/* text */}}
+{{ partial "components/testo.html" (dict "page" .) }}
 
 <section class=" bg-mask">
     <ul class="max-w-7xl mx-auto py-10 flex flex-col gap-10">
@@ -65,16 +68,17 @@
                 <div class="flex flex-col gap-5 lg:flex-3/5">
                     <header class="flex flex-col gap-5 ">
                         <span class="text-primary uppercase"># {{ .Title }}</span>
-                        <h3 class="heading-sm text-dark dark:text-light">{{ .Title }}</h3>
+                        <h2 class="heading-sm text-dark dark:text-light">{{ .Title }}</h2>
                         <p class="text-dark dark:text-light">{{ .Description }}</p>
                     </header>
 
                     <!-- Tags -->
                     {{ if .Params.subcategories }}
+                    {{ $categoria := .RelPermalink }}
                     <ul class="flex flex-wrap gap-3 items-stretch relative z-20">
                         {{ range .Params.subcategories }}
                         <li class="py-1 px-3 uppercase text-sm rounded-full border border-dark dark:border-light text-dark dark:text-light">
-                          <a href="{{ printf "/subcategories/%s" (. | urlize) }}">{{ . }}</a>
+                          <a href="{{ $categoria }}#sotto={{ . | urlize }}">{{ . }}</a>
                         </li>
                         {{ end }}
                     </ul>
@@ -83,10 +87,10 @@
                     <!-- Button -->
                     <div>
                         <span class="group uppercase relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md border border-primary bg-light dark:bg-dark transition duration-500 font-medium cursor-default">
-                          <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">Entra</span>
+                          <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">{{ T "entra" }}</span>
                           <span class="absolute inline-flex h-12 w-full translate-y-full items-center justify-center text-dark dark:text-light transition duration-500 group-hover:translate-y-0">
                             <span class="absolute h-full w-full translate-y-full skew-y-12 scale-y-0 bg-primary transition duration-500 group-hover:translate-y-0 group-hover:scale-200"></span>
-                            <span class="z-10 font-bold">Entra</span>
+                            <span class="z-10 font-bold">{{ T "entra" }}</span>
                           </span>
                         </span>
                     </div>

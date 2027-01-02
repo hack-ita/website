@@ -272,4 +272,4 @@ IBM/HCL Domino è ancora presente in grandi enterprise e PA — migliaia di inst
 
 Riferimento: IBM Domino documentation, HCL security bulletins. Uso esclusivo in ambienti autorizzati.
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

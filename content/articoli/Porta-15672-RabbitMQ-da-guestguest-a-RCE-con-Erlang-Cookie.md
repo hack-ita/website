@@ -394,4 +394,4 @@ Con accesso admin, crea uno Shovel che redirige i messaggi a un tuo broker. Oppu
 
 Riferimento: RabbitMQ HTTP API Reference, RabbitMQ Access Control docs, Erlang cookie RCE (mubix), HackTricks RabbitMQ. Uso esclusivo in ambienti autorizzati.
 
-> I messaggi della tua azienda transitano in chiaro su RabbitMQ con credenziali di default? [Scoprilo con un penetration test HackIta](/servizi) prima che lo scopra qualcun altro. Per padroneggiare l'exploitation dei message broker: [mentorship 1:1](/formazione).
+> I messaggi della tua azienda transitano in chiaro su RabbitMQ con credenziali di default? [Scoprilo con un penetration test HackIta](/servizi/penetration-testing/) prima che lo scopra qualcun altro. Per padroneggiare l'exploitation dei message broker: [mentorship 1:1](/servizi/formazione/).

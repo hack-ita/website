@@ -268,7 +268,7 @@ Approfondisci tecniche correlate di network discovery ed enumeration in:
 * 👉 [https://hackita.it/articoli/snmp](/articoli/snmp/)
 
 Per assessment interni, simulazioni Red Team e test di sicurezza su infrastrutture reali:
-👉 [https://hackita.it/servizi](/servizi)
+👉 [https://hackita.it/servizi](/servizi/)
 
 Per supportare il progetto e i lab avanzati:
 👉 [https://hackita.it/supporta](/supporta)

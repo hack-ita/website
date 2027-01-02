@@ -439,4 +439,4 @@ L'attività via mesh console è indistinguibile dalla gestione IT legittima. Gli
 
 Riferimento: MeshCentral documentation, IANA port 912. Uso esclusivo in ambienti autorizzati.
 
-> Vuoi supportare HackIta? [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> Vuoi supportare HackIta? [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

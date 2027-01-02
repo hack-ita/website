@@ -856,4 +856,4 @@ move_uploaded_file($_FILES['file']['tmp_name'], $dest);
 
 Satellite della [Guida Completa File & Path Attacks](/articoli/file-path-attacks-guida-completa/). Vedi anche: [Web Shell](/articoli/web-shell/), [LFI](/articoli/lfi/), [Path Traversal](/articoli/path-traversal/).
 
-> I tuoi upload validano lato server? La directory di upload è eseguibile? `cgi.fix_pathinfo` è a 1? [Penetration test applicativo HackIta](/servizi) per trovare ogni vettore di upload prima degli attaccanti. Per padroneggiare il bypass dal polyglot alla shell: [formazione 1:1](/formazione).
+> I tuoi upload validano lato server? La directory di upload è eseguibile? `cgi.fix_pathinfo` è a 1? [Penetration test applicativo HackIta](/servizi/penetration-testing/) per trovare ogni vettore di upload prima degli attaccanti. Per padroneggiare il bypass dal polyglot alla shell: [formazione 1:1](/servizi/formazione/).

@@ -1,8 +1,18 @@
 {{ define "main" }}
+{{ $it := eq site.Language.Lang "it" }}
 {{/* hero */}}
-<h1 class="sr-only">Hackita — Ethical Hacking, Pentest e Sicurezza Informatica in italiano</h1>
-<section aria-label="Featured Blog Posts">
-  <div class="w-full mx-auto pt-30 grid grid-cols-1 lg:grid-cols-7 justify-between">
+<section class="pt-30 pb-10 px-5">
+  <div class="max-w-7xl mx-auto flex flex-col items-start gap-5">
+    <h1 class="hero-heading uppercase text-dark dark:text-light text-pretty">{{ partial "seo/h1.html" . }}</h1>
+    {{ with .Params.intro }}<p class="text-dark dark:text-light text-pretty max-w-3xl">{{ . }}</p>{{ end }}
+    <div class="flex flex-wrap gap-5">
+      {{ with site.GetPage "/articoli" }}{{ partial "components/button.html" (dict "link" "true" "label" (T "leggi_gli_articoli") "url" .RelPermalink) }}{{ end }}
+      {{ with site.GetPage "/servizi/penetration-testing" }}{{ partial "components/button.html" (dict "link" "true" "label" (T "metti_alla_prova") "url" .RelPermalink) }}{{ end }}
+    </div>
+  </div>
+</section>
+<section aria-label="{{ T "ultimi_articoli" }}">
+  <div class="w-full mx-auto grid grid-cols-1 lg:grid-cols-7 justify-between">
     
     <!-- Hero Image Swiper -->
     <div class="relative lg:col-span-5">
@@ -38,7 +48,7 @@
                     {{ .Description }}
                   </p>
                 </a>
-                {{ partial "components/link.html" (dict "label" "Continua a leggere" "title" .Title "url" .RelPermalink) }}
+                {{ partial "components/link.html" (dict "label" (T "continua_a_leggere") "title" .Title "url" .RelPermalink) }}
               </div>
             </article>
           </div>
@@ -54,7 +64,26 @@
 </section>
 {{/* /hero */}}
 
-{{/* categories */}}
+{{/* where to begin: written in the front matter, so each language has its own or none */}}
+{{ with .Params.percorsi }}
+<section class="py-10 px-5">
+  <div class="max-w-7xl mx-auto space-y-10">
+    {{ partial "components/heading.html" (dict "text" .title) }}
+    <div class="grid md:grid-cols-2 gap-5">
+      {{ range .voci }}
+      <article class="p-7 bg-glass rounded-md border border-dark/20 dark:border-light/20 flex flex-col gap-3">
+        <h3 class="heading-sm text-primary">{{ .title }}</h3>
+        <p class="text-dark dark:text-light text-pretty [&_a]:text-primary [&_a]:font-semibold [&_a]:underline">{{ .content | markdownify }}</p>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{/* /where to begin */}}
+
+{{/* categories: their pages exist in Italian only */}}
+{{ if $it }}
 <section class="py-10 px-5 bg-mask relative overflow-hidden" aria-label="Blog Categories">
   
   <!-- Decorative Quote Icons -->
@@ -67,13 +96,13 @@
 
   <!-- Section Heading -->
   <div class="max-w-7xl mx-auto space-y-10 relative">
-    {{ partial "components/heading.html" (dict "text" "Categorie") }}
+    {{ partial "components/heading.html" (dict "text" (T "categorie")) }}
 
     <!-- Categories Grid -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 items-stretch relative">
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-5 items-stretch relative">
     {{ with site.GetPage "/categories" }}
     {{ range .Pages.ByWeight }}
-    <div>
+    <div class="max-lg:last:odd:col-span-2">
     <a href="{{ .RelPermalink }}" class="block">
       <div class="group border border-dark/20 dark:border-dark rounded-md transition-transform">
         <!-- Category Image -->
@@ -86,21 +115,21 @@
         </div>
   
         <!-- Category Info -->
-        <div class="flex flex-col gap-y-5 p-5 bg-glass rounded-b-md">
+        <div class="flex flex-col gap-y-5 p-5 max-sm:px-3 bg-glass rounded-b-md">
           <div class="flex flex-wrap gap-3">
-            <span class="text-primary uppercase">{{ if eq .Pages.Len 1 }}Articolo{{ else }}Articoli{{ end }}: {{ .Pages.Len }}</span>
+            <span class="text-primary uppercase">{{ if eq .Pages.Len 1 }}{{ T "articolo" }}{{ else }}{{ T "articoli" }}{{ end }}: {{ .Pages.Len }}</span>
           </div>
-          <h3 class="min-h-10 heading-sm text-dark dark:text-light transition-colors group-hover:text-primary">
+          <h3 class="home-categoria min-h-10 heading-sm text-dark dark:text-light transition-colors group-hover:text-primary">
             {{ .Title }}
           </h3>
           <div>
             {{/* Non-interactive: the whole card is already wrapped in an <a>,
                  so a nested <a>/<button> here would be invalid HTML. */}}
             <span class="group uppercase relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md border border-primary bg-light dark:bg-dark transition duration-500 font-medium cursor-default">
-              <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">Esplora</span>
+              <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">{{ T "esplora" }}</span>
               <span class="absolute inline-flex h-12 w-full translate-y-full items-center justify-center text-dark dark:text-light transition duration-500 group-hover:translate-y-0">
                 <span class="absolute h-full w-full translate-y-full skew-y-12 scale-y-0 bg-primary transition duration-500 group-hover:translate-y-0 group-hover:scale-200"></span>
-                <span class="z-10 font-bold">Esplora</span>
+                <span class="z-10 font-bold">{{ T "esplora" }}</span>
               </span>
             </span>
           </div>
@@ -124,14 +153,16 @@
 
     <!-- See More Button -->
     <div class="flex justify-center items-stretch" >
-      {{ partial "components/button.html" (dict "link" "true" "label" "Scopri di piú" "url" "/categorie/") }}
+      {{ partial "components/button.html" (dict "link" "true" "label" (T "scopri_di_piu_link") "url" "/categorie/") }}
     </div>
 
   </div>
 </section>
+{{ end }}
 {{/* /categories */}}
 
-{{/* articles */}}
+{{/* articles: the first five are in the hero above */}}
+{{ if or $it (gt (len (where (where .Site.RegularPages "Section" "articoli") "Params.image" "!=" nil)) 6) }}
 <section class="py-10 px-5 relative" aria-label="Latest Articles">
   
   <!-- Background Video -->
@@ -153,7 +184,7 @@
   <div class="max-w-7xl mx-auto space-y-10 relative">
     
     <!-- Section Heading -->
-    {{ partial "components/heading.html" (dict "text" "ULTIMI ARTICOLI") }}
+    {{ partial "components/heading.html" (dict "text" (T "ultimi_articoli")) }}
 
     <!-- First Featured Article -->
     {{ range after 5 (where (where .Site.RegularPages "Section" "articoli") "Params.image" "!=" nil) | first 1 }}
@@ -164,12 +195,12 @@
       <article class="flex flex-col gap-y-5">
         <div class="flex flex-wrap gap-5">
           {{ with .PublishDate }}
-          <span class="text-light uppercase">{{ . | time.Format "Jan 2, 2006" }}</span>
+          <span class="text-light uppercase">{{ . | time.Format (T "data_breve") }}</span>
           {{ end }}
           {{ $readingSpeed := .Site.Params.reading_speed | default 250 }}
           {{ $readingTime := div (float .WordCount) $readingSpeed }}
           {{ $readingTime = math.Ceil $readingTime }}
-          <span class="text-primary uppercase">{{ $readingTime }} min di lettura</span>
+          <span class="text-primary uppercase">{{ T "min_di_lettura" (dict "n" $readingTime) }}</span>
         </div>
         <h3 class="heading-sm text-light group-hover:text-primary transition-colors">
           {{ .Title }}
@@ -183,10 +214,10 @@
         </p>
         <div>
           <span class="group uppercase relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md border border-primary bg-light dark:bg-dark transition duration-500 font-medium cursor-default">
-            <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">Continua a leggere</span>
+            <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">{{ T "continua_a_leggere" }}</span>
             <span class="absolute inline-flex h-12 w-full translate-y-full items-center justify-center text-dark dark:text-light transition duration-500 group-hover:translate-y-0">
               <span class="absolute h-full w-full translate-y-full skew-y-12 scale-y-0 bg-primary transition duration-500 group-hover:translate-y-0 group-hover:scale-200"></span>
-              <span class="z-10 font-bold">Continua a leggere</span>
+              <span class="z-10 font-bold">{{ T "continua_a_leggere" }}</span>
             </span>
           </span>
         </div>
@@ -207,6 +238,7 @@
 
   </div>
 </section>
+{{ end }}
 {{/* /articles */}}
 
 {{/* about */}}
@@ -226,13 +258,13 @@
         <div class="text-dark dark:text-light prose prose-gray dark:prose-invert max-w-none prose-strong:text-primary prose-a:text-primary prose-a:font-semibold">
           {{ .content | markdownify }}
         </div>
-        {{ partial "components/button.html" (dict "link" "true" "label" "Scopri di piú" "url" "/about/") }}
+        {{ with site.GetPage "/about" }}{{ partial "components/button.html" (dict "link" "true" "label" (T "scopri_di_piu_link") "title" .Title "url" .RelPermalink) }}{{ end }}
       </div>
 
       <!-- Image Column -->
       <figure class="lg:w-1/2">
         {{- /* about-visual: slow float, breathing red glow and a scan line, all CSS (no extra download) */}}
-        <div class="about-visual lg:w-150 mx-auto">
+        <div class="about-visual w-full lg:max-w-150 mx-auto">
           {{ partial "components/image.html" (dict "src" .image "alt" .Title "class" "w-full rounded-md" "width" 1200 "height" 1200) }}
           {{- /* glitch layers (Mr. Robot style), CSS only. They use the very same resized file as the <img> above
                  (same Fit + Process as components/image.html), so the browser downloads nothing extra. Hidden with
@@ -270,11 +302,11 @@ hackita</pre>
 
 {{/* services */}}
 {{ with where .Site.RegularPages "Section" "servizi" }}
-<section class="bg-mask" aria-label="Hackita Training Tracks">
+<section class="bg-mask" aria-label="{{ T "servizi_titolo" }}">
   <div class="max-w-7xl mx-auto px-5 py-10 space-y-10">
 
     <!-- Section Heading -->
-    {{ partial "components/heading.html" (dict "text" "Hackita Academy") }}
+    {{ partial "components/heading.html" (dict "text" (T "servizi_titolo")) }}
 
     <!-- Training Tracks Grid -->
     <div class="grid lg:grid-cols-2 gap-5"  >
@@ -291,7 +323,7 @@ hackita</pre>
             {{ .Description | safeHTML }}
           </p>
           <div>
-            {{ partial "components/button.html" (dict "link" "true" "label" "Richiedi informazioni" "title" .Title "url" (printf "/servizi/#%s" (.Title | anchorize))) }}
+            {{ partial "components/button.html" (dict "link" "true" "label" (.Params.scheda_pulsante | default (T "richiedi_informazioni")) "url" .RelPermalink) }}
           </div>
         </div>
 
@@ -314,12 +346,16 @@ hackita</pre>
   <span class="absolute top-0 left-1/2 -translate-x-1/2 h-px w-full max-w-xl bg-linear-to-r from-transparent via-primary to-transparent" aria-hidden="true"></span>
   <div class="max-w-3xl mx-auto flex flex-col items-center gap-y-5 text-center">
     <span class="sponsor-prompt font-bold text-sm text-primary" aria-hidden="true">&gt; partner</span>
-    <h2 id="partners-title" class="text-dark dark:text-light uppercase text-pretty">Il tuo brand su <span class="text-primary">HackITA</span></h2>
-    <p class="text-dark dark:text-light text-balance">Raggiungi chi la sicurezza informatica la studia e la fa ogni giorno, in 6 lingue.</p>
-    {{ partial "components/button.html" (dict "link" "true" "label" "Diventa partner" "url" "/sponsor/") }}
+    <h2 id="partners-title" class="text-dark dark:text-light uppercase text-pretty">{{ T "partner_titolo" }} <span class="text-primary">HackITA</span></h2>
+    <p class="text-dark dark:text-light text-balance">{{ T "partner_testo" (dict "lingue" (partial "seo/lingue-accese.html" . | len)) }}</p>
+    {{ partial "components/button.html" (dict "link" "true" "label" (T "partner_bottone") "url" (partial "shared/sponsor-url.html" .)) }}
   </div>
 </section>
 {{/* /partners */}}
+
+{{/* faqs */}}
+{{ partial "components/faq.html" . }}
+{{/* /faqs */}}
 
 {{/* cta */}}
 <section class="bg-mask py-10">

@@ -50,22 +50,22 @@
                 <div class="row-span-2 flex flex-col bg-glass p-3 lg:p-5">
                   <div class="flex flex-wrap gap-3 mb-3 lg:mb-5">
                     {{ with .PublishDate }}
-                    <span class="text-dark dark:text-light uppercase">{{ . | time.Format "Jan 2, 2006" }}</span>
+                    <span class="text-dark dark:text-light uppercase">{{ . | time.Format (T "data_breve") }}</span>
                     {{ end }}
-                    {{ $readingSpeed := $.Site.Params.reading_speed | default 250 }}
+                    {{ $readingSpeed := cond (eq site.Language.Lang "it") 250 site.Params.reading_speed }}
                     {{ $readingTime := div (float .WordCount) $readingSpeed }}
                     {{ $readingTime = math.Ceil $readingTime }}
-                    <span class="text-primary uppercase">{{ $readingTime }} min di lettura</span>
+                    <span class="text-primary uppercase">{{ T "min_di_lettura" (dict "n" $readingTime) }}</span>
                   </div>
                   <h3 class="h-25 heading-sm text-dark dark:text-light group-hover:text-primary transition-colors">
                     {{ .Title }}
                   </h3>
                   <div>
                     <span class="group uppercase relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md border border-primary bg-light dark:bg-dark transition duration-500 font-medium cursor-default">
-                      <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">Continua a leggere</span>
+                      <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">{{ T "continua_a_leggere" }}</span>
                       <span class="absolute inline-flex h-12 w-full translate-y-full items-center justify-center text-dark dark:text-light transition duration-500 group-hover:translate-y-0">
                         <span class="absolute h-full w-full translate-y-full skew-y-12 scale-y-0 bg-primary transition duration-500 group-hover:translate-y-0 group-hover:scale-200"></span>
-                        <span class="z-10 font-bold">Continua a leggere</span>
+                        <span class="z-10 font-bold">{{ T "continua_a_leggere" }}</span>
                       </span>
                     </span>
                   </div>
@@ -88,7 +88,7 @@
 
     <!-- Explore All Button -->
     <div class="flex justify-center items-stretch">
-      {{ partial "components/button.html" (dict "label" "SCOPRI DI PIÙ" "link" "true" "url" "/articoli/") }}
+      {{ partial "components/button.html" (dict "label" (T "scopri_di_piu") "link" "true" "url" (site.GetPage "/articoli").RelPermalink) }}
     </div>
   </div>
 </section>
@@ -121,22 +121,22 @@
             <div class="row-span-2 flex flex-col gap-y-3 lg:gap-y-5 bg-glass p-3 lg:p-5">
               <div class="flex flex-wrap gap-3 mb-3 lg:mb-5">
                 {{ with .PublishDate }}
-                <span class="text-light uppercase">{{ . | time.Format "Jan 2, 2006" }}</span>
+                <span class="text-light uppercase">{{ . | time.Format (T "data_breve") }}</span>
                 {{ end }}
-                {{ $readingSpeed := $.Site.Params.reading_speed | default 250 }}
+                {{ $readingSpeed := cond (eq site.Language.Lang "it") 250 site.Params.reading_speed }}
                 {{ $readingTime := div (float .WordCount) $readingSpeed }}
                 {{ $readingTime = math.Ceil $readingTime }}
-                    <span class="text-primary uppercase">{{ $readingTime }} min di lettura</span>
+                    <span class="text-primary uppercase">{{ T "min_di_lettura" (dict "n" $readingTime) }}</span>
               </div>
               <h3 class="min-h-15 heading-sm text-light group-hover:text-primary transition-colors line-clamp-3">
                 {{ .Title }}
               </h3>
               <div>
                 <span class="group uppercase relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md border border-primary bg-light dark:bg-dark transition duration-500 font-medium cursor-default">
-                  <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">Continua a leggere</span>
+                  <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">{{ T "continua_a_leggere" }}</span>
                   <span class="absolute inline-flex h-12 w-full translate-y-full items-center justify-center text-dark dark:text-light transition duration-500 group-hover:translate-y-0">
                     <span class="absolute h-full w-full translate-y-full skew-y-12 scale-y-0 bg-primary transition duration-500 group-hover:translate-y-0 group-hover:scale-200"></span>
-                    <span class="z-10 font-bold">Continua a leggere</span>
+                    <span class="z-10 font-bold">{{ T "continua_a_leggere" }}</span>
                   </span>
                 </span>
               </div>

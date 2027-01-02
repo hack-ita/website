@@ -10,7 +10,7 @@ draft: false
 date: 2026-11-01T00:13:02.274Z
 lastmod: 2026-11-01T00:13:08.184Z
 categories:
-  - guides-resources
+  - truffe-phishing
 subcategories:
   - concetti
 tags:

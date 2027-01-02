@@ -8,7 +8,7 @@ image: '/ChatGPT Image Feb 22, 2026, 04_17_05 PM.webp'
 draft: false
 date: 2026-02-27T00:00:00.000Z
 categories:
-  - web-hacking
+  - truffe-phishing
 subcategories:
   - exploit
 tags:
@@ -455,11 +455,11 @@ Se vuoi fare il salto di livello con un percorso pratico e diretto → formazion
 Puoi testare la sicurezza reale della tua infrastruttura con simulazioni controllate e assessment professionali.
 
 💻 **Vai qui:**
-👉 [https://hackita.it/servizi](/servizi)
+👉 [https://hackita.it/servizi](/servizi/corsi-per-aziende/)
 
 ***
 
 ❤️ **Supporta il progetto HackIta**
 Se questi contenuti ti aiutano, puoi supportare il progetto per mantenerlo attivo e sempre aggiornato.
 
-👉 [https://hackita.it/supporto](/supporto)
+👉 [https://hackita.it/supporto](/supporto/)

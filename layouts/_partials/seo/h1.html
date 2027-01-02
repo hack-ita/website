@@ -1,0 +1,5 @@
+{{- /* The visible title of a page: "hero_title" when written, else its title. */ -}}
+{{- $t := .Params.hero_title | default .Title -}}
+{{- $n := partial "seo/numero-pagina.html" . -}}
+{{- if gt $n 1 -}}{{- $t = printf "%s, %s" $t (T "pagina_numero" (dict "n" $n)) -}}{{- end -}}
+{{- return $t -}}

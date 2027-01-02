@@ -377,4 +377,4 @@ Per l'escalation completa: [Linux Privilege Escalation](/articoli/linux-privesc/
 
 Riferimento: RFC 1459 (IRC Protocol), CVE-2010-2075, HackTricks IRC, OSCP methodology. Uso esclusivo in ambienti autorizzati. [https://hackviser.com/tactics/pentesting/services/irc](https://hackviser.com/tactics/pentesting/services/irc)
 
-> La community è il cuore di HackIta. [Supporta il progetto](/dona) per mantenere le guide gratuite e indipendenti, o porta le tue skill al livello successivo con la [formazione 1:1](/formazione).
+> La community è il cuore di HackIta. [Supporta il progetto](/dona) per mantenere le guide gratuite e indipendenti, o porta le tue skill al livello successivo con la [formazione 1:1](/servizi/formazione/).

@@ -1,0 +1,11 @@
+{{- /* The text of a page (the body of its Markdown file) under its title, in the same look as the articles. Param:
+       page. Nothing when the page has no body. */ -}}
+{{ with .page.Content }}
+<section class="px-5 py-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="prose prose-gray dark:prose-invert max-w-4xl text-dark dark:text-light prose-strong:text-primary prose-a:text-primary prose-a:font-semibold">
+      {{ . }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -10,7 +10,7 @@
 {{- if not $images }}{{ with .Params.image }}{{ $images = slice . }}{{ end }}{{ end -}}
 {{- if not $images }}{{ with site.Params.images }}{{ $images = . }}{{ end }}{{ end -}}
 
-{{- $title := cond .IsHome site.Title .Title -}}
+{{- $title := partial "seo/titolo-social.html" . -}}
 {{- $desc := "" -}}
 {{- $desc = partial "seo/description.html" (dict "page" . "fallback" "") -}}
 {{- if not $desc }}{{ with .Summary }}{{ $desc = . | plainify }}{{ else }}{{ $desc = site.Params.description }}{{ end }}{{ end -}}

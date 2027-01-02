@@ -538,4 +538,4 @@ Se ottieni credenziali AWS dal metadata → [AWS privilege escalation](/articoli
 
 Riferimento: Apache Tomcat Security, OWASP Top 10 2021, Jenkins Security, HackTricks. Uso esclusivo in ambienti autorizzati.
 
-> La 8080 è la porta che tutti dimenticano di proteggere. Il [penetration test HackIta](/servizi) la scansiona sempre. Per imparare l'exploitation da zero: [percorso formativo 1:1](/formazione).
+> La 8080 è la porta che tutti dimenticano di proteggere. Il [penetration test HackIta](/servizi/penetration-testing/) la scansiona sempre. Per imparare l'exploitation da zero: [percorso formativo 1:1](/servizi/formazione/).

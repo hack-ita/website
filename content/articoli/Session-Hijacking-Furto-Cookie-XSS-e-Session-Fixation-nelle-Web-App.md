@@ -407,4 +407,4 @@ Riferimenti: [PortSwigger Session Management vulnerabilities](https://portswigge
 
 Satellite della [Guida Auth & Access Control](/articoli/auth-access-control-guida-completa/). Vedi anche: [JWT Attack](/articoli/jwt/), [CSRF](/articoli/csrf/), [XSS](/articoli/xss/).
 
-> Il tuo cookie ha `HttpOnly`? La sessione è invalidata al logout? Il token ha entropia sufficiente? [Penetration test HackIta](/servizi) per ogni falla nella gestione sessioni. Dal cookie al takeover: [formazione 1:1](/formazione).
+> Il tuo cookie ha `HttpOnly`? La sessione è invalidata al logout? Il token ha entropia sufficiente? [Penetration test HackIta](/servizi/penetration-testing/) per ogni falla nella gestione sessioni. Dal cookie al takeover: [formazione 1:1](/servizi/formazione/).

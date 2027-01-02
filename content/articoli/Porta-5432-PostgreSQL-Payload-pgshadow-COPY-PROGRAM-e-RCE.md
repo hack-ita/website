@@ -477,4 +477,4 @@ Credenziali trovate → testa su [SSH](/articoli/ssh/), [RDP](/articoli/porta-33
 
 Riferimento: PostgreSQL documentation, HackTricks PostgreSQL, OSCP methodology. Uso esclusivo in ambienti autorizzati. [https://x3m1sec.gitbook.io/notes/pentest-notes/protocols-and-services/ports-5432-postgres](https://x3m1sec.gitbook.io/notes/pentest-notes/protocols-and-services/ports-5432-postgres)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

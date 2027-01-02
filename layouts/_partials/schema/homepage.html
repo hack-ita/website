@@ -1,3 +1,5 @@
+{{- /* the web site of this language; the organization is one for all */ -}}
+{{- $sito := cond (eq site.Language.Lang "it") site.BaseURL site.Home.Permalink -}}
 {{- $brand := site.Params.brand | default "HackITA" -}}
 <script type="application/ld+json">
 {
@@ -6,9 +8,9 @@
   "@id": "{{ .Permalink }}#webpage",
   "url": "{{ .Permalink }}",
   "name": "{{ $brand }}",
-  "inLanguage": "it-IT",
+  "inLanguage": "{{ partial "seo/codice-lingua.html" . }}",
   "isPartOf": {
-    "@id": "{{ site.BaseURL }}#website"
+    "@id": "{{ $sito }}#website"
   },
   "about": {
     "@id": "{{ site.BaseURL }}#organization"

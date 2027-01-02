@@ -1,0 +1,4 @@
+{{- /* The title for the social previews: as above, without the name of the site (og:site_name says it). */ -}}
+{{- $marca := site.Params.brand | default "HackITA" -}}
+{{- $t := .Params.seo_title | default (cond .IsHome site.Title .Title) -}}
+{{- return strings.TrimSuffix (printf " | %s" $marca) $t -}}

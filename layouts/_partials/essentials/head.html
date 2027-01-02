@@ -2,7 +2,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<script>try{var t=localStorage.getItem("theme"),c=document.documentElement.classList;if(t==="light")c.toggle("dark",false);else if(t==="matrix")c.add("dark","matrix")}catch(e){}</script>
 {{/* Tag and subcategory pages are noindex; the 8 categories, each with its own page and description
      (content/categories/<name>/_index.md), are indexable hubs. */}}
 {{ $hub := and (eq .Kind "term") (eq .Data.Plural "categories") .File }}
@@ -17,9 +16,10 @@
 {{ end }}
 
 {{/* Title */}}
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Page.Title }} | Hackita{{ end }}</title>
-<meta name="description" content="{{ partial "seo/description.html" (dict "page" . "fallback" (site.Params.description | default "HackIta - Offensive security blog")) | plainify | truncate 160 }}">
-<link rel="canonical" href="{{ .Permalink }}">
+<title>{{ partial "seo/titolo.html" . }}</title>
+<meta name="description" content="{{ partial "seo/description.html" (dict "page" . "fallback" (site.Params.description | default "HackITA - Offensive security blog")) | plainify | truncate 160 }}">
+{{ $indirizzo := partial "seo/indirizzo.html" . }}
+<link rel="canonical" href="{{ $indirizzo }}">
 
 {{/* /articoli/: the "Ultimo articolo" block is the largest element of the first screen, and its picture is a CSS
      background the browser finds late, while the carousel images below compete with it. Preload it first.
@@ -32,20 +32,23 @@
   {{ end }}
 {{ end }}
 
-{{/* hreflang: Italian source (hackita.it) + one tag per live translated
-     sub-domain (params.gtranslate.languages) + x-default. The translated sides
-     are served by GTranslate. Skipped on noindex term pages. An article written in
-     English (data/content_languages.yaml) declares only itself, as "en" and x-default. */}}
+{{/* hreflang: the published versions of this page (seo/versioni.html), the same list on each of them, with the
+     Italian one as x-default. Skipped on noindex pages. An article written in English on the Italian site
+     (data/content_languages.yaml) declares only itself, as "en" and x-default. */}}
 {{ $lang := partial "seo/content-lang.html" . }}
-{{ if ne $lang "it" }}
+{{ if ne $lang site.Language.Lang }}
 <link rel="alternate" hreflang="{{ $lang }}" href="{{ .Permalink }}">
 <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
 {{ else if not $noindex }}
-<link rel="alternate" hreflang="it" href="{{ .Permalink }}">
-{{- range site.Params.gtranslate.languages }}
-<link rel="alternate" hreflang="{{ .code }}" href="https://{{ .code }}.hackita.it{{ $.RelPermalink }}">
+{{- /* the following pages of a long list exist only here: page 1 is not their translation */}}
+{{- $originale := $indirizzo }}
+{{- range cond (eq $indirizzo .Permalink) (partial "seo/versioni.html" .) slice }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+{{- if eq .Language.Lang "it" }}{{ $originale = .Permalink }}{{ end }}
 {{- end }}
-<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- if eq $indirizzo .Permalink }}
+<link rel="alternate" hreflang="x-default" href="{{ $originale }}">
+{{- end }}
 {{ end }}
 
 {{/* Favicon */}}
@@ -73,9 +76,6 @@
 {{ partial "essentials/schema.html" . }}
 {{ partial "opengraph.html" . }}
 {{ partial "twitter_cards.html" . }}
-
-{{/* Per-language SEO localizer for GTranslate sub-domains */}}
-{{ partial "seo/localize.html" . }}
 
 {{/* Google Analytics 4 — renders only when services.googleAnalytics.ID is set.
      Consent Mode v2: analytics cookies stay off until the visitor accepts them in the

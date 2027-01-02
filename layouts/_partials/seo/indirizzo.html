@@ -1,0 +1,5 @@
+{{- /* The full address of the page being written: .Permalink, except on the following pages of a long list, which are
+       pages of their own (Google: a canonical to page 1 would hide the articles listed only there). */ -}}
+{{- $url := .Permalink -}}
+{{- with partial "seo/paginatore.html" . -}}{{- if gt .PageNumber 1 -}}{{- $url = .URL | absURL -}}{{- end -}}{{- end -}}
+{{- return $url -}}

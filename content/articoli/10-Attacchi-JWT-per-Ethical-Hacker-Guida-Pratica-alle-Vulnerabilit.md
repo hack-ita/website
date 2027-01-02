@@ -670,6 +670,6 @@ Solo su sistemi tuoi, con autorizzazione scritta o in lab dedicati.
 
 *Riferimenti: RFC 7519 (JWT), RFC 7515 (JWS), RFC 7518 (JWA), RFC 8037 (EdDSA per JOSE), RFC 8725 (JWT Best Current Practices), OWASP JSON Web Token Cheat Sheet, documentazione di `jwt_tool` e della Web Security Academy di PortSwigger. Verifica sempre opzioni e versioni degli strumenti sul tuo ambiente.*
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](https://hackita.it/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](https://hackita.it/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*
 
 \#JWT #jwtattacks #algorithmconfusion #jwt\_tool

@@ -1,8 +1,8 @@
-# Hackita — Ethical Hacking, Pentest e Sicurezza Informatica
+# HackITA — Ethical Hacking, Pentest e Sicurezza Informatica
 {{ printf "\n" }}
 > {{ site.Params.description }}
 {{ printf "\n" }}
-Hackita è un progetto italiano di cybersecurity offensiva: guide operative, walkthrough e approfondimenti tecnici su penetration testing, red team, Active Directory, web hacking, exploit e vulnerability assessment. Tutti i contenuti hanno finalità legali, etiche e formative.
+HackITA è un progetto italiano di cybersecurity offensiva: guide operative, walkthrough e approfondimenti tecnici su penetration testing, red team, Active Directory, web hacking, exploit e vulnerability assessment. Tutti i contenuti hanno finalità legali, etiche e formative.
 {{ printf "\n" }}
 ## Categorie
 {{ with site.GetPage "/categories" }}{{ range .Pages.ByWeight }}
@@ -24,7 +24,7 @@ Hackita è un progetto italiano di cybersecurity offensiva: guide operative, wal
 - [{{ .Title }}]({{ .Permalink }})
 {{- end }}
 - [Tutti gli articoli]({{ "articoli/" | absURL }})
-- [Shop Hackita](https://shop.hackita.it)
+- [Shop HackITA](https://shop.hackita.it)
 {{ printf "\n" }}
 ## Sitemap
 - Indice completo degli articoli: {{ "articoli/sitemap.xml" | absURL }}

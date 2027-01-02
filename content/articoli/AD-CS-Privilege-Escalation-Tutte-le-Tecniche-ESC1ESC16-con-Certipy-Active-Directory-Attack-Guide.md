@@ -322,9 +322,9 @@ Le ESC DC ([ESC10](/articoli/esc10-adcs/), [ESC14](/articoli/adesc14-adcs/)) sfr
 
 ***
 
-> AD CS è una delle superfici di **certificate attack più produttive nei pentest Active Directory**. Se questo contenuto ti è utile puoi supportare il progetto su [Supporta HackIta](/supporto).
-> Vuoi imparare **Active Directory exploitation e offensive security 1:1**? Vai su [Servizi HackIta](/servizi).
-> Se invece vuoi **testare la sicurezza del tuo sito web o della tua infrastruttura aziendale**, richiedi un [penetration test](/servizi).Continua con le guide operative:
+> AD CS è una delle superfici di **certificate attack più produttive nei pentest Active Directory**. Se questo contenuto ti è utile puoi supportare il progetto su [Supporta HackIta](/supporto/).
+> Vuoi imparare **Active Directory exploitation e offensive security 1:1**? Vai su [Servizi HackIta](/servizi/).
+> Se invece vuoi **testare la sicurezza del tuo sito web o della tua infrastruttura aziendale**, richiedi un [penetration test](/servizi/penetration-testing/).Continua con le guide operative:
 > [ESC1](/articoli/esc1-adcs/) · [ESC8](/articoli/esc8-adcs/) · [ESC15](/articoli/adesc15-adcs/) · [Certipy](/articoli/certipy/) · [Active Directory pentesting](/articoli/active-directory/)Riferimenti tecnici:
 > [Certified Pre-Owned – SpecterOps](https://specterops.io/blog/2021/06/17/certified-pre-owned/)
 > [Certipy – GitHub](https://github.com/ly4k/Certipy)

@@ -1,0 +1,27 @@
+# Solo le pagine che esistono in questa lingua: le altre restano in italiano e non entrano nel menu.
+main:
+  - name: Inicio
+    pageRef: /
+    weight: 10
+  - name: Artículos
+    pageRef: /articoli
+    weight: 20
+  - name: Tienda
+    url: https://shop.hackita.it/
+    weight: 45
+  - name: Sobre nosotros
+    pageRef: /about
+    weight: 50
+footer:
+  - name: Inicio
+    pageRef: /
+    weight: 10
+  - name: Artículos
+    pageRef: /articoli
+    weight: 20
+  - name: Sobre nosotros
+    pageRef: /about
+    weight: 50
+  - name: Contacto
+    pageRef: /contatto
+    weight: 60

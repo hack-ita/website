@@ -449,4 +449,4 @@ FTPS cifra tutto — IDS non vede il contenuto. Il brute force genera log. Downl
 
 Riferimento: RFC 4217, RFC 959. Uso esclusivo in ambienti autorizzati.
 
-> Vuoi supportare HackIta? [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> Vuoi supportare HackIta? [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

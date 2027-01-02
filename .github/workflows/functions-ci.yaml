@@ -1,7 +1,7 @@
 name: Functions CI
 
-# Unit tests for the Netlify functions (newsletter sign-up, IndexNow after deploy) and a
-# dependency check. It runs only when those files change; Netlify skips its build for
+# Unit tests for the Netlify functions (newsletter sign-up, IndexNow after deploy), for the
+# languages of the site (scripts/lingue.mjs, i18n/) and a dependency check. It runs only when those files change; Netlify skips its build for
 # changes under .github/ (scripts/netlify-ignore.sh).
 
 on:
@@ -9,6 +9,10 @@ on:
     paths:
       - "netlify/**"
       - "tests/**"
+      - "scripts/**"
+      - "layouts/**"
+      - "i18n/**"
+      - "config/**"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/functions-ci.yaml"
@@ -17,6 +21,10 @@ on:
     paths:
       - "netlify/**"
       - "tests/**"
+      - "scripts/**"
+      - "layouts/**"
+      - "i18n/**"
+      - "config/**"
       - "package.json"
       - "package-lock.json"
   workflow_dispatch:

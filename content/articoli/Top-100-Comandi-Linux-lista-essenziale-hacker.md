@@ -1190,13 +1190,13 @@ Questo contenuto è a scopo educativo e destinato a test di sicurezza **solo in 
 ***
 
 🎯 **Vuoi migliorare davvero?**\
-Formazione pratica **1:1** → [https://hackita.it/servizi](/servizi)
+Formazione pratica **1:1** → [https://hackita.it/servizi](/servizi/formazione/)
 
 🏢 **Vuoi testare la tua azienda?**\
-Assessment e simulazioni controllate → [https://hackita.it/servizi](/servizi)
+Assessment e simulazioni controllate → [https://hackita.it/servizi](/servizi/penetration-testing/)
 
 ❤️ **Supporta HackIta**\
-Sostieni il progetto → [https://hackita.it/supporto](/supporto)
+Sostieni il progetto → [https://hackita.it/supporto](/supporto/)
 
 ***
 

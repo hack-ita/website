@@ -27,6 +27,24 @@ const ServicesIndex: Collection = {
       required: true,
     },
     {
+      type: "string",
+      name: "seo_title",
+      label: "Title for Google (50-60 characters, with | HackITA)",
+    },
+    {
+      type: "string",
+      name: "hero_title",
+      label: "Visible title (H1)",
+    },
+    {
+      type: "string",
+      name: "description",
+      label: "Description for Google (150-160 characters)",
+      ui: {
+        component: "textarea",
+      },
+    },
+    {
       type: "image",
       name: "image",
       label: "Featured Image",

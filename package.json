@@ -11,7 +11,7 @@
   },
   "scripts": {
     "build:admin": "npx tinacms build",
-    "build:hugo": "git config core.quotepath false && hugo --gc --minify --baseURL \"$URL\"",
+    "build:hugo": "git config core.quotepath false && hugo --gc --minify --baseURL \"$URL\" && node scripts/lingue.mjs redirect public && node scripts/lingue.mjs controlla public",
     "build:index": "npx pagefind --site public",
     "build": "npm run build:admin && npm run build:hugo && npm run build:index",
     "test": "node --test \"tests/*.test.mjs\""

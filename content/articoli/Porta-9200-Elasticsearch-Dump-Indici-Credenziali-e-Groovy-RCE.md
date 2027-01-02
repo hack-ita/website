@@ -453,4 +453,4 @@ Le credenziali trovate → [PostgreSQL](/articoli/porta-5432-postgresql/), [MySQ
 
 Riferimento: Elasticsearch Security documentation, HackTricks Elasticsearch, CVE-2015-1427, OSCP methodology. Uso esclusivo in ambienti autorizzati. [https://www.pentestpad.com/port-exploit/port-9200-elasticsearch](https://www.pentestpad.com/port-exploit/port-9200-elasticsearch)
 
-> Elasticsearch è il database che contiene tutto — se non è protetto, chiunque può leggerlo. [Penetration test HackIta](/servizi) per verificare la tua infrastruttura ELK. Per imparare ad attaccare e difendere: [formazione professionale 1:1](/formazione).
+> Elasticsearch è il database che contiene tutto — se non è protetto, chiunque può leggerlo. [Penetration test HackIta](/servizi/penetration-testing/) per verificare la tua infrastruttura ELK. Per imparare ad attaccare e difendere: [formazione professionale 1:1](/servizi/formazione/).

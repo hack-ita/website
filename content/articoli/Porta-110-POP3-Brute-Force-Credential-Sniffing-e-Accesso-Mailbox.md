@@ -788,4 +788,4 @@ Post-mailbox access:
 
 > **Disclaimer:** Tutti i comandi sono destinati all'uso in ambienti autorizzati: laboratori personali, piattaforme CTF, pentest con autorizzazione scritta. L'accesso non autorizzato a mailbox è reato (art. 616 c.p. violazione corrispondenza). L'autore e HackIta declinano responsabilità. RFC 1939 POP3: [https://www.rfc-editor.org/rfc/rfc1939.html](https://www.rfc-editor.org/rfc/rfc1939.html)
 
-Vuoi supportare HackIta? Visita [https://hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [https://hackita.it/servizi](/servizi).
+Vuoi supportare HackIta? Visita [https://hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [https://hackita.it/servizi](/servizi/).

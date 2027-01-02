@@ -263,10 +263,10 @@ Medusa non supporta combo file nativamente. Usa Hydra con `-C` oppure genera lis
 
 **È legale usare Medusa?**
 
-Solo su sistemi con autorizzazione scritta. Per penetration test professionali, contatta [hackita.it/servizi](/servizi).
+Solo su sistemi con autorizzazione scritta. Per penetration test professionali, contatta [hackita.it/servizi](/servizi/penetration-testing/).
 
 ***
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*
 
 **Risorse**: [Medusa GitHub](https://github.com/jmk-foofus/medusa) | [Foofus Medusa](http://foofus.net/goons/jmk/medusa/medusa.html)

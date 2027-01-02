@@ -1,16 +1,20 @@
 {{/* BreadcrumbList — .Ancestors already includes the home page, so we do NOT
      add a separate "Home" root (that produced a duplicate). Positions derive
-     from the list. Item URLs are localized per sub-domain by the SEO localizer
-     JS; GTranslate rewrites the visible crumb labels. */}}
+     from the list. */}}
 {{ $items := slice }}
 {{ $pos := 0 }}
 {{ if not .IsHome }}
   {{ range .Ancestors.Reverse }}
     {{ $pos = add $pos 1 }}
-    {{ $items = $items | append (dict "@type" "ListItem" "position" $pos "name" (cond .IsHome "Home" .Title) "item" .Permalink) }}
+    {{ $items = $items | append (dict "@type" "ListItem" "position" $pos "name" (cond .IsHome (T "home") .Title) "item" .Permalink) }}
   {{ end }}
   {{ $pos = add $pos 1 }}
   {{ $items = $items | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) }}
+  {{/* the following pages of a long list come after the list itself */}}
+  {{ $n := partial "seo/numero-pagina.html" . }}
+  {{ if gt $n 1 }}
+    {{ $items = $items | append (dict "@type" "ListItem" "position" (add $pos 1) "name" (T "pagina_numero" (dict "n" $n) | strings.FirstUpper) "item" (partial "seo/indirizzo.html" .)) }}
+  {{ end }}
 {{ end }}
 {{ if gt (len $items) 1 }}
 <script type="application/ld+json">

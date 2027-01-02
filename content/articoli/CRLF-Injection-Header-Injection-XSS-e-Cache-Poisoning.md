@@ -221,4 +221,4 @@ CRLF Injection (SSO redirect) → Session Fixation → Phishing Link → Admin S
 
 Satellite della [Guida Completa Injection Attacks](/articoli/injection-attacks-guida-completa/). Vedi anche: [HTTP Header Injection](/articoli/http-header-injection/), [Log Injection](/articoli/log-injection/).
 
-> I tuoi redirect sanitizzano i caratteri CRLF? [Penetration test HackIta](/servizi). Per padroneggiare le injection HTTP: [formazione 1:1](/formazione).
+> I tuoi redirect sanitizzano i caratteri CRLF? [Penetration test HackIta](/servizi/penetration-testing/). Per padroneggiare le injection HTTP: [formazione 1:1](/servizi/formazione/).

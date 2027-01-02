@@ -255,4 +255,4 @@ SeDelegateSessionUserImpersonatePrivilege è un privilegio di nicchia ma critico
 
 **Riferimenti:** [NtObjectManager](https://github.com/googleprojectzero/sandbox-attacksurface-analysis-tools) · [James Forshaw - Project Zero](https://googleprojectzero.blogspot.com/) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/impersonate-a-client-after-authentication)
 
-Per assessment su infrastrutture RDS e Citrix: [hackita.it/servizi](/servizi)
+Per assessment su infrastrutture RDS e Citrix: [hackita.it/servizi](/servizi/penetration-testing/)

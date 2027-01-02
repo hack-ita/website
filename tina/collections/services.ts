@@ -21,6 +21,34 @@ const Services: Collection = {
     },
     {
       type: "string",
+      name: "seo_title",
+      label: "Title for Google (50-60 characters, with | HackITA)",
+    },
+    {
+      type: "string",
+      name: "hero_title",
+      label: "Visible title (H1)",
+    },
+    {
+      type: "string",
+      name: "image_alt",
+      label: "Image description",
+    },
+    {
+      type: "string",
+      name: "scheda",
+      label: "Short text for the card",
+      ui: {
+        component: "textarea",
+      },
+    },
+    {
+      type: "string",
+      name: "scheda_pulsante",
+      label: "Button of the card",
+    },
+    {
+      type: "string",
       name: "description",
       label: "Description",
       ui: {

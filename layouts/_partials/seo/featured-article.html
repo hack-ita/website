@@ -8,6 +8,12 @@
     {{- with first 1 (where $section.RegularPages "Params.slug" .) -}}
       {{- $page = index . 0 -}}{{- $monthly = true -}}
     {{- end -}}
+    {{- if ne site.Language.Lang "it" -}}
+      {{- /* the slug in the data file is the Italian one: its translation, if there is one */ -}}
+      {{- with index (partialCached "seo/indirizzi.html" $section site.Language.Lang) . -}}
+        {{- $page = . -}}{{- $monthly = true -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- if not $page -}}

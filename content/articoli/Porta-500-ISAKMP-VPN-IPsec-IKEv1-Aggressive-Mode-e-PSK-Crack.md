@@ -539,7 +539,7 @@ Le VPN IPsec restano lo standard per connessioni site-to-site in ambienti enterp
 
 Tutti i comandi e le tecniche sono destinati esclusivamente ad ambienti autorizzati: penetration test con contratto, lab, CTF. Riferimento: RFC 2409 (IKEv1), RFC 7296 (IKEv2), RFC 3948 (NAT-T).
 
-> Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).\
+> Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).\
 >
 
 Leggi anche il manuale officiale di cisco: [http://cisco.com/c/it\_it/support/docs/security-vpn/ipsec-negotiation-ike-protocols/217432-understand-ipsec-ikev1-protocol.html](http://cisco.com/c/it_it/support/docs/security-vpn/ipsec-negotiation-ike-protocols/217432-understand-ipsec-ikev1-protocol.html)

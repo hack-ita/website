@@ -1,4 +1,6 @@
 {{ define "main" }}
+{{ $elenco := partial "seo/paginatore.html" . }}
+{{ $prima := eq $elenco.PageNumber 1 }}
 {{/* hero */}}
 <section class="pt-30 px-5" aria-labelledby="category-title">
   <div class="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row gap-10 pb-10">
@@ -10,40 +12,44 @@
 
       <span
         class="py-1 px-3 rounded-full text-center text-sm border border-primary text-dark dark:text-light uppercase relative">
-        Categoria {{ .Title }}
+        {{ T "categoria" }} {{ .Title }}
       </span>
 
       <h1 id="category-title" class="text-dark dark:text-light hero-heading uppercase">
-        {{ .Params.hero_title | default .Title }}
+        {{ partial "seo/h1.html" . }}
       </h1>
 
-      {{ with .Description }}
+      {{ if not $prima }}
+      <p class="text-dark dark:text-light max-w-2xl text-pretty">
+        {{ T "pagina_di" (dict "n" $elenco.PageNumber "m" $elenco.TotalPages) }}
+      </p>
+      {{ else }}{{ with .Description }}
       <p class="text-dark dark:text-light max-w-2xl text-pretty">
         {{ . }}
       </p>
-      {{ end }}
+      {{ end }}{{ end }}
 
       <!-- Meta information -->
       <dl class="flex gap-x-10 gap-y-5 items-stretch flex-wrap">
 
         <div class="flex flex-col gap-2">
-          <dt class="text-dark dark:text-light">Articoli</dt>
+          <dt class="text-dark dark:text-light">{{ T "articoli" }}</dt>
           <dd class="heading-sm text-dark dark:text-light">
-            <strong class="text-primary">{{ .Pages.Len }}+</strong> Note
+            <strong class="text-primary">{{ .Pages.Len }}</strong> {{ T "note" }}
           </dd>
         </div>
 
         <div class="flex flex-col gap-2">
-          <dt class="text-dark dark:text-light">Focus</dt>
+          <dt class="text-dark dark:text-light">{{ T "focus" }}</dt>
           <dd class="heading-sm text-dark dark:text-light">
-            <strong class="text-primary">OSCP</strong> · Red Team
+            {{ with .Params.focus }}<strong class="text-primary">{{ . }}</strong>{{ else }}<strong class="text-primary">OSCP</strong> · Red Team{{ end }}
           </dd>
         </div>
 
         <div class="flex flex-col gap-2">
-          <dt class="text-dark dark:text-light">Struttura</dt>
+          <dt class="text-dark dark:text-light">{{ T "struttura" }}</dt>
           <dd class="heading-sm text-dark dark:text-light">
-            <strong class="text-primary">Recon</strong> → Exploit
+            {{ with .Params.struttura }}<strong class="text-primary">{{ . }}</strong>{{ else }}<strong class="text-primary">Recon</strong> → Exploit{{ end }}
           </dd>
         </div>
 
@@ -52,7 +58,7 @@
 
     <!-- Image -->
     <figure class="lg:shrink-0">
-      {{ partial "components/image.html" (dict "src" .Params.image "alt" ( print "Categoria " .Title " - " .Params.hero_title) "class" "h-full lg:h-80 object-cover rounded-md") }}
+      {{ partial "components/image.html" (dict "src" .Params.image "alt" (.Params.image_alt | default (print (T "categoria") " " .Title)) "class" "h-full lg:h-80 object-cover rounded-md") }}
     </figure>
 
   </div>
@@ -61,12 +67,15 @@
 </section>
 {{/* /hero */}}
 
+{{/* text: on the first page only, the following ones are for the articles */}}
+{{ if $prima }}{{ partial "components/testo.html" (dict "page" .) }}{{ end }}
+
 {{/* list */}}
-<section class="bg-mask">
+<section class="bg-mask px-5">
   <div class="max-w-7xl mx-auto py-10" aria-labelledby="category-articles-title">
     <header class="mb-10">
         <h2 id="category-articles-title" class="text-dark dark:text-light hero-heading">
-            <span class="text-primary">{{ .Title }}</span> Articoli
+            {{ T "articoli" }} <span class="text-primary">{{ .Title }}</span>
         </h2>
     </header>
 
@@ -75,15 +84,15 @@
   <div id="noResults"
        class="hidden py-20 text-center heading-sm text-dark dark:text-light">
        <div class="flex flex-col gap-3">
-          Nessun risultato trovato.
+          {{ T "nessun_risultato" }}
          <div>
-            {{ partial "components/button.html" (dict "label" "Cancella filtri" "class" "clear-filters") }}
+            {{ partial "components/button.html" (dict "label" (T "cancella_filtri") "class" "clear-filters") }}
          </div>
        </div>
   </div>
 
-    <ul class="flex flex-col gap-10">
-        {{ range .Pages }}
+    <ul class="flex flex-col gap-10" id="elencoArticoli">
+        {{ range $elenco.Pages }}
           <li
             class="reveal post-item grid relative lg:grid-cols-5 gap-5 p-5 lg:p-3 bg-glass border border-dark/20 dark:border-light/20 rounded-md shadow-xl transition-shadow hover:shadow-primary/20"
             {{ with .Params.categories }}
@@ -103,17 +112,17 @@
             </figure>
 
             <div class="flex flex-col gap-5 lg:gap-3 justify-between lg:col-span-3">
-                <span class="text-dark dark:text-light uppercase">{{ index .Params.categories 0 | default "Recon & mapping" }}</span>
+                <span class="text-dark dark:text-light uppercase">{{ partial "shared/etichetta.html" (dict "vista" true "gruppo" "cat" "nome" (index .Params.categories 0 | default "Recon & mapping")) }}</span>
                 <h3 class="heading-sm text-primary">{{ .Title }}</h3>
                 {{ with .Description }}
                 <p class="text-dark dark:text-light">{{ . }}</p>
                 {{ end }}
                 <div>
                     <span class="group uppercase relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md border border-primary bg-light dark:bg-dark transition duration-500 font-medium cursor-default">
-                      <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">Continua a leggere</span>
+                      <span class="inline-flex h-12 translate-y-0 items-center justify-center px-6 text-primary font-bold transition duration-500 group-hover:-translate-y-[150%]">{{ T "continua_a_leggere" }}</span>
                       <span class="absolute inline-flex h-12 w-full translate-y-full items-center justify-center text-dark dark:text-light transition duration-500 group-hover:translate-y-0">
                         <span class="absolute h-full w-full translate-y-full skew-y-12 scale-y-0 bg-primary transition duration-500 group-hover:translate-y-0 group-hover:scale-200"></span>
-                        <span class="z-10 font-bold">Continua a leggere</span>
+                        <span class="z-10 font-bold">{{ T "continua_a_leggere" }}</span>
                       </span>
                     </span>
                 </div>
@@ -121,6 +130,8 @@
         </li>
         {{ end }}
     </ul>
+
+    {{ partial "components/pagination.html" . }}
   </div>
 </section>
 {{/* /list */}}

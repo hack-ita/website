@@ -291,4 +291,4 @@ ANALISI
 
 ***
 
-> I tuoi coupon reggono a 20 request parallele? I trasferimenti hanno lock atomici? [Penetration test HackIta](/servizi). Dalla race condition al danno finanziario: [formazione 1:1](/formazione).
+> I tuoi coupon reggono a 20 request parallele? I trasferimenti hanno lock atomici? [Penetration test HackIta](/servizi/penetration-testing/). Dalla race condition al danno finanziario: [formazione 1:1](/servizi/formazione/).

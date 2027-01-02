@@ -569,8 +569,8 @@ Per approfondire la sicurezza di MySQL e le tecniche di test:
 * [OWASP WSTG — Testing for SQL Injection](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection)
 * [HackTricks — Pentesting MySQL](https://book.hacktricks.xyz/network-services-pentesting/pentesting-mysql)
 
-Se vuoi continuare a migliorare lato offensivo e imparare queste tecniche sul campo, puoi vedere la [formazione 1:1](/servizi).
+Se vuoi continuare a migliorare lato offensivo e imparare queste tecniche sul campo, puoi vedere la [formazione 1:1](/servizi/formazione/).
 
-Se invece vuoi testare vulnerabilità reali, validare la sicurezza della tua infrastruttura o formare il team della tua azienda, vai su [Servizi](/servizi).
+Se invece vuoi testare vulnerabilità reali, validare la sicurezza della tua infrastruttura o formare il team della tua azienda, vai su [Servizi](/servizi/penetration-testing/).
 
-Se questo contenuto ti è stato utile e vuoi supportare il progetto HackIta, puoi farlo da [Supporto](/supporto).
+Se questo contenuto ti è stato utile e vuoi supportare il progetto HackIta, puoi farlo da [Supporto](/supporto/).

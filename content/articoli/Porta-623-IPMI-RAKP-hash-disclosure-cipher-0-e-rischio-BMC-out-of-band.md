@@ -481,4 +481,4 @@ L'hash extraction RAKP è una singola richiesta UDP — profilo bassissimo. Il c
 
 Tutti i comandi e le tecniche sono destinati esclusivamente ad ambienti autorizzati: penetration test con contratto, lab, CTF. Riferimento: IPMI 2.0 Specification, CVE-2013-4786, CVE-2024-54085. Approfondimento: [https://www.speedguide.net/port.php?port=623](https://www.speedguide.net/port.php?port=623)
 
-> Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).
+> Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).

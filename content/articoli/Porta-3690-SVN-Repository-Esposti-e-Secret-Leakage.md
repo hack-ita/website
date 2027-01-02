@@ -336,4 +336,4 @@ python3 svn-extractor.py --url http://10.10.10.40/.svn/ --output /tmp/extracted/
 
 Riferimento: Apache Subversion documentation, OWASP source code disclosure, HackTricks SVN. Uso esclusivo in ambienti autorizzati. [https://www.verylazytech.com/subversion-svn-server-port-3690](https://www.verylazytech.com/subversion-svn-server-port-3690)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

@@ -761,4 +761,4 @@ Vedi anche: [SQL Injection](/articoli/sql-injection-classica/), [Auth & Access C
 
 ***
 
-> Le vulnerabilità "classiche" sono fixate ma il subdomain è takeover-abile? Le transazioni reggono 50 request parallele? Il CDN è avvelenabile? [Penetration test infrastrutturale HackIta](/servizi) per trovare le vulnerabilità che gli scanner non vedono. Dalla race condition al cache poisoning: [formazione 1:1](/formazione).
+> Le vulnerabilità "classiche" sono fixate ma il subdomain è takeover-abile? Le transazioni reggono 50 request parallele? Il CDN è avvelenabile? [Penetration test infrastrutturale HackIta](/servizi/penetration-testing/) per trovare le vulnerabilità che gli scanner non vedono. Dalla race condition al cache poisoning: [formazione 1:1](/servizi/formazione/).

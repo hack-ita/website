@@ -234,4 +234,4 @@ RADIUS è il backend di autenticazione per Wi-Fi enterprise, 802.1X, VPN e acces
 
 Riferimento: RFC 2865 (RADIUS), RFC 6614 (RADSEC). Uso esclusivo in ambienti autorizzati. [https://wiki.wireshark.org/RADIUS](https://wiki.wireshark.org/RADIUS)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

@@ -413,4 +413,4 @@ Assolutamente: hai Python con accesso alla rete. Puoi scansionare subnet, connet
 
 Riferimento: Jupyter Security docs, OWASP testing, HackTricks. Uso esclusivo in ambienti autorizzati. [https://www.pentestpad.com/port-exploit/port-8888-dev-http-development-hypertext-transfer-protocol](https://www.pentestpad.com/port-exploit/port-8888-dev-http-development-hypertext-transfer-protocol)
 
-> Il tuo team data ha Jupyter esposto sulla rete senza token? Con le credenziali del data warehouse hardcoded nei notebook? [Assessment HackIta](/servizi) per scoprirlo. Per imparare l'exploitation dei servizi data/ML: [formazione 1:1](/formazione).
+> Il tuo team data ha Jupyter esposto sulla rete senza token? Con le credenziali del data warehouse hardcoded nei notebook? [Assessment HackIta](/servizi/penetration-testing/) per scoprirlo. Per imparare l'exploitation dei servizi data/ML: [formazione 1:1](/servizi/formazione/).

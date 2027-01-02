@@ -843,6 +843,6 @@ Lo stesso endpoint che nel test 9 era bloccato per l'attaccante ora è leggibile
 
 Una CORS misconfiguration è un errore piccolo con un impatto che dipende dai dati dell'endpoint e da come il browser invia il cookie. Testa sempre nel browser, non solo in Burp, e documenta le condizioni. Se difendi: usa una allowlist esatta di origini, non riflettere mai l'`Origin`, non accettare `null`, tieni `Vary: Origin` e `SameSite` sui cookie e non lasciare che CORS sostituisca CSRF, autenticazione e autorizzazione.
 
-> Vuoi migliorare davvero nel **web pentesting**? Per approfondire metodologie, detection ed exploitation in ambienti autorizzati, trovi la [formazione 1:1 HackIta](/formazione). Se vuoi testare il tuo **sito web**, la tua **applicazione** o la tua **azienda**, puoi vedere i [servizi HackIta](/servizi). Se vuoi supportare il progetto e aiutare la crescita di HackIta, puoi farlo su [Supporta HackIta](/supporta).
+> Vuoi migliorare davvero nel **web pentesting**? Per approfondire metodologie, detection ed exploitation in ambienti autorizzati, trovi la [formazione 1:1 HackIta](/servizi/formazione/). Se vuoi testare il tuo **sito web**, la tua **applicazione** o la tua **azienda**, puoi vedere i [servizi HackIta](/servizi/penetration-testing/). Se vuoi supportare il progetto e aiutare la crescita di HackIta, puoi farlo su [Supporta HackIta](/supporta).
 
 *Disclaimer: usa queste tecniche solo su sistemi con autorizzazione esplicita scritta. Attività non autorizzate su sistemi altrui costituiscono reato (art. 615-ter c.p.).*

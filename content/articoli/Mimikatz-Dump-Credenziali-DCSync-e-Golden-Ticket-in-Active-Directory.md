@@ -251,7 +251,7 @@ Sì. Anche se parte dagli account macchina, il cuore della catena è il comporta
 
 Se questo articolo ti è stato utile e vuoi contribuire alla crescita del progetto, puoi sostenere HackIta con una donazione. Anche un piccolo gesto aiuta a mantenere vivo il progetto e a produrre contenuti di qualità sulla sicurezza informatica.
 
-👉 **[hackita.it/supporto](/supporto)**
+👉 **[hackita.it/supporto](/supporto/)**
 
 ***
 
@@ -262,7 +262,7 @@ Hai bisogno di qualcosa di più concreto? Offriamo anche:
 * 🎓 **Formazione 1:1** — Percorsi personalizzati per ethical hacking, penetration testing e Active Directory
 * 🔥 **Test di vulnerabilità per aziende/siti web** — Scopri se la tua infrastruttura regge prima che lo faccia qualcun altro
 
-👉 **[hackita.it/servizi](/servizi)**
+👉 **[hackita.it/servizi](/servizi/)**
 
 Grazie per il supporto!
 

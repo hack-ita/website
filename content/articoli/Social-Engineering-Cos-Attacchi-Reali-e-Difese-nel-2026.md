@@ -6,7 +6,7 @@ image: /social-engineering-tecniche-osint-pretexting-vishing.webp
 draft: false
 date: 2026-02-28T00:00:00.000Z
 categories:
-  - guides-resources
+  - truffe-phishing
 subcategories:
   - tecniche
 tags:
@@ -662,13 +662,13 @@ Nelle chiamate di vishing: usa numeri VoIP usa-e-getta, non dare il tuo vero nom
 ***
 
 🎯 **Vuoi migliorare davvero?**\
-Formazione pratica **1:1** → [https://hackita.it/servizi](/servizi)
+Formazione pratica **1:1** → [https://hackita.it/servizi](/servizi/formazione/)
 
 🏢 **Vuoi testare la tua azienda?**\
-Simulazioni e assessment reali → [https://hackita.it/servizi](/servizi)
+Simulazioni e assessment reali → [https://hackita.it/servizi](/servizi/penetration-testing/)
 
 ❤️ **Supporta HackIta**\
-Sostieni il progetto → [https://hackita.it/supporto](/supporto)
+Sostieni il progetto → [https://hackita.it/supporto](/supporto/)
 
 ***
 

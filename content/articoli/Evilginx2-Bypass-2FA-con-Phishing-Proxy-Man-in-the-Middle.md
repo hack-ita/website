@@ -447,6 +447,6 @@ Solo con autorizzazione scritta esplicita. Usalo solo in test autorizzati con co
 
 ***
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*
 
 **Risorse**: [Evilginx2 GitHub](https://github.com/kgretzky/evilginx2) | [Kgretzky Blog](https://breakdev.org/evilginx-2-next-generation-of-phishing-2fa-tokens/)

@@ -1,7 +1,7 @@
 ---
-title: 'SpiderFoot: OSINT Automation, Reconnaissance e Attack Surface'
+title: "SpiderFoot: cos'è, installazione e come usarlo per l'OSINT"
 slug: spiderfoot
-description: 'Scopri SpiderFoot per automatizzare OSINT e reconnaissance: moduli, correlazione, subdomain, IP, email, threat intelligence e attack surface mapping.'
+description: SpiderFoot raccoglie informazioni pubbliche su domini, email e IP. Installazione, sito ufficiale, comandi, scansione passiva e lettura dei risultati OSINT.
 image: /spiderfoot-osint-reconnaissance.webp
 draft: false
 date: 2026-02-08T00:00:00.000Z
@@ -16,237 +16,262 @@ tags:
   - Digital Reconnaissance
   - Threat Intelligence
 featured: false
+lastmod: 2027-01-01T00:00:00.000Z
 ---
+SpiderFoot è un programma gratuito e open source che automatizza l'OSINT (la raccolta di informazioni pubbliche): gli dai un dominio, un'email o un IP e lui interroga decine di fonti, collegando ciò che trova. Gira sul tuo computer, con una pagina web locale o da terminale. I comandi qui sotto valgono per la versione 4.0, su Kali o dal sorgente con Python 3. Usali in laboratorio o su bersagli per cui hai un'autorizzazione scritta.
 
-# SpiderFoot: OSINT, Reconnaissance e Attack Surface Mapping
+## SpiderFoot per l'OSINT: che cosa trova e come funziona
 
-SpiderFoot è uno strumento open source per automatizzare **OSINT e reconnaissance**. Invece di raccogliere manualmente informazioni da decine di fonti, permette di avviare una scansione su un target e lasciare che i suoi moduli estraggano e correlino automaticamente gli elementi scoperti.
+SpiderFoot parte da un solo dato e ne ricava altri: **ogni risultato di un modulo diventa il punto di partenza dei successivi**. Un modulo è un componente che interroga una fonte o svolge un'operazione. Il dato che produce si chiama evento.
 
-Il tool supporta diversi tipi di target, tra cui **domini e sottodomini, indirizzi IP, hostname, subnet, ASN, email, username, numeri di telefono, nomi di persona e indirizzi Bitcoin**. I risultati prodotti dai moduli possono alimentarsi a vicenda, permettendo di espandere progressivamente la superficie informativa del target.
+![Da un dominio alle porte](data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYwIDU4NyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZGF0YS1zcGVjPSJbJnF1b3Q7c2VxdWVuY2UmcXVvdDssIFsmcXVvdDtUdSB8IFNwaWRlckZvb3QgfCBGb250aSBwdWJibGljaGUmcXVvdDssICZxdW90OzEgJmd0OyAyIHwgRG9taW5pbyBleGFtcGxlLmNvbSZxdW90OywgJnF1b3Q7MiAmZ3Q7IDMgfCBDZXJ0aWZpY2F0aSBlIEROUyZxdW90OywgJnF1b3Q7MyAmZ3Q7IDIgfCBTb3R0b2RvbWluaW8gZGV2LmV4YW1wbGUuY29tJnF1b3Q7LCAmcXVvdDsyICZndDsgMyB8IEluZGlyaXp6byBJUCBkZWwgc290dG9kb21pbmlvJnF1b3Q7LCAmcXVvdDszICZndDsgMiB8IFBvcnRlIG5vdGUgYSBTaG9kYW4mcXVvdDssICZxdW90OzIgJmd0OyAxIHwgUmlzdWx0YXRpIGUgY29ycmVsYXppb25pJnF1b3Q7XV0iPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3ciIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDwvbWFya2VyPgogICAgPG1hcmtlciBpZD0iYXJyb3dSZWQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmZjAxMDMiLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjU4NyIgZmlsbD0iIzZiMDAwMSIvPgogIDxsaW5lIHgxPSIxMDEuMzMzIiB5MT0iMTAwIiB4Mj0iMTAxLjMzMyIgeTI9IjU3NSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjYsNCIvPgogIDxsaW5lIHgxPSIyODAiIHkxPSIxMDAiIHgyPSIyODAiIHkyPSI1NzUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiLz4KICA8bGluZSB4MT0iNDU4LjY2NyIgeTE9IjEwMCIgeDI9IjQ1OC42NjciIHkyPSI1NzUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiLz4KICA8cmVjdCB4PSI2Ny4zNDM5IiB5PSIxMTQiIHdpZHRoPSIyNDYuNjQ2IiBoZWlnaHQ9IjM1IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjE5MC42NjciIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+MS4gRG9taW5pbyBleGFtcGxlLmNvbTwvdGV4dD4KICA8bGluZSB4MT0iMTAxLjMzMyIgeTE9IjE2MyIgeDI9IjI3NiIgeTI9IjE2MyIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHJlY3QgeD0iMjY4LjM1MiIgeT0iMTg3IiB3aWR0aD0iMjAxLjk2MiIgaGVpZ2h0PSIzNSIgcng9IjYiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSIzNjkuMzMzIiB5PSIyMDkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPjIuIENlcnRpZmljYXRpIGUgRE5TPC90ZXh0PgogIDxsaW5lIHgxPSIyODAiIHkxPSIyMzYiIHgyPSI0NTQuNjY3IiB5Mj0iMjM2IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIyNzguMTc1IiB5PSIyNjAiIHdpZHRoPSIxODIuMzE3IiBoZWlnaHQ9IjU4IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjM2OS4zMzMiIHk9IjI4MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+My4gU290dG9kb21pbmlvPC90ZXh0PgogIDx0ZXh0IHg9IjM2OS4zMzMiIHk9IjMwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+ZGV2LmV4YW1wbGUuY29tPC90ZXh0PgogIDxsaW5lIHgxPSI0NTguNjY3IiB5MT0iMzMyIiB4Mj0iMjg0IiB5Mj0iMzMyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIyMTUuMzg3IiB5PSIzNTYiIHdpZHRoPSIzMDcuODkyIiBoZWlnaHQ9IjM1IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjM2OS4zMzMiIHk9IjM3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+NC4gSW5kaXJpenpvIElQIGRlbCBzb3R0b2RvbWluaW88L3RleHQ+CiAgPGxpbmUgeDE9IjI4MCIgeTE9IjQwNSIgeDI9IjQ1NC42NjciIHkyPSI0MDUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjI1My4xMzciIHk9IjQyOSIgd2lkdGg9IjIzMi4zOTMiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMzY5LjMzMyIgeT0iNDUxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj41LiBQb3J0ZSBub3RlIGEgU2hvZGFuPC90ZXh0PgogIDxsaW5lIHgxPSI0NTguNjY3IiB5MT0iNDc4IiB4Mj0iMjg0IiB5Mj0iNDc4IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSI2MS41NjU5IiB5PSI1MDIiIHdpZHRoPSIyNTguMjAyIiBoZWlnaHQ9IjM1IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjE5MC42NjciIHk9IjUyNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+Ni4gUmlzdWx0YXRpIGUgY29ycmVsYXppb25pPC90ZXh0PgogIDxsaW5lIHgxPSIyODAiIHkxPSI1NTEiIHgyPSIxMDUuMzMzIiB5Mj0iNTUxIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIyMCIgeT0iMjQiIHdpZHRoPSIxNjIuNjY3IiBoZWlnaHQ9Ijc2IiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxMDEuMzMzIiB5PSI2OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+VHU8L3RleHQ+CiAgPHJlY3QgeD0iMTk4LjY2NyIgeT0iMjQiIHdpZHRoPSIxNjIuNjY3IiBoZWlnaHQ9Ijc2IiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIyODAiIHk9IjY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5TcGlkZXJGb290PC90ZXh0PgogIDxyZWN0IHg9IjM3Ny4zMzMiIHk9IjI0IiB3aWR0aD0iMTYyLjY2NyIgaGVpZ2h0PSI3NiIgcng9IjgiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDU4LjY2NyIgeT0iNTYuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+Rm9udGk8L3RleHQ+CiAgPHRleHQgeD0iNDU4LjY2NyIgeT0iODEuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+cHViYmxpY2hlPC90ZXh0Pgo8L3N2Zz4K)
 
-SpiderFoot può essere utilizzato dalla **web UI** oppure tramite **CLI** e dispone di oltre 200 moduli per attività come enumerazione di host e sottodomini, DNS, threat intelligence, blacklist, account social, bucket cloud, metadata, port scanning, banner grabbing e data-breach search.
+- **Che cosa puoi cercare:** dominio o sottodominio, nome host, indirizzo IP, rete in formato CIDR (un blocco di indirizzi), ASN (il numero che identifica la rete di un operatore), email, telefono, nome utente, nome di persona, indirizzo Bitcoin.
+- **Che cosa può trovare:** sottodomini, email, profili social, bucket cloud (spazi di archiviazione online), fughe di dati, porte, metadati dei documenti e risultati nel dark web tramite TOR.
+- **A chi serve:** a chi fa un penetration test (attacco simulato e autorizzato) e deve raccogliere informazioni sul bersaglio, e a chi difende un'azienda e vuole sapere che cosa lascia in giro.
 
-Il suo punto di forza, quindi, non è semplicemente raccogliere informazioni, ma **automatizzare il processo di discovery e correlazione**: una singola scansione può generare nuovi elementi che vengono utilizzati da altri moduli per ampliare la ricognizione.
+Nella nostra prova in laboratorio la versione 4.0.0 elenca 232 moduli. Di questi, 85 prevedono una chiave API (un codice personale per usare un servizio esterno). Puoi iniziare senza: la maggior parte dei moduli funziona comunque, e molti servizi che chiedono la chiave hanno un piano gratuito.
 
-## SpiderFoot in 30 Secondi
+SpiderFoot non sfrutta vulnerabilità. Produce una lista di indizi da verificare.
 
-```text
-Target (dominio, IP, email, username...)
-        |
-    Module (interroga una fonte o esegue un'operazione)
-        |
-     Event (il dato prodotto, passato agli altri moduli)
-        |
-    Entity (l'oggetto scoperto: subdomain, IP, email...)
-        |
-   Altri moduli si attivano sulle nuove entity
-        |
-   Correlation (pattern riconosciuti tra i risultati)
-        |
-    Validazione (Nmap, httpx, verifica manuale)
-        |
-     Attack Surface / Finding
-```
+## Come scaricare e installare SpiderFoot
 
-SpiderFoot non sfrutta nulla da solo: produce intelligence correlata che alimenta le fasi successive dell'assessment.
+Su Kali usa il pacchetto: è la strada più breve. Su un altro sistema con Python 3 usa il sorgente. Cambia il nome del comando, `spiderfoot` su Kali e `python3 ./sf.py` dal sorgente, ma le opzioni sono le stesse.
 
-## Come Funziona
-
-| Concetto    | Cosa significa                                                                                       |
-| ----------- | ---------------------------------------------------------------------------------------------------- |
-| Target      | Il seed di partenza: dominio, IP, subnet, email, username, nome, numero di telefono                  |
-| Module      | Un componente che interroga una fonte specifica (es. `sfp_dns`, `sfp_shodan`) o esegue un'operazione |
-| Event       | Il dato che un modulo produce e mette a disposizione degli altri moduli                              |
-| Entity      | L'oggetto concreto scoperto — un subdomain, un IP, un indirizzo email                                |
-| Correlation | Un pattern che il motore di correlazione riconosce automaticamente tra eventi di moduli diversi      |
-
-Esempio concreto della catena module→event:
-
-```text
-Target: example.com
-   |
-sfp_dns produce: INTERNET_NAME -> dev.example.com
-   |
-sfp_dnsresolve produce: IP_ADDRESS -> 203.0.113.45
-   |
-sfp_shodan produce: TCP_PORT_OPEN, WEBSERVER_BANNER
-```
-
-Ogni modulo si attiva sugli eventi che "ascolta": non è un aggregatore che spara tutte le query insieme, è una catena che si costruisce da sola man mano che emergono nuove entity.
-
-## SpiderFoot vs Maltego vs Recon-ng vs TheHarvester
-
-| Tool                                                      | Approccio                             | Quando preferirlo                                                     |
-| --------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------- |
-| SpiderFoot                                                | Automazione + correlazione automatica | Attack surface mapping ampio, monitoraggio continuo                   |
-| [Maltego](/articoli/maltego/)           | Pivot manuale + grafo visuale         | Investigazione mirata dove il pivot guidato conta più della copertura |
-| [Recon-ng](/articoli/reconng/)          | Workflow modulare scriptabile         | Automazione CLI ripetibile, controllo fine su ogni step               |
-| [TheHarvester](/articoli/theharvester/) | Raccolta mirata e veloce              | Primo giro rapido email/subdomain, senza bisogno di correlazione      |
-
-Non sono alternativi tra loro: un workflow comune parte da TheHarvester o SpiderFoot per la raccolta ampia, poi passa a Maltego quando serve seguire una relazione specifica a mano.
-
-## Installazione
+### Kali Linux
 
 ```bash
-# Kali
+# Installazione su Kali
 sudo apt install spiderfoot
 
-# Da sorgente
-git clone https://github.com/smicallef/spiderfoot.git
-cd spiderfoot
+# Pagina web, raggiungibile solo dal tuo computer
+spiderfoot -l 127.0.0.1:5001
+```
+
+Lascia aperto il terminale e vai con il browser su `http://127.0.0.1:5001`. Il pacchetto installa anche `spiderfoot-cli`, che si collega a uno SpiderFoot già acceso: per lanciare scansioni da terminale ti basta `spiderfoot`.
+
+### Dal sorgente
+
+```bash
+wget https://github.com/smicallef/spiderfoot/archive/v4.0.tar.gz
+tar zxvf v4.0.tar.gz
+cd spiderfoot-4.0
 pip3 install -r requirements.txt
 python3 ./sf.py -l 127.0.0.1:5001
-
-# Docker
-docker pull spiderfoot/spiderfoot:latest
-docker run -p 5001:5001 spiderfoot/spiderfoot
 ```
 
-Verifica versione e changelog sul repository ufficiale prima di ogni assessment — l'interfaccia e i nomi dei moduli cambiano tra release, non fidarti di un numero di versione scritto in una guida non aggiornata (questa inclusa).
+Il comando `pip3` installa le librerie richieste. Se all'avvio un modulo non si carica, controlla per prima cosa che questo passaggio sia finito senza errori.
 
-Naviga a `http://127.0.0.1:5001`: dashboard con scan history, creazione nuovo scan, impostazioni moduli/API key.
+### Docker
 
-## Primo Scan
-
-```text
-1. Target Seed: domain, IP, subnet, email, nome, username, numero, indirizzo Bitcoin
-2. Scan Name (opzionale)
-3. Use Case:
-   - All: tutti i moduli disponibili
-   - Footprint: mapping pubblico senza probing diretto aggressivo
-   - Investigate: footprint + moduli di threat intelligence
-   - Passive: solo moduli che non contattano mai direttamente il target
-4. Run Scan Now
-```
-
-Il tempo di completamento varia enormemente in base a numero di moduli abilitati, rate limit delle API configurate, e dimensione del target — non esiste un tempo "tipico" affidabile, guarda la progress bar dello scan in corso.
-
-## Passive vs Active: la Distinzione che Conta Davvero
-
-Non è un interruttore binario assoluto, è una proprietà per modulo:
-
-**Sorgente passiva** — il modulo interroga una fonte terza (WHOIS, Certificate Transparency, breach database, Shodan via API). Il *provider* della fonte vede la tua query; il target normalmente no.
-
-**Interazione attiva** — alcuni moduli contattano il target direttamente: DNS brute force, crawling web, verifica porte. Questi generano traffico che arriva davvero all'infrastruttura target.
-
-Il profilo "Passive" nella UI disabilita i moduli della seconda categoria; "Footprint" e "All" li includono. Prima di uno scan in un contesto con vincoli OPSEC stretti, controlla la lista moduli effettivamente abilitati — non fidarti solo del nome del profilo.
-
-## Categorie di Moduli
-
-| Categoria           | Intelligence tipica                          |
-| ------------------- | -------------------------------------------- |
-| DNS                 | Domini, record, subdomain                    |
-| Network             | IP, porte, ASN                               |
-| Certificates        | Certificati TLS, SAN, domini correlati       |
-| Email               | Indirizzi, pattern di formato aziendale      |
-| Breach              | Esposizioni in data breach noti              |
-| Threat Intelligence | Indicatori di compromissione, reputazione IP |
-| Social              | Profili e account collegati                  |
-| Web                 | Tecnologie, banner, metadata                 |
-| WHOIS/RIR           | Dati di registrazione e ownership            |
-
-## Come Interpretare i Risultati
-
-Dopo uno scan, la vista `Browse` mostra i risultati per tipo di dato. Cosa fare con ciascuno:
-
-**`INTERNET_NAME`** → nuovo hostname trovato. Risolvilo, verifica se punta a un ambiente interessante (dev/staging/admin/vpn).
-
-**`IP_ADDRESS`** → correla con ASN e netblock, poi valida i servizi realmente in ascolto — l'IP da solo non dice nulla sul rischio.
-
-**`WEBSERVER_BANNER`** → indicazione di tecnologia/versione, punto di partenza per una verifica mirata, non una conferma di vulnerabilità.
-
-**`LEAKED_CREDENTIALS`** → un'email compare in un breach storico. Questo non significa che la password associata sia ancora valida: verifica data del breach, se è comparso un hash o testo in chiaro, e tratta il riutilizzo come ipotesi da validare in modo autorizzato, non come credenziale pronta all'uso.
-
-**`CO_HOSTED_SITE`** → un altro dominio condivide lo stesso IP. Non implica automaticamente la stessa ownership — è un'infrastruttura condivisa (hosting shared, CDN), va confermato prima di trattarlo come asset dello stesso target.
-
-## Correlazione Non È Prova
-
-```text
-SpiderFoot: dev.example.com -> IP 203.0.113.45 -> porta 443 -> Apache 2.4.x
-```
-
-Questo non significa "Apache vulnerabile" — significa "hai un asset che merita una verifica". Il passo successivo è sempre:
-
-```text
-SpiderFoot (discovery)
-   |
-Validazione attiva (Nmap, httpx, verifica manuale)
-   |
-Finding confermato
-```
-
-## Workflow 1: External Attack Surface Mapping
+Su Docker Hub non c'è un'immagine ufficiale del progetto: le guide che scrivono `docker pull spiderfoot/spiderfoot` rimandano a un nome che oggi non esiste. L'immagine (il pacchetto da cui parte il contenitore) si costruisce dal sorgente, con il file già pronto nella cartella:
 
 ```bash
-python3 sf.py -s targetcorp.com -u footprint -o csv -f attacksurface.csv
+# Dentro la cartella spiderfoot-4.0
+docker build -t spiderfoot .
+
+# Porta aperta solo sul tuo computer, risultati salvati in un volume
+docker run -p 127.0.0.1:5001:5001 -v spiderfoot-data:/var/lib/spiderfoot spiderfoot
 ```
 
-Output tipico da aspettarsi (i moduli DNS, certificati, Shodan e ricerca email lavorano in sequenza):
+Non togliere `127.0.0.1` da `-p`: con il solo `5001:5001` Docker apre la porta su tutte le interfacce, e chi è sulla tua rete può raggiungere una pagina che parte senza password.
 
-```text
-sfp_dns -> mail.targetcorp.com, www.targetcorp.com, vpn.targetcorp.com
-sfp_sslcert -> certificato wildcard *.targetcorp.com, scadenza
-sfp_shodan -> porta 443 aperta, Exchange rilevato su un host
-sfp_hunter -> pattern email aziendali
-```
+### Windows e Android
 
-**Se ricevi errori di rate limit** — configura le API key nelle Settings; senza key molti moduli passano dal tier gratuito a nessun risultato.
+Su Windows la via semplice è Kali in una macchina virtuale oppure il contenitore Docker. Per il telefono il progetto non distribuisce né un'app né un file APK: se ne trovi uno con questo nome, non viene da lì. Puoi però aprire dal browser del telefono uno SpiderFoot acceso sul tuo computer, dopo avergli messo una password.
 
-**Se non trovi nulla** — verifica che il dominio sia scritto correttamente e pubblicamente risolvibile (`dig targetcorp.com`) prima di sospettare un problema del tool.
+## Sito ufficiale, versione online e SpiderFoot HX
 
-**Se lo scan va in timeout** — aumenta `__timeout` in `sf.conf`, la rete verso alcune API può essere più lenta del previsto.
+Il progetto ufficiale è su [GitHub, nella pagina di smicallef](https://github.com/smicallef/spiderfoot), e il pacchetto sicuro più comodo è quello di Kali. Su Google il primo risultato è spesso un altro sito, quindi controlla dove sei:
 
-## Workflow 2: Credential Exposure Intelligence
+| Indirizzo | Che cos'è |
+| --- | --- |
+| github.com/smicallef/spiderfoot | Il codice originale, da scaricare |
+| spiderfoot.net | Il vecchio sito: oggi porta a Intel 471, la società che ha acquisito SpiderFoot |
+| spiderfoot.tools | Un servizio online che dichiara di non essere affiliato al progetto |
+| spiderfoot.xyz | Una guida indipendente |
 
-```text
-1. New Scan -> Use Case: Investigate
-2. Settings -> Modules -> abilita i moduli breach disponibili nella tua installazione
-3. Run Scan
-```
+**SpiderFoot HX** era la versione online gestita dall'azienda: le sue pagine non ci sono più. Oggi la versione originale gratuita si installa, non si usa da un sito. Prima di scrivere il dominio di un cliente o un'email in un servizio online che porta lo stesso nome, ricorda che la ricerca resta nei suoi sistemi.
 
-```text
-[LEAKED_CREDENTIALS]
-john.doe@targetcorp.com — comparso in breach storici, verifica fonte e data
-admin@targetcorp.com — verifica se il dataset include hash o testo in chiaro
-```
+## Prima scansione dalla GUI: quale modalità scegliere
 
-Prima di qualsiasi azione: verifica **quando** è avvenuto il breach (una password di 8 anni fa ha probabilità molto più bassa di essere ancora in uso), e se il dataset riporta un hash (va craccato, non è immediatamente utilizzabile) o testo in chiaro. Solo dopo, in un contesto autorizzato, ha senso valutare il riutilizzo su VPN/SSO aziendali — mai assumerlo per certo.
+Per la prima scansione scegli **Passive**: raccoglie dati senza toccare il bersaglio né i suoi affiliati.
 
-**Nota costi:** alcuni moduli breach richiedono API a pagamento con free tier molto limitato (es. rate limit stretto su richiesta) — verifica i piani correnti dei provider prima di pianificare uno scan ampio.
+1. Apri `New Scan` e dai un nome alla scansione.
+2. Scrivi il bersaglio, per esempio `example.com`.
+3. Scegli la modalità, oppure seleziona i singoli moduli.
+4. Premi `Run Scan Now`.
+5. Apri `Browse` per leggere i risultati divisi per tipo di dato.
 
-## Workflow 3: Subdomain Enumeration Massivo
+| Modalità | Che cosa fa | Tocca il bersaglio? | Quando usarla |
+| --- | --- | --- | --- |
+| Passive | Accende solo i moduli che non lo contattano | No | Primo giro o regole che vietano il contatto diretto |
+| Footprint | Cerca ciò che il bersaglio mostra su Internet | Sì, visita molto le sue pagine web | Mappa di un'azienda che hai il permesso di contattare |
+| Investigate | Fa un po' di raccolta e interroga blacklist e fonti sui siti malevoli | Possibile: controlla i moduli | Dominio o IP sospetto |
+| All | Accende tutti i moduli | Sì | Raccolta completa, quando puoi aspettare |
 
-```ini
-[sfp_dnsbrute]
-enabled = True
-wordlist = /usr/share/seclists/Discovery/DNS/subdomains-top1million-110000.txt
-```
+Footprint sembra un nome innocuo, ma genera visite che il bersaglio può vedere nei suoi registri. Anche con Passive resta una traccia altrove: i servizi esterni ricevono le tue richieste e possono associarle alla tua chiave API. In un incarico usa chiavi dedicate a quel cliente e revocale alla fine.
 
-```text
-1. New Scan: example.com
-2. By Modules: sfp_dns, sfp_dnsbrute, sfp_certspotter, sfp_crtsh, sfp_dnsdumpster
-3. Run Scan
-```
+La durata dipende dai moduli accesi, dalla dimensione del bersaglio e dai limiti delle API.
 
-```text
-[INTERNET_NAME]
-dev.example.com     <- interessante
-staging.example.com <- interessante
-admin.example.com   <- prioritario
-```
+## Login di SpiderFoot: come mettere una password
 
-Il tempo scala con la dimensione della wordlist — usa un set più piccolo (top 10k) per un primo giro, la wordlist completa solo se il primo giro giustifica l'investimento di tempo.
+SpiderFoot non ha credenziali predefinite: **la pagina web di base si apre senza password**. Per attivare l'accesso crea un file chiamato `passwd` nella cartella dei dati di SpiderFoot, con una riga in questo formato:
 
-Export per la fase successiva:
+`user:password`
+
+Quando il file esiste, SpiderFoot chiede utente e password. La password sta in chiaro nel file, quindi scegline una che non usi altrove. Se lavori da solo, lascia il programma in ascolto su `127.0.0.1`: chi raggiunge una pagina senza password può leggere i risultati.
+
+## Usare SpiderFoot da terminale e salvare i risultati
+
+Per salvare una scansione usa `>` seguito dal nome del file. **L'opzione `-f` non indica un file**: mostra solo i tipi di dato chiesti con `-t`.
 
 ```bash
-grep "INTERNET_NAME" results.csv | cut -d',' -f2 > subdomains.txt
-nmap -iL subdomains.txt -p 80,443,8080,8443 -sV -oA nmap_results
+# Scansione passiva da terminale, risultato in CSV
+spiderfoot -s example.com -u passive -o csv -q > passive.csv
+
+# Solo i moduli scelti: certificati, WHOIS ed email
+spiderfoot -s example.com -m sfp_crt,sfp_whois,sfp_email -o json -q > results.json
+
+# Elenco dei moduli e dei tipi di dato
+spiderfoot -M
+spiderfoot -T
 ```
 
-## Custom Module
+| Opzione | Effetto |
+| --- | --- |
+| `-s` | Il bersaglio |
+| `-u` | Sceglie i moduli per uso: `all`, `footprint`, `investigate`, `passive` |
+| `-m` | Usa solo i moduli che elenchi |
+| `-t` | Chiede certi tipi di dato, i moduli si scelgono da soli |
+| `-f` | Mostra solo i tipi chiesti con `-t` |
+| `-x` | Usa solo i moduli che accettano direttamente il bersaglio |
+| `-o` | Formato: `tab`, `csv` o `json` |
+| `-q` | Nasconde i messaggi, **errori compresi** |
+| `-max-threads` | Quanti moduli lavorano insieme |
 
-Per una fonte non coperta dai moduli esistenti:
+Un file vuoto non dimostra che il bersaglio sia pulito. Ripeti il comando senza `-q`: se c'era un errore, ora lo vedi.
+
+## Trovare sottodomini: dal giro passivo ai tentativi sul DNS
+
+I sottodomini mostrano a chi attacca quali sistemi esistono. Nomi come `dev`, `staging`, `admin` o `vpn` meritano il primo controllo, perché possono indicare ambienti di prova o punti di accesso.
+
+Dei tre comandi qui sotto **solo il primo è passivo**. Il secondo può accendere anche moduli che contattano il bersaglio, il terzo lo contatta di sicuro.
+
+```bash
+# Primo giro: solo moduli che non toccano il bersaglio
+spiderfoot -s example.com -u passive -o csv -q > passive.csv
+
+# Solo sottodomini, dai moduli che partono direttamente dal dominio: può toccare il bersaglio
+spiderfoot -s example.com -t INTERNET_NAME -f -x -q
+
+# Prova nomi comuni: questo modulo tocca il bersaglio
+spiderfoot -s example.com -m sfp_dnsbrute -o csv > active.csv
+```
+
+Il primo comando salva tutti i tipi di dato. Nel secondo è `-f` a mostrare soltanto i nomi, mentre `-t` sceglie i moduli in base al tipo di dato, senza badare se toccano il bersaglio. L'opzione `-x` riduce il rumore, ma ferma anche la catena: non usa i moduli che lavorano solo sui dati scoperti strada facendo. Se il contatto è vietato, fermati al primo.
+
+Ogni riga del CSV ha quattro parti: modulo, tipo di dato, dato di partenza e dato trovato. Con questo comando tieni solo i sottodomini, senza doppioni:
+
+```bash
+# Dal CSV a un elenco pulito di sottodomini
+grep ',Internet Name,' passive.csv | cut -d, -f4 | sort -u > subdomains.txt
+```
+
+| Modulo | Che cosa ottieni | Tocca il bersaglio? |
+| --- | --- | --- |
+| `sfp_crt` | Nomi presenti nei vecchi certificati di crt.sh | No |
+| `sfp_certspotter` | Nomi dai certificati di CertSpotter | No |
+| `sfp_dnsbrute` | Sottodomini con nomi comuni | Sì |
+| `sfp_dnszonexfer` | L'elenco DNS completo, se il server permette il trasferimento di zona | Sì |
+| `sfp_spider` | Dati contenuti nelle pagine web | Sì |
+| `sfp_subdomain_takeover` | Sottodomini che qualcun altro potrebbe prendersi | Sì |
+| `sfp_s3bucket` | Archivi Amazon S3 con il nome del bersaglio, e prova a leggerne l'elenco | No, contatta Amazon |
+| `sfp_archiveorg` | Vecchie versioni di file e pagine interessanti dalla Wayback Machine | No |
+
+Un nome trovato in un vecchio certificato può non esistere più. Per allargare la ricerca confronta l'elenco con quello di [Amass, dedicato all'enumerazione dei sottodomini](/articoli/amass/).
+
+## Cercare email, nomi utente e fughe di dati
+
+Per cercare un'email con SpiderFoot scrivila come bersaglio, nella pagina web o dopo `-s`. Se parti da un dominio, cerchi invece gli indirizzi dell'azienda.
+
+- `sfp_email` raccoglie gli indirizzi email.
+- `sfp_hunter` chiede a hunter.io le email di un dominio.
+- `sfp_accounts` cerca lo stesso nome utente su quasi 200 siti.
+- `sfp_github` cerca repository pubblici collegati.
+- Il collegamento a Have I Been Pwned segnala la presenza di un'email in fughe di dati note.
+
+Chi attacca usa questi dati per ricostruire il formato degli indirizzi aziendali e scegliere le persone da colpire. MITRE ATT&CK, il catalogo pubblico delle tecniche di attacco, chiama questa raccolta di identità T1589.
+
+Un'email in una fuga di dati **non significa che la password funzioni ancora**. Controlla la data e se il dato è in chiaro o è un hash (un'impronta della password). Un hash non si decifra: la password va ricavata craccandolo, cioè provando possibili password finché una produce la stessa impronta. Il riutilizzo si prova solo se l'incarico lo prevede. Anche un nome utente uguale su due siti può appartenere a persone diverse.
+
+## Leggere i risultati: una correlazione non è una prova
+
+Parti dalle correlazioni, poi torna al dato che le ha generate. Dalla versione 4.0, 37 regole pronte leggono i risultati e segnalano ciò che merita attenzione. Ogni segnalazione è un indizio da confermare a mano.
+
+| Regola | Che cosa suggerisce | Che cosa verificare |
+| --- | --- | --- |
+| `database_exposed` | Database aperto su Internet | Se risponde ancora e di chi è |
+| `remote_desktop_exposed` | Desktop remoto raggiungibile | Se la porta è aperta oggi |
+| `cloud_bucket_open` | Archivio cloud aperto | Se appartiene davvero al bersaglio |
+| `dns_zone_transfer_possible` | Il DNS consegna l'elenco dei nomi | Se il server accetta la richiesta |
+| `dev_or_test_system` | Sistema di prova | Se è attivo e contiene dati reali |
+| `outlier_webserver` | Server diverso dagli altri | Se è un sistema dimenticato |
+| `open_port_version` | La porta rivela la versione | Se la versione dichiarata è vera |
+| `email_in_multiple_breaches` | Email in più fughe di dati | Date e tipo di dati usciti |
+
+Il livello di rischio è scritto nella regola, non misurato sul bersaglio. INFO non indica una falla.
+
+Due tipi di dato ingannano spesso:
+
+- `WEBSERVER_BANNER` è il testo con cui il server si presenta. Leggere «Apache 2.4» indica che cosa controllare, non che il server sia vulnerabile.
+- `CO_HOSTED_SITE` indica un altro sito sullo stesso IP. Può essere un cliente dello stesso hosting: senza una conferma resta fuori dal test.
+
+## SpiderFoot nel pentest: verificare host e porte
+
+Dopo SpiderFoot controlla quali sottodomini rispondono, poi quali porte e servizi sono aperti. Da qui contatti il bersaglio: è scansione attiva (T1595) e può comparire nei suoi registri.
+
+Parti da `subdomains.txt`, creato sopra, e togli i nomi fuori dall'autorizzazione.
+
+```bash
+# Quali sottodomini rispondono, con titolo e tecnologie
+httpx -l subdomains.txt -title -tech-detect -status-code -o live.txt
+
+# Porte e versioni su un host autorizzato
+nmap -sV -Pn 192.168.56.20 -oA host
+```
+
+In `live.txt` trovi gli host che rispondono via web, con codice di stato, titolo e tecnologie. Un nome assente può comunque avere altri servizi attivi. Per filtrare elenchi lunghi c'è la guida a [httpx per il probing HTTP](/articoli/httpx/).
+
+Nel risultato di Nmap guarda le porte `open` e la colonna della versione. Con `-Pn` la scansione parte anche se l'host sembra spento, quindi può durare di più. Le altre opzioni sono nella pagina sui [comandi di Nmap per scansionare le porte](/articoli/nmap/).
+
+## Ripetere la scansione ogni giorno
+
+Una scansione pianificata fa emergere sottodomini ed esposizioni nuovi. Questo script crea una cartella per ogni giorno e ci salva il CSV:
+
+```bash
+#!/bin/bash
+DOMAIN="$1"
+OUTPUT_DIR="/var/scans/$(date +%Y%m%d)"
+mkdir -p "$OUTPUT_DIR"
+spiderfoot -s "$DOMAIN" -u passive -o csv -q > "$OUTPUT_DIR/results.csv"
+```
+
+Salvalo come `/opt/scripts/daily_osint_scan.sh`, rendilo eseguibile e aggiungi questa riga con `crontab -e` per avviarlo ogni notte alle 2:
+
+```bash
+0 2 * * * /opt/scripts/daily_osint_scan.sh example.com
+```
+
+L'utente che lo esegue deve poter scrivere in `/var/scans`. Confronta i file di due giorni: un nome nuovo va controllato, uno sparito può dipendere da una fonte che non ha risposto.
+
+## Creare moduli e regole personalizzate
+
+Scrivi un modulo per interrogare una fonte che SpiderFoot non conosce. Scrivi una regola per segnalare una combinazione di dati già raccolti.
+
+### Custom module in Python
+
+Salva questo codice nella cartella `modules` di SpiderFoot, in un file Python che ha lo stesso nome della classe: `sfp_custom_example`.
 
 ```python
 from spiderfoot import SpiderFootPlugin, SpiderFootEvent
@@ -254,13 +279,13 @@ from spiderfoot import SpiderFootPlugin, SpiderFootEvent
 class sfp_custom_example(SpiderFootPlugin):
     meta = {
         'name': 'Custom Example Module',
-        'summary': 'Interroga una fonte interna',
+        'summary': 'Queries an internal source',
         'useCases': ['Footprint', 'Investigate'],
         'categories': ['Passive DNS'],
     }
 
     opts = {'api_key': ''}
-    optdescs = {'api_key': 'API key per il servizio'}
+    optdescs = {'api_key': 'API key for the service'}
     results = None
 
     def setup(self, sfc, userOpts=dict()):
@@ -287,164 +312,85 @@ class sfp_custom_example(SpiderFootPlugin):
             self.notifyListeners(evt)
 ```
 
-Registra il modulo e ricarica da `Settings → Reload All Modules` (GUI) o riavviando `sf.py` (CLI). Per la reference completa degli attributi `meta` e degli event type disponibili, la documentazione ufficiale nel repository resta la fonte più aggiornata.
+- `watchedEvents` dice quali dati attivano il modulo.
+- `producedEvents` dice quali dati può restituire.
+- `handleEvent` fa il lavoro e salta i valori già visti.
+- `notifyListeners` passa il risultato agli altri moduli.
 
-## Correlation Rules Custom
+Il codice è uno scheletro: se la fonte risponde, crea sempre il nome `subdomain` seguito dal dominio. Sostituisci quella parte con la lettura della risposta vera, altrimenti generi un dato falso che gli altri moduli useranno. Poi riavvia SpiderFoot e cerca `sfp_custom_example` nell'elenco di `-M`. Se non c'è, ricontrolla cartella e nome del file.
 
-```yaml
-- id: HIGH_RISK_EXPOSED_SERVICE
-  name: "Exposed High-Risk Service"
-  risk: HIGH
-  trigger:
-    event_type: TCP_PORT_OPEN
-    port: [3389, 22, 445, 1433, 3306]
-  action: ALERT
-```
+### Regole di correlazione in YAML
 
-Le regole YAML trasformano combinazioni di eventi in finding classificati automaticamente per rischio, evidenziati nella dashboard senza dover scorrere manualmente ogni risultato.
+Una regola è una domanda al database dei risultati, scritta in YAML (un formato di testo a campi). Ha quattro sezioni principali:
 
-## Monitoraggio Continuo
+| Sezione | A che cosa serve | Esempio a parole |
+| --- | --- | --- |
+| `collections` | Sceglie i dati | Prendi le porte aperte |
+| `aggregation` | Li raggruppa | Uniscile per host |
+| `analysis` | Li giudica | Tieni solo i gruppi che interessano |
+| `headline` | Scrive la frase mostrata | Servizio da verificare su questo host |
 
-```bash
-#!/bin/bash
-DOMAIN="$1"
-OUTPUT_DIR="/var/scans/$(date +%Y%m%d)"
-mkdir -p "$OUTPUT_DIR"
+Il modo più sicuro per iniziare è copiare una regola pronta simile e cambiarne una parte alla volta. Alcuni esempi in circolazione usano invece le chiavi `trigger` e `action`: non seguono questa struttura e non funzionano, quindi non partire da quelli.
 
-python3 /opt/spiderfoot/sf.py -s "$DOMAIN" -u footprint -o csv -f "$OUTPUT_DIR/results.csv" -q
+Con `-C` applichi le regole a una scansione già fatta, senza raccogliere di nuovo i dati. Se la regola trova qualcosa, leggi la frase di `headline` e risali ai dati che l'hanno fatta scattare. Il limite è la raccolta: se nessun modulo ha cercato le porte, una regola sulle porte non segnala niente, anche se sono aperte.
 
-grep -i "LEAKED_CREDENTIALS\|MALICIOUS" "$OUTPUT_DIR/results.csv" > "$OUTPUT_DIR/alerts.txt"
-[ -s "$OUTPUT_DIR/alerts.txt" ] && mail -s "OSINT Alert per $DOMAIN" security@company.com < "$OUTPUT_DIR/alerts.txt"
-```
+## Alternative a SpiderFoot: quale strumento scegliere
 
-```bash
-crontab -e
-0 2 * * * /opt/scripts/daily_osint_scan.sh targetdomain.com
-```
+Scegli SpiderFoot quando vuoi coprire molte fonti con poca configurazione. Gli altri strumenti convengono quando ti serve più controllo o una ricerca più stretta.
 
-Uno scan schedulato regolarmente intercetta nuovi subdomain, nuove esposizioni breach e nuovi servizi pubblicati — utile sia in un contesto offensivo di monitoraggio prolungato sia lato difesa.
+| Strumento | Come lavora | Quando preferirlo |
+| --- | --- | --- |
+| SpiderFoot | Raccolta e correlazione automatiche | Mappa ampia e controlli ripetuti |
+| Maltego | Grafo guidato a mano | Seguire i legami fra persone, domini e aziende |
+| Recon-ng | Moduli da terminale, adatti agli script | Controllare ogni singolo passaggio |
+| theHarvester | Raccolta rapida e mirata | Un primo giro su email e sottodomini |
 
-## Pipeline Toolchain Completa
+Puoi anche combinarli: raccogli con SpiderFoot, poi segui una relazione precisa nel [grafo di Maltego](/articoli/maltego/). Se vuoi un flusso ripetibile da terminale guarda [Recon-ng](/articoli/reconng/), mentre per un elenco veloce di indirizzi basta [theHarvester](/articoli/theharvester/).
 
-```text
-SpiderFoot (OSINT + correlazione)
-   |
-Amass (espansione DNS aggressiva)
-   |
-httpx / Aquatone (validazione HTTP, screenshot)
-   |
-Nmap (service enumeration attiva)
-   |
-Scanner di vulnerabilità dedicato
-```
+## Problemi comuni
 
-| Tool                                        | Ruolo nella pipeline                                      |
-| ------------------------------------------- | --------------------------------------------------------- |
-| SpiderFoot                                  | Raccolta OSINT iniziale e correlazione                    |
-| [Amass](/articoli/amass/) | Espansione subdomain più aggressiva                       |
-| [httpx](/articoli/httpx/) | Validazione rapida di quali host rispondono su HTTP/HTTPS |
-| [Nmap](/articoli/nmap/)   | Enumerazione servizi attiva sui target confermati         |
+- **La scansione resta a 0%:** i moduli scelti potrebbero non accettare quel tipo di bersaglio. Un modulo per domini non parte da un IP.
+- **Nessun risultato:** controlla di aver scritto bene il dominio, togli `-q` e leggi gli errori.
+- **Limite di richieste superato:** la fonte ha bloccato le interrogazioni. Aggiungi la chiave API nelle impostazioni o controlla il tuo piano.
+- **Un modulo non si carica:** può mancare una libreria Python. Ripeti l'installazione di `requirements.txt`.
+- **Risultati non salvati:** controlla lo spazio su disco e i permessi della cartella dei dati.
 
-```bash
-python3 sf.py -s $TARGET -u footprint -o csv -f spider_out.csv
-grep "INTERNET_NAME" spider_out.csv | cut -d',' -f2 > subs_spider.txt
+## Come rilevare SpiderFoot e ridurre ciò che trova
 
-amass enum -passive -d $TARGET -o subs_amass.txt
-cat subs_spider.txt subs_amass.txt | sort -u > all_subs.txt
+Una scansione passiva è difficile da rilevare, perché avviene fuori dalla tua rete. La difesa più utile è ridurre i dati pubblici: lancia SpiderFoot sul tuo dominio e correggi ciò che emerge, in quest'ordine.
 
-nmap -iL all_subs.txt -p- -sV -oA nmap_full
-```
+1. **Chiudi i servizi esposti.** Togli da Internet database e desktop remoto, e metti l'accesso remoto dietro una VPN. Rendi privati i bucket cloud.
+2. **Spegni i sistemi dimenticati.** Dismetti gli ambienti di prova e cancella i loro record DNS. Un record che punta a un servizio abbandonato può permettere un subdomain takeover (qualcun altro prende il controllo del sottodominio).
+3. **Blocca il trasferimento di zona.** Consentilo solo ai tuoi server DNS secondari.
+4. **Rendi inutili le password uscite.** Attiva l'autenticazione a più fattori, cambia le password comparse in una fuga di dati e impedisci di riutilizzarle.
+5. **Controlla i nuovi certificati.** I registri sono pubblici: un nome interno scritto in un certificato diventa visibile a tutti.
+6. **Pulisci i documenti.** Togli i metadati prima di pubblicarli e limita i dettagli tecnici negli annunci di lavoro.
 
-## OPSEC e Visibilità
+I moduli attivi invece lasciano tracce. Nei registri DNS cerca molte richieste per nomi inesistenti in poco tempo e tentativi di trasferimento di zona. In quelli web cerca un solo indirizzo che visita molte pagine in sequenza. Limita la frequenza delle richieste e crea un avviso su questi segnali: provano una scansione, non quale programma l'ha fatta.
 
-Il traffico che genera SpiderFoot è distinguibile per pattern: user-agent identificabile, query DNS a raffica, richieste sequenziali verso più API in una finestra breve. I provider delle fonti terze (Shodan, VirusTotal, servizi breach) registrano ogni query associata alla tua API key — questo vale indipendentemente da quanto tu configuri il resto.
+Alcuni dati non si ritirano: WHOIS storico, vecchi certificati e fughe già pubblicate. Trattali come noti a chi attacca.
 
-Pratiche utili in un engagement autorizzato:
+Proteggi anche il tuo SpiderFoot. Il suo database raccoglie email, punti deboli e dati dei clienti: tieni la pagina web locale, imposta la password e cancella le scansioni che non servono più.
 
-* distingui sempre moduli passivi da moduli attivi prima di uno scan con vincoli OPSEC stretti (vedi sopra);
-* se lo scope lo richiede, instrada tramite proxy/Tor;
-* aumenta il delay tra richieste (`__requestdelay` in `sf.conf`) quando il rumore di rete è un problema per l'engagement, non solo per "nascondersi";
-* usa API key dedicate al singolo cliente/assessment, revocale a fine incarico.
+## Domande frequenti su SpiderFoot
 
-Non esiste una configurazione che renda SpiderFoot invisibile: l'automazione stessa produce un pattern riconoscibile, l'obiettivo realistico è ridurre rumore non eliminarlo.
+### SpiderFoot è gratis?
 
-## Troubleshooting
+Sì, SpiderFoot 4.0 è software libero con licenza MIT. Possono costare alcuni servizi esterni che interroga: molti offrono un piano gratuito, con limiti sul numero di richieste.
 
-**"Module failed to load"** — dipendenza Python mancante per quel modulo specifico:
+### Usare SpiderFoot è legale?
 
-```bash
-tail -f spiderfoot/sf.log | grep ERROR
-pip3 install <libreria mancante>
-```
+Dipende da che cosa cerchi, su chi e con quali moduli. Consultare fonti pubbliche è diverso dal contattare i sistemi di altri, e anche i dati personali pubblici hanno regole proprie. Per un test serve un'autorizzazione scritta che indichi i bersagli e le attività permesse.
 
-Poi `Settings → Reload All Modules`.
+### SpiderFoot è sicuro da installare?
 
-**Scan bloccato allo 0%** — nessun modulo abilitato per il tipo di target scelto (es. hai messo un IP ma hai selezionato solo moduli che richiedono un dominio). Controlla il log (`sf.log`) per l'errore di avvio specifico.
+Il codice è aperto e Kali lo distribuisce come pacchetto: scaricalo da lì o dal progetto ufficiale. Il rischio pratico è la configurazione, perché la pagina web parte senza password. Lasciala raggiungibile solo dal tuo computer.
 
-**Rate limit exceeded** — aumenta il delay del modulo specifico in configurazione, o verifica il piano API presso il provider.
+### Esiste un modo per usare SpiderFoot online?
 
-**Risultati non salvati** — verifica permessi e spazio disco sul file del database:
+Non nella versione originale: si usa dal browser, ma il programma gira sulla tua macchina. I siti che offrono SpiderFoot online non fanno parte del progetto. Se vuoi raggiungerlo da fuori casa, mettilo su un tuo server con una password e limita chi può entrare.
 
-```bash
-df -h /path/to/spiderfoot
-chmod 644 spiderfoot/sfdb.db
-```
+## Fonti
 
-## Cheat Sheet
-
-```text
-# Installazione
-git clone https://github.com/smicallef/spiderfoot.git
-pip3 install -r requirements.txt
-
-# GUI
-python3 sf.py -l 127.0.0.1:5001
-
-# CLI scan
-python3 sf.py -s target.com -u all          # tutti i moduli
-python3 sf.py -s target.com -u footprint    # mapping pubblico
-python3 sf.py -s target.com -u investigate  # + threat intel
-python3 sf.py -s target.com -u passive      # solo moduli passivi
-
-# Output
--o csv -f results.csv
--o json
-
-# Moduli specifici
--m sfp_dns,sfp_whois
-
-# Automazione
--q                       # quiet mode
-nohup python3 sf.py -s target.com -u all -o csv -f out.csv -q &
-```
-
-## Hardening: Ridurre la Propria Superficie OSINT
-
-* rimuovi wildcard DNS e dismetti da DNS pubblico gli ambienti di staging/dev non più necessari;
-* MFA su tutti i servizi esterni ed enforcement di password uniche, per ridurre il rischio del riutilizzo dopo un breach;
-* monitoraggio breach proattivo sugli indirizzi aziendali principali;
-* monitoraggio dei log di Certificate Transparency per il proprio dominio;
-* limita il dettaglio tecnico pubblicato in job posting e profili social dei dipendenti.
-
-Non mitigabile: WHOIS storico già pubblico, log di Certificate Transparency (obbligatori per policy CA), breach già avvenuti e pubblicati altrove.
-
-## FAQ
-
-**Cos'è SpiderFoot?**
-Un tool di OSINT automation che interroga decine di moduli/fonti e correla i risultati in un'unica base dati, con GUI web e CLI.
-
-**SpiderFoot è passivo o attivo?**
-Dipende dal modulo, non è una proprietà unica del tool. I profili "Passive" abilitano solo moduli che non contattano mai direttamente il target; "Footprint" e "All" includono anche moduli attivi (DNS brute force, crawling).
-
-**Qual è la differenza tra SpiderFoot e Maltego?**
-SpiderFoot automatizza e correla in autonomia; Maltego è guidato dal pivot manuale dell'utente con enfasi sulla visualizzazione a grafo. Spesso si usano in sequenza, non in alternativa.
-
-**SpiderFoot può sfruttare una vulnerabilità?**
-No, è uno strumento di reconnaissance e correlazione. Per l'exploitation servono strumenti dedicati dopo la fase di validazione.
-
-**Trovare una credenziale in un breach significa che è ancora valida?**
-No. È un'indicazione di esposizione storica — verifica data, formato del dato (hash o chiaro) e tratta un eventuale riutilizzo come ipotesi da validare in modo autorizzato.
-
-***
-
-Repository ufficiale: [smicallef/spiderfoot](https://github.com/smicallef/spiderfoot). Uso consentito esclusivamente su target per cui hai autorizzazione scritta esplicita.
+- [SpiderFoot su Kali Linux: pacchetto e opzioni](https://www.kali.org/tools/spiderfoot/)
+- [MITRE ATT&CK: raccolta di informazioni sul bersaglio](https://attack.mitre.org/tactics/TA0043/)

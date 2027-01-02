@@ -292,4 +292,4 @@ net:
 
 Riferimento: MongoDB documentation (legacy HTTP interface), MongoDB Security Checklist, HackTricks MongoDB. Uso esclusivo in ambienti autorizzati.
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

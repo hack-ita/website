@@ -330,4 +330,4 @@ MachineAccountQuota = 10 + RBCD = Domain Admin con le credenziali di qualsiasi u
 
 **Riferimenti:** [Impacket](https://github.com/fortra/impacket) · [PowerMad](https://github.com/Kevin-Robertson/Powermad) · [Rubeus](https://github.com/GhostPack/Rubeus) · [BloodHound](https://github.com/BloodHoundAD/BloodHound) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/win32/adschema/a-ms-ds-machineaccountquota)
 
-Per assessment completo della superficie AD: [hackita.it/servizi](/servizi)
+Per assessment completo della superficie AD: [hackita.it/servizi](/servizi/penetration-testing/)

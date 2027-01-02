@@ -562,4 +562,4 @@ Non usare header client-controllabili (`X-Forwarded-*`) per generare contenuto d
 
 ***
 
-> Il tuo CDN include `X-Forwarded-Host` nella cache key? Un header anomalo può rendere la tua homepage irraggiungibile per un'ora con una sola request. [Penetration test HackIta](/servizi). [Formazione 1:1](/formazione).
+> Il tuo CDN include `X-Forwarded-Host` nella cache key? Un header anomalo può rendere la tua homepage irraggiungibile per un'ora con una sola request. [Penetration test HackIta](/servizi/penetration-testing/). [Formazione 1:1](/servizi/formazione/).

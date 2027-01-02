@@ -420,4 +420,4 @@ kadmin è raramente monitorato rispetto alla porta 88. Una singola query policy 
 
 Riferimento: RFC 4120 (Kerberos), MIT kadmin documentation. Uso esclusivo in ambienti autorizzati. Approfondimento: [https://www.speedguide.net/port.php?port=880](https://www.speedguide.net/port.php?port=880)
 
-> Vuoi supportare HackIta? [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> Vuoi supportare HackIta? [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

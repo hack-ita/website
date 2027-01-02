@@ -365,10 +365,10 @@ Sshuttle modifica iptables per intercettare traffico.
 
 **È legale usare Sshuttle?**
 
-Solo su reti autorizzate. Per penetration test professionali, [hackita.it/servizi](/servizi).
+Solo su reti autorizzate. Per penetration test professionali, [hackita.it/servizi](/servizi/penetration-testing/).
 
 ***
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*
 
 **Risorse**: [Sshuttle GitHub](https://github.com/sshuttle/sshuttle) | [Sshuttle Docs](https://sshuttle.readthedocs.io/)

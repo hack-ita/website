@@ -279,7 +279,7 @@ SeManageVolumePrivilege è il vettore di credential dump alternativo quando i me
 
 **Riferimenti:** [SeManageVolumeExploit](https://github.com/CsEnox/SeManageVolumeExploit) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/manage-the-files-on-a-volume)
 
-Per assessment della surface di backup e storage: [hackita.it/servizi](/servizi)
+Per assessment della surface di backup e storage: [hackita.it/servizi](/servizi/penetration-testing/)
 **Riferimenti:** [SeManageVolumeExploit](https://github.com/CsEnox/SeManageVolumeExploit) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/manage-the-files-on-a-volume)
 
-Per assessment della surface di backup e storage: [hackita.it/servizi](/servizi)
+Per assessment della surface di backup e storage: [hackita.it/servizi](/servizi/penetration-testing/)

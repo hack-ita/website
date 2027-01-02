@@ -1,0 +1,23 @@
+{{- /* The numbered pages of a long list: real links, so Google and a browser without JavaScript reach every article.
+       Nothing when the list fits in one page. The filters of main.js read [data-pagina] to load the other pages. */ -}}
+{{ with partial "seo/paginatore.html" . }}
+{{ if gt .TotalPages 1 }}
+{{ $qui := .PageNumber }}
+{{ $casella := "size-9 grid place-items-center rounded-md border border-primary/50 text-primary hover:bg-primary hover:text-dark transition-colors" }}
+<nav id="paginazione" class="flex flex-wrap items-center justify-center gap-2 pt-10 px-5" aria-label="{{ T "pagine_elenco" }}" data-pagefind-ignore>
+  {{ with .Prev }}
+  <a href="{{ .URL }}" rel="prev" class="{{ $casella }}" aria-label="{{ T "pagina_precedente" }}">&larr;</a>
+  {{ end }}
+  {{ range .Pagers }}
+  {{ if eq .PageNumber $qui }}
+  <span class="size-9 grid place-items-center rounded-md border border-primary bg-primary text-dark font-bold" aria-current="page">{{ .PageNumber }}</span>
+  {{ else }}
+  <a href="{{ .URL }}" data-pagina class="{{ $casella }}" aria-label="{{ T "pagina_di" (dict "n" .PageNumber "m" $.Paginator.TotalPages) }}">{{ .PageNumber }}</a>
+  {{ end }}
+  {{ end }}
+  {{ with .Next }}
+  <a href="{{ .URL }}" rel="next" class="{{ $casella }}" aria-label="{{ T "pagina_successiva" }}">&rarr;</a>
+  {{ end }}
+</nav>
+{{ end }}
+{{ end }}

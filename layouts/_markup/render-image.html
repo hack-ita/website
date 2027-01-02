@@ -1,18 +1,36 @@
+{{- /*
+  Images in the text. The diagrams arrive written inside the article (data:image/svg+xml;base64,...): on the pages
+  published in several languages they become a file, so the page is lighter, the picture loads only when it is near,
+  the click opens it, Google Images can find it, and its size is known before it arrives (no jump of the text).
+  The other Italian pages stay as they are.
+*/ -}}
 {{- $src := .Destination | safeURL -}}
 {{- $alt := .Text | plainify -}}
 {{- $title := .Title | plainify -}}
+{{- $misure := "" -}}
+{{- $inizio := "data:image/svg+xml;base64," -}}
+{{- if and .Page.IsTranslated (hasPrefix .Destination $inizio) -}}
+  {{- $svg := strings.TrimPrefix $inizio .Destination | base64Decode | replaceRE `\sdata-spec='[^']*'` "" -}}
+  {{- with findRESubmatch `viewBox="0 0 (\d+)(?:\.\d+)? (\d+)(?:\.\d+)?"` $svg 1 -}}
+    {{- $misure = printf `width="%s" height="%s"` (index . 0 1) (index . 0 2) -}}
+    {{- $svg = replaceRE `^(\s*)<svg ` (printf `${1}<svg %s ` $misure) $svg -}}
+  {{- end -}}
+  {{- $nome := printf "diagrammi/%s-%s-%s.svg" site.Language.Lang (path.Base $.Page.RelPermalink) (substr (md5 $svg) 0 8) -}}
+  {{- $src = (resources.FromString $nome $svg).RelPermalink -}}
+{{- end -}}
 
-{{- if not (strings.HasSuffix $src ".svg") -}}
+{{- if or $misure (not (strings.HasSuffix $src ".svg")) -}}
 <a
   href="{{ $src }}"
   class="glightbox"
   data-gallery="content"
   {{ with $alt }}data-title="{{ . }}"{{ end }}
-  data-description="<a href='{{ $src }}' download class='underline underline-offset-4 hover:text-primary transition-colors'>Download Image</a>"
+  data-description="<a href='{{ $src }}' download class='underline underline-offset-4 hover:text-primary transition-colors'>{{ T "scarica_immagine" }}</a>"
 >
   <img
     src="{{ $src }}"
     alt="{{ $alt }}"
+    {{ $misure | safeHTMLAttr }}
     loading="lazy"
     decoding="async"
     {{ with $title }}title="{{ . }}"{{ end }}

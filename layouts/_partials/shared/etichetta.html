@@ -1,0 +1,8 @@
+{{- /* The name of a category or subcategory as the reader sees it. Params: gruppo ("cat" or "sub"), nome (as written in
+       the front matter). On the Italian site it is the name itself, unless vista; elsewhere it
+       is in i18n/, if any. vista: true where the reader sees it; the data keep the word of the front matter. */ -}}
+{{- $nome := .nome -}}
+{{- if or (ne site.Language.Lang "it") .vista -}}
+  {{- $nome = T (printf "%s_%s" .gruppo (urlize .nome | replaceRE "[^a-z0-9]+" "_")) | default .nome -}}
+{{- end -}}
+{{- return $nome -}}

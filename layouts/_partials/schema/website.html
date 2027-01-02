@@ -1,12 +1,14 @@
+{{- /* the web site of this language; the organization is one for all */ -}}
+{{- $sito := cond (eq site.Language.Lang "it") site.BaseURL site.Home.Permalink -}}
 {{- $brand := site.Params.brand | default "HackITA" -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "{{ site.BaseURL }}#website",
-  "url": "{{ site.BaseURL }}",
+  "@id": "{{ $sito }}#website",
+  "url": "{{ $sito }}",
   "name": "{{ $brand }}",
-  "inLanguage": "it-IT",
+  "inLanguage": "{{ cond (eq site.Language.Lang "it") "it-IT" site.Language.LanguageCode }}",
   "publisher": {
     "@id": "{{ site.BaseURL }}#organization"
   }

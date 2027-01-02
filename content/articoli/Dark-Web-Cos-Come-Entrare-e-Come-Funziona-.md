@@ -77,6 +77,27 @@ Sulla VPN un chiarimento che smentisce un consiglio molto diffuso online: il Tor
 
 Una VPN nasconde il tuo traffico al tuo provider internet ma il provider VPN stesso può vederlo; Tor distribuisce la fiducia su più nodi indipendenti ma è più lento e, da solo, non nasconde al tuo ISP il fatto che stai usando Tor. Sono strumenti con obiettivi diversi, non uno sostituto dell'altro.
 
+### Come Entrare nel Dark Web dal Telefono
+
+Su **Android** c'è Tor Browser ufficiale: si installa dal Google Play Store o dal sito del Tor Project. Su **iPhone** si usa Onion Browser, l'app consigliata dal Tor Project.
+
+Negli store trovi molte app che si chiamano «dark web browser» e non hanno niente a che fare con Tor: controlla sempre chi le pubblica. Dal telefono valgono le stesse regole del computer, con una in più: non aprire i file scaricati con altre app, perché quelle si collegano senza Tor.
+
+### Controllare che Tor Browser sia Originale
+
+Il Tor Project firma ogni file. Con questi comandi su Linux prendi la sua chiave e controlli l'installatore. I nomi dei file cambiano a ogni versione, quindi usa quelli che hai scaricato:
+
+```bash
+# Importa la chiave degli sviluppatori di Tor Browser
+gpg --auto-key-locate nodefault,wkd --locate-keys torbrowser@torproject.org
+# Salva la chiave in un file
+gpg --output ./tor.keyring --export 0xEF6E286DDA85EA2A4BA7DE684E2C6E8793298290
+# Controlla la firma del file scaricato
+gpgv --keyring ./tor.keyring tor-browser-linux.tar.xz.asc tor-browser-linux.tar.xz
+```
+
+Se leggi `Good signature` il file è quello originale. Con qualsiasi altro risultato non installarlo.
+
 ### Livelli di Sicurezza Aggiuntivi
 
 Tor Browser ha uno slider di sicurezza integrato (Impostazioni → Privacy e sicurezza → Livello di sicurezza) che al livello più alto disattiva JavaScript su tutti i siti: riduce parecchio la superficie d'attacco per exploit del browser, al costo di rompere alcune funzionalità interattive delle pagine. Chi ha esigenze di anonimato più elevate spesso va oltre il solo Tor Browser: **Whonix** instrada tutto il traffico di sistema (non solo del browser) attraverso Tor usando due macchine virtuali separate, così che anche un'applicazione compromessa non riesca a rivelare l'indirizzo IP reale bypassando Tor per errore. Per un uso più occasionale, **Tails** — un sistema operativo live avviabile da chiavetta USB che non lascia traccia sul computer usato — è l'alternativa più diffusa.
@@ -93,13 +114,27 @@ Non esiste un registro pubblico consultabile degli indirizzi .onion, quindi il m
 
 Un altro nome che ricorre spesso è **The Hidden Wiki**, una delle directory .onion più note e longeve della storia del dark web. A differenza di Ahmia, però, non applica alcun filtro: mescola senza distinzione link a servizi legittimi e link a contenuti illegali, ed è stata più volte clonata da versioni fasulle pensate per rubare dati a chi le visita. Proprio per questo non è un punto di partenza consigliabile — un motore filtrato o la fonte diretta di un servizio restano scelte più sicure.
 
+## Siti .onion Sicuri da Visitare
+
+**Un sito ufficiale del dark web non esiste.** Il dark web non ha un proprietario, quindi chi si presenta come «sito ufficiale» o «dark web .com» sta usando il nome per attirare visite. Esistono invece siti conosciuti che hanno anche una versione .onion:
+
+| Sito | Che cosa ci trovi |
+| --- | --- |
+| BBC News e Deutsche Welle | Notizie, leggibili anche dove sono censurate |
+| ProPublica, The Guardian, The New York Times | Giornalismo e inchieste |
+| SecureDrop | Le caselle con cui le redazioni ricevono documenti in modo anonimo |
+| Ahmia | Un motore di ricerca che filtra i contenuti peggiori |
+| Tor Project | Programmi e guide ufficiali |
+
+Per arrivarci apri il sito normale con Tor Browser. Se esiste la versione .onion, nella barra compare un pulsante per passarci. È più sicuro che copiare un indirizzo da un elenco, perché le copie false cambiano pochi caratteri su 56.
+
 ## Cosa si Trova nel Dark Web
 
 Il contenuto si divide grosso modo in due categorie, e la seconda occupa molto più spazio mediatico della prima nonostante non sia necessariamente la più diffusa:
 
 **Uso legittimo.** Piattaforme di whistleblowing come SecureDrop, usate da testate come il New York Times e il Guardian per ricevere documenti da fonti anonime in sicurezza, e **GlobaLeaks**, framework simile usato anche in ambito anticorruzione; **OnionShare**, tool open source per condividere file in modo anonimo attraverso la rete Tor senza passare da un server terzo; specchi .onion di siti che vuoi restino raggiungibili anche sotto censura — BBC News, ProPublica e persino Facebook mantengono un proprio servizio .onion per questo motivo; forum di attivisti, dissidenti politici e giornalisti che operano sotto regimi che limitano la rete Tor stessa (Cina, Russia, Iran, Turchia). Una curiosità tecnica poco nota: non tutti i siti .onion sono pubblici allo stesso modo — un servizio può richiedere una chiave di autenticazione oltre al semplice indirizzo, restando invisibile e inaccessibile a chiunque non l'abbia ricevuta direttamente da chi lo gestisce.
 
-**Uso illecito.** Mercati che vendono dati rubati, credenziali compromesse (spesso il punto di arrivo di una campagna di [phishing](/articoli/phishing/) riuscita), [malware](/articoli/malware/) pronto all'uso, droghe, armi e beni contraffatti; forum di [black hat](/articoli/white-hat-black-hat-grey-hat/) dove si comprano e vendono exploit e accessi compromessi. I marketplace di questo tipo diventati più noti al grande pubblico — Silk Road e AlphaBay su tutti — sono stati smantellati da operazioni di polizia internazionali, con i gestori arrestati e i fondi sequestrati; Dream Market ha invece cessato le attività nel 2019 in circostanze meno chiare. Questi casi evidenziano la natura instabile dei marketplace criminali, che possono cessare improvvisamente le proprie attività a seguito di operazioni delle forze dell'ordine, sequestri o decisioni dei loro stessi gestori. Il Dark Web ospita anche contenuti e attività di estrema gravità, tra cui materiale legato allo sfruttamento minorile, oggetto di indagini e operazioni di contrasto a livello internazionale. Si tratta di fenomeni che esulano dagli obiettivi di questo approfondimento e che vengono citati esclusivamente per completezza del quadro.
+**Uso illecito.** Mercati che vendono dati rubati, credenziali compromesse (spesso il punto di arrivo di una campagna di [phishing](/articoli/phishing/) riuscita), malware pronto all'uso, droghe, armi e beni contraffatti; forum di [black hat](/articoli/white-hat-black-hat-grey-hat/) dove si comprano e vendono exploit e accessi compromessi. I marketplace di questo tipo diventati più noti al grande pubblico — Silk Road e AlphaBay su tutti — sono stati smantellati da operazioni di polizia internazionali, con i gestori arrestati e i fondi sequestrati; Dream Market ha invece cessato le attività nel 2019 in circostanze meno chiare. Questi casi evidenziano la natura instabile dei marketplace criminali, che possono cessare improvvisamente le proprie attività a seguito di operazioni delle forze dell'ordine, sequestri o decisioni dei loro stessi gestori. Il Dark Web ospita anche contenuti e attività di estrema gravità, tra cui materiale legato allo sfruttamento minorile, oggetto di indagini e operazioni di contrasto a livello internazionale. Si tratta di fenomeni che esulano dagli obiettivi di questo approfondimento e che vengono citati esclusivamente per completezza del quadro.
 
 ## Siti Dark Web
 
@@ -175,6 +210,23 @@ L'immagine di mercati che vendono soltanto sostanze illegali è ormai riduttiva.
 
 Questa separazione dei ruoli — chi ottiene l'accesso, chi lo compra, chi conduce l'attacco, chi gestisce l'estorsione — è uno degli aspetti più concreti di come funziona davvero il cybercrime organizzato oggi: una filiera con specializzazioni diverse, non il lavoro di un singolo hacker isolato in una stanza buia.
 
+### Dark Web e Telegram
+
+Una parte di questo commercio si è spostata su **Telegram**: canali e bot vendono carte rubate, password e malware economico. Kaspersky ha seguito oltre 800 canali bloccati fra il 2021 e il 2024 e ha visto crescere le chiusure. Le vendite di maggior valore restano sui forum del dark web, dove conta la reputazione. Telegram però non è il dark web: si apre con un'app normale ed è legato a un numero di telefono.
+
+## Come Sapere se i Tuoi Dati Sono nel Dark Web
+
+Non serve entrare nel dark web per scoprirlo. Scrivi la tua email su **Have I Been Pwned** (`haveibeenpwned.com`), un servizio gratuito: ti dice in quali fughe di dati compare. Il **dark web report di Google non c'è più**: le scansioni si sono fermate il 15 gennaio 2026 e il servizio è stato chiuso il 16 febbraio.
+
+Se trovi la tua email:
+
+1. Cambia la password di quel sito e di tutti quelli dove l'avevi riusata.
+2. Attiva il secondo fattore, a partire dalla posta.
+3. Chiudi le sessioni aperte sugli altri dispositivi: una password nuova non sempre le interrompe.
+4. Se ci sono dati della carta, bloccala dalla banca.
+
+Cancellare i dati dal dark web non è possibile, e chi lo promette a pagamento non può mantenerlo. Puoi solo renderli inutili. Che cosa fare dopo una fuga di dati è spiegato nella guida al [data breach](/articoli/data-breach/).
+
 ## Il Mito dell'Anonimato Totale: Due Cose che Quasi Nessuno Sa
 
 Due convinzioni molto diffuse sul dark web sono, nella pratica, sbagliate — e capirle è probabilmente la parte più istruttiva di questo articolo.
@@ -182,6 +234,48 @@ Due convinzioni molto diffuse sul dark web sono, nella pratica, sbagliate — e 
 **Pagare in Bitcoin non significa essere anonimi.** Ogni transazione resta registrata per sempre, in chiaro, sulla blockchain pubblica: chiunque può consultarla. Società di analisi forense specializzate collaborano di routine con le forze dell'ordine per ricostruire il flusso di fondi tra wallet, e il punto debole arriva quasi sempre quando qualcuno converte le criptovalute in euro o dollari su un exchange regolamentato, che per legge deve identificare i propri utenti. Diversi casi giudiziari di rilievo — Silk Road compreso — sono stati risolti seguendo il denaro sulla blockchain, non violando Tor.
 
 **Un marketplace che funziona normalmente non è garanzia di nulla.** Il caso più clamoroso è quello di Hansa Market: quando la polizia olandese ne prese il controllo nel giugno 2017, non lo chiuse — lo tenne operativo sotto copertura per circa un mese, proprio mentre migliaia di utenti dell'appena chiuso AlphaBay (chiusura coordinata sotto il nome Operation Bayonet) vi si riversavano credendolo un rifugio sicuro. In quelle settimane la polizia olandese registrò le password in chiaro, intercettò gli ordini prima che i messaggi venissero cifrati con PGP e raccolse oltre 10.000 indirizzi di consegna reali, poi condivisi con Europol. Un sito che accetta il login e processa un ordine normalmente può comunque essere gestito, in quel momento, da chi sta già indagando su chi lo usa.
+
+## Laboratorio: Creare un Sito .onion di Prova
+
+Per capire davvero come funziona, creane uno tuo. Serve una macchina Linux con un server web che risponde solo in locale:
+
+```bash
+sudo apt install tor nginx
+```
+
+Aggiungi queste due righe al file `/etc/tor/torrc`. Dicono dove tenere le chiavi e verso quale porta mandare le visite:
+
+```text
+HiddenServiceDir /var/lib/tor/my-website/
+HiddenServicePort 80 127.0.0.1:80
+```
+
+Controlla la configurazione, riavvia Tor e leggi l'indirizzo che ha creato:
+
+```bash
+sudo -u debian-tor tor --verify-config
+sudo systemctl restart tor
+sudo cat /var/lib/tor/my-website/hostname
+```
+
+Nella stessa cartella c'è la chiave privata: chi la copia può fingersi il tuo sito. Nota anche che non hai aperto nessuna porta sul router, perché Tor usa solo connessioni in uscita. È comodo per chi pubblica, ed è il motivo per cui un attaccante può usare lo stesso sistema per tenersi un accesso a una rete.
+
+## Tor in Azienda: Come Riconoscerlo e Limitarlo
+
+Gli attaccanti usano Tor per nascondere da dove arrivano e per parlare con i computer infetti. In [MITRE ATT&CK](https://attack.mitre.org/techniques/T1090/003/) è la tecnica **T1090.003**, proxy a più passaggi.
+
+Chi **arriva** sul tuo sito da Tor si riconosce, perché i nodi di uscita sono pubblici:
+
+```bash
+# Scarica gli indirizzi dei nodi di uscita di Tor
+curl -s https://check.torproject.org/torbulkexitlist -o tor-exit.txt
+# Conta le visite arrivate da quei nodi, indirizzo per indirizzo
+grep -F -w -f tor-exit.txt /var/log/nginx/access.log | awk '{print $1}' | sort | uniq -c | sort -nr
+```
+
+Molti tentativi di accesso da quei nodi meritano un blocco sulla pagina di login. Bloccare tutto il sito, invece, lascia fuori anche chi usa Tor per la sua privacy.
+
+Chi **esce** verso Tor dalla rete interna si cerca sui computer: un programma `tor` o `proxychains` che nessuno ha installato, oppure connessioni cifrate continue verso molti indirizzi mai visti. Su un server non c'è quasi mai un motivo valido.
 
 ## Leggende del Dark Web: Cosa è Vero e Cosa no
 
@@ -198,6 +292,18 @@ Il filo conduttore è sempre lo stesso: paura e curiosità sono l'esca perfetta 
 ## Il Dark Web è Illegale?
 
 No — e vale la pena essere chiari su questo, perché è il punto più frainteso dell'intero argomento. Usare Tor e accedere al dark web non costituisce reato in Italia né nella maggior parte dei paesi del mondo, con l'eccezione di stati come Cina, Russia, Iran e Turchia, dove è la rete Tor stessa a essere limitata o vietata. Quello che resta illecito sono le attività specifiche eventualmente compiute una volta dentro: acquistare beni o servizi illegali, accedere o diffondere contenuti proibiti, commettere frodi o accessi abusivi a sistemi informatici — esattamente gli stessi reati che restano tali sul resto di internet, non regole nuove create dal contesto. "Ho trovato questo per caso" non è una difesa legale valida se, una volta trovato contenuto illegale, lo si scarica, conserva o ridistribuisce consapevolmente.
+
+### La Polizia Può Rintracciarti?
+
+Sì, e di solito senza violare Tor. Le indagini conosciute sfruttano gli errori: la propria email usata una volta di troppo, un indirizzo di consegna, un pagamento in Bitcoin, oppure un sito gestito di nascosto dalla polizia, come Hansa. Aprire una pagina .onion legale non ti mette nei guai. Comprare, vendere o scaricare materiale illegale sì.
+
+### Silk Road, il Mercato più Famoso
+
+Silk Road è il caso che ha fatto conoscere il dark web a tutti. Ross Ulbricht lo aprì nel 2011 e vendeva soprattutto droga, pagata in Bitcoin. Nel 2013 le autorità americane chiusero il sito e lo arrestarono in una biblioteca pubblica della California. Nel 2015 fu condannato all'ergastolo e il 21 gennaio 2025 ha ricevuto la grazia dal presidente Trump. A tradirlo furono soprattutto le tracce lasciate fuori da Tor: nei primi messaggi sul progetto aveva usato un indirizzo email con il suo nome.
+
+## Il Film «Unfriended: Dark Web» Racconta la Verità?
+
+No, è un horror del 2018: un ragazzo prende un portatile che non è suo e finisce nel mirino di un gruppo criminale. Usa nomi e paure reali, ma le violenze in diretta a pagamento appartengono alle leggende spiegate sopra.
 
 ## FAQ
 

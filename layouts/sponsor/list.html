@@ -3,14 +3,20 @@
        is an owner commitment: change the text if one stops being true. No audience numbers on purpose: they come
        back only with a source (GA4 / Search Console). */ -}}
 
+{{- /* the languages really on, by name and number: with Italian alone the page does not speak of languages */ -}}
+{{ $lingue := partial "seo/lingue-accese.html" . }}
+{{ $nomi := dict "it" "italiano" "en" "inglese" "fr" "francese" "es" "spagnolo" "de" "tedesco" "pt" "portoghese" "pl" "polacco" "ja" "giapponese" }}
+{{ $elenco := slice }}{{ range $lingue }}{{ $elenco = $elenco | append (index $nomi .Lang) }}{{ end }}
+{{ $molte := gt (len $lingue) 1 }}
+
 {{/* hero */}}
 <header class="relative overflow-hidden pt-40 pb-20 lg:pt-48 lg:pb-28 px-5 bg-mask">
   <div class="absolute inset-0 sponsor-hero-glow" aria-hidden="true"></div>
   <div class="relative max-w-7xl mx-auto grid lg:grid-cols-[1.45fr_1fr] gap-12 items-center">
     <div class="flex flex-col gap-y-6">
       <span class="sponsor-prompt font-bold text-sm text-primary" aria-hidden="true">&gt; sponsor --hackita<span class="sponsor-cursor"></span></span>
-      <h1 class="text-dark dark:text-light uppercase text-pretty">Sponsorizza HackITA: il tuo brand davanti a chi <span class="text-primary">difende</span> le reti</h1>
-      <p class="text-dark dark:text-light text-pretty max-w-2xl">HackITA è la piattaforma di ethical hacking nata in Italia e pubblicata in 6 lingue: guide tecniche, Academy e servizi per pentester, red teamer, analisti SOC e chi sta entrando nel settore. Qui il tuo brand non è un banner: è dentro i contenuti che il tuo pubblico usa per lavorare.</p>
+      <h1 class="text-dark dark:text-light uppercase text-pretty">{{ partial "seo/h1.html" . }}: il tuo brand davanti a chi <span class="text-primary">difende</span> le reti</h1>
+      <p class="text-dark dark:text-light text-pretty max-w-2xl">HackITA è la piattaforma di ethical hacking nata in Italia{{ if $molte }} e pubblicata in {{ len $lingue }} lingue{{ end }}: guide tecniche, Academy e servizi per pentester, red teamer, analisti SOC e chi sta entrando nel settore. Qui il tuo brand non è un banner: è dentro i contenuti che il tuo pubblico usa per lavorare.</p>
       <div class="flex flex-wrap gap-4">
         <a href="#proposta" class="ad-cta-fx inline-flex items-center rounded-md bg-primary px-7 h-12 font-bold uppercase text-light">Richiedi la tua proposta &rarr;</a>
         {{ partial "components/button.html" (dict "link" "true" "label" "Vedi i formati" "url" "#formati") }}
@@ -29,7 +35,7 @@
 <s>[+]</s> campagna su misura
 
 <b>$</b> hackita sponsor --lingue
-it  en  de  fr  es  pt
+{{ range $i, $l := $lingue }}{{ if $i }}  {{ end }}{{ $l.Lang }}{{ end }}
 
 <b>$</b> _</pre>
     </div>
@@ -57,9 +63,15 @@ it  en  de  fr  es  pt
         <p class="text-light/85 text-sm">Chi arriva cerca Active Directory, web hacking, privilege escalation: è chi valuta, consiglia e compra prodotti di sicurezza.</p>
       </article>
       <article class="flex flex-col gap-y-3 text-center bg-light p-6">
-        <span class="sponsor-big text-primary">6 lingue</span>
+        {{ if $molte }}
+        <span class="sponsor-big text-primary">{{ len $lingue }} lingue</span>
         <h3 class="text-dark lg:text-xl">Un solo pubblico</h3>
-        <p class="text-dark/85 text-sm">Italiano, inglese, tedesco, francese, spagnolo e portoghese. Una campagna, lettori in Italia e all'estero.</p>
+        <p class="text-dark/85 text-sm">{{ delimit $elenco ", " " e " | strings.FirstUpper }}. Una campagna, lettori in Italia e all'estero.</p>
+        {{ else }}
+        <span class="sponsor-big text-primary">{{ len (where site.RegularPages "Section" "articoli") }}</span>
+        <h3 class="text-dark lg:text-xl">Un solo pubblico</h3>
+        <p class="text-dark/85 text-sm">Tante guide in italiano, lette da chi studia la sicurezza informatica e da chi ci lavora.</p>
+        {{ end }}
       </article>
       <article class="flex flex-col gap-y-3 text-center bg-dark p-6">
         <span class="sponsor-big text-primary">Evergreen</span>
@@ -80,7 +92,7 @@ it  en  de  fr  es  pt
 <section id="formati" class="bg-mask py-16 px-5 scroll-mt-30" aria-labelledby="formati-title">
   <div class="max-w-7xl mx-auto space-y-10">
     <div class="space-y-3">
-      <h2 id="formati-title" class="text-dark dark:text-light uppercase text-pretty">Formati: guide sponsorizzate, guest post e partnership</h2>
+      <h2 id="formati-title" class="text-dark dark:text-light uppercase text-pretty titolo-lungo">Formati: guide sponsorizzate, guest post e partnership</h2>
       <p class="text-dark/70 dark:text-light/70">Sei modi per entrare in campo. Si possono combinare in un unico piano.</p>
     </div>
     {{ $formats := slice
@@ -113,10 +125,10 @@ it  en  de  fr  es  pt
 
 {{/* proposal form (Netlify Forms, same anti-spam as the contact form) */}}
 <section id="proposta" class="bg-mask pb-20 px-5 scroll-mt-30" aria-labelledby="proposta-title">
-  <div class="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-10 items-start rounded-md border border-primary/40 bg-glass p-6 sm:p-10 shadow-[0_0_40px_-16px_var(--color-primary)]">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-10 items-start rounded-md border border-primary/40 bg-glass p-4 sm:p-10 shadow-[0_0_40px_-16px_var(--color-primary)]">
     <div class="space-y-5">
       <span class="sponsor-prompt font-bold text-sm text-primary" aria-hidden="true">&gt; contatta --commerciale</span>
-      <h2 id="proposta-title" class="text-dark dark:text-light uppercase text-pretty">Richiedi una <span class="text-primary">proposta</span> commerciale</h2>
+      <h2 id="proposta-title" class="text-dark dark:text-light uppercase text-pretty titolo-lungo">Richiedi una <span class="text-primary">proposta</span> commerciale</h2>
       <p class="text-dark dark:text-light text-pretty">Lasciaci due righe: ti mandiamo una proposta costruita sui tuoi obiettivi, con formati, tempi e investimento.</p>
       <ol class="space-y-3 text-dark dark:text-light">
         <li class="flex items-center gap-3"><span class="sponsor-step">1</span>Compili il modulo, un minuto</li>
@@ -127,7 +139,7 @@ it  en  de  fr  es  pt
     <form name="sponsor" method="POST" action="/grazie/" data-netlify="true" netlify-honeypot="bot-field" data-captcha-form class="flex flex-col gap-5">
       <input type="hidden" name="form-name" value="sponsor">
       <p class="hidden"><label>Don't fill this out if you're human: <input name="bot-field" type="text"></label></p>
-      <div class="grid sm:grid-cols-2 gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {{ partial "components/input.html" (dict "type" "text" "required" "true" "for" "Nome") }}
         {{ partial "components/input.html" (dict "type" "text" "required" "true" "for" "Azienda") }}
       </div>
@@ -135,21 +147,21 @@ it  en  de  fr  es  pt
       <div class="hn-input-orbit hn-input-orbit-red">
         <div class="hn-input-orbit-border">
           <label for="obiettivo" class="sr-only">Obiettivo</label>
-          <select id="obiettivo" name="Obiettivo" required class="hn-input hn-field" aria-label="Obiettivo">
-            <option value="">Obiettivo della collaborazione…</option>
-            <option>Far conoscere il brand</option>
-            <option>Generare contatti commerciali</option>
-            <option>Lanciare un prodotto</option>
-            <option>Pubblicare un guest post</option>
-            <option>Sponsorizzare l'Academy</option>
-            <option>Trovare talenti tecnici</option>
-            <option>Altro</option>
+          <select id="obiettivo" name="Obiettivo" required class="hn-input hn-field" aria-label="{{ T "obiettivo" }}">
+            <option value="">{{ T "obiettivo_scegli" }}</option>
+            <option value="Far conoscere il brand">{{ T "obiettivo_brand" }}</option>
+            <option value="Generare contatti commerciali">{{ T "obiettivo_contatti" }}</option>
+            <option value="Lanciare un prodotto">{{ T "obiettivo_prodotto" }}</option>
+            <option value="Pubblicare un guest post">{{ T "obiettivo_guest" }}</option>
+            <option value="Sponsorizzare l'Academy">{{ T "obiettivo_academy" }}</option>
+            <option value="Trovare talenti tecnici">{{ T "obiettivo_talenti" }}</option>
+            <option value="Altro">{{ T "obiettivo_altro" }}</option>
           </select>
         </div>
       </div>
       {{ partial "components/input.html" (dict "type" "textarea" "for" "Messaggio") }}
       {{ partial "shared/fake-captcha.html" . }}
-      <button type="submit" class="hn-btn hn-btn-red submit-btn submit-hidden" style="justify-content: center;">Richiedi la tua proposta</button>
+      <button type="submit" class="hn-btn hn-btn-red submit-btn submit-hidden" style="justify-content: center;">{{ T "richiedi_proposta" }}</button>
     </form>
   </div>
 </section>

@@ -1,14 +1,11 @@
 ---
-title: 'Kevin Mitnick: Hacker,Social Engineering, Arresto e Carriera'
+title: "Kevin Mitnick: storia, arresto, libri e com'è morto"
 slug: kevin-mitnick
-description: >
-  Kevin David Mitnick, noto come The Condor e The Darkside Hacker, è stato uno
-  degli hacker più famosi: social engineering, arresto, carriera e morte nel
-  2023.
+description: "Chi era Kevin Mitnick, l'hacker più ricercato d'America: che cosa ha fatto, come fu catturato, quanti anni di carcere, libri, film e com'è morto nel 2023."
 image: /Kevin-david-mitnick-the-condor-darkside-hacker-social-engineering.webp
 draft: false
 date: 2026-10-07T13:19:24.906Z
-lastmod: 2026-10-07T13:20:19.738Z
+lastmod: 2027-01-01T00:00:00.000Z
 categories:
   - guides-resources
 subcategories:
@@ -21,81 +18,119 @@ tags:
   - darkside hacker
 featured: true
 ---
+**Kevin Mitnick è stato l'hacker più ricercato degli Stati Uniti negli anni Novanta, poi uno dei consulenti di sicurezza più famosi al mondo.** Non vinceva tanto con il codice: convinceva le persone al telefono. Qui trovi la sua storia, con le parti ancora discusse, e che cosa insegna a chi deve difendersi oggi.
 
-# Kevin Mitnick: Chi Era, Cosa Fece e la Sua Storia
+## Chi era Kevin Mitnick
 
-Kevin David Mitnick è stato, per larga parte degli anni '90, uno degli hacker più ricercati d'America — un nome che i telegiornali usavano come sinonimo di "pericolo informatico" prima ancora che la maggior parte delle persone avesse mai usato internet. Ma la sua arma più efficace non era il codice: era la capacità di convincere una persona al telefono a fargli quello che voleva. La sua notorietà contribuì a portare il [social engineering](/articoli/social-engineering/) al centro della discussione sulla sicurezza informatica, mostrando quanto il fattore umano potesse essere sfruttato anche quando i sistemi tecnici erano ben protetti.
+Kevin David Mitnick nacque il 6 agosto 1963 a Van Nuys, un quartiere di Los Angeles. Negli anni Novanta i giornali americani lo presentavano come l'hacker più ricercato del Paese. Dopo il carcere diventò consulente: le aziende lo pagavano per provare a entrare nei loro sistemi.
 
-> **In breve:** Kevin Mitnick (1963-2023) fu uno degli hacker più noti degli Stati Uniti negli anni '90, arrestato nel 1995 dopo una fuga di quasi tre anni. Dopo il carcere diventò uno dei consulenti di sicurezza informatica più richiesti al mondo, specializzato proprio nel social engineering che lo aveva reso famoso.
+Si faceva chiamare **Condor**, dal film «I tre giorni del Condor». La sua arma principale era il telefono: si fingeva un collega o un tecnico e chiedeva quello che gli serviva. Questa tecnica si chiama [social engineering](/articoli/social/): inganni una persona invece di rompere un computer.
 
-## Cosa Fece Kevin Mitnick
+### La sua storia in breve
 
-In sintesi, prima di arrivare ai dettagli: Mitnick praticò phone phreaking da adolescente, violò le reti di compagnie telefoniche e in seguito i sistemi di grandi aziende tecnologiche (DEC, Motorola, Nokia, Sun Microsystems) copiandone il codice sorgente, usò identità false per restare latitante quasi tre anni, e si affidò soprattutto al social engineering — manipolare le persone, non solo i sistemi — come tecnica distintiva. Dopo il carcere mise le stesse competenze al servizio della sicurezza aziendale, come consulente e formatore.
+| Anno | Che cosa succede |
+| --- | --- |
+| 1963 | Nasce a Los Angeles |
+| 1979 | A 16 anni entra in un computer di DEC, una grande azienda informatica |
+| 1988 | Condanna a un anno di carcere per quell'intrusione |
+| 1992 | Scappa per evitare un nuovo arresto |
+| 1994 | Viene violato il computer dell'esperto Tsutomu Shimomura |
+| 1995 | L'FBI lo arresta a Raleigh, il 15 febbraio |
+| 1999 | Si dichiara colpevole con un accordo |
+| 2000 | Esce dal carcere il 21 gennaio |
+| 2002 | Esce «L'arte dell'inganno» |
+| 2023 | Muore il 16 luglio, a 59 anni |
 
-## Cronologia
+## Che cosa ha fatto Kevin Mitnick
 
-| Anno | Evento                                                                              |
-| ---- | ----------------------------------------------------------------------------------- |
-| 1963 | Nasce a Van Nuys, California                                                        |
-| 1980 | Primo arresto, a 17 anni                                                            |
-| 1988 | Condanna a un anno per l'intrusione nei sistemi DEC                                 |
-| 1992 | Diventa latitante dopo la scoperta dell'accesso alla segreteria di Pacific Bell     |
-| 1994 | Viola i sistemi di Tsutomu Shimomura, innescando la caccia che porterà alla cattura |
-| 1995 | Arrestato il 15 febbraio a Raleigh, North Carolina                                  |
-| 2000 | Rilasciato dal carcere dopo quasi cinque anni di custodia                           |
-| 2011 | Diventa Chief Hacking Officer di KnowBe4                                            |
-| 2023 | Muore il 16 luglio, a 59 anni                                                       |
+Il primo trucco non riguardava i computer. A 12 anni chiese a un autista di autobus dove comprare la macchinetta che bucava i biglietti. Poi recuperò biglietti nuovi da un cassonetto e girò Los Angeles gratis.
 
-## Gli Inizi: da Phone Phreak a "Condor"
+Da adolescente passò ai telefoni. Nel 1979 un amico gli diede il numero di **Ark**, un computer di DEC. Mitnick entrò e copiò del software. La condanna arrivò nel 1988: un anno di carcere e tre di libertà vigilata.
 
-Kevin David Mitnick nacque il 6 agosto 1963 a Van Nuys, in California. Da adolescente si avvicinò al **phone phreaking** — la pratica di manipolare le reti telefoniche per ottenere chiamate gratuite o accedere a sistemi riservati — insieme a un giro di appassionati che si ritrovava più per la sfida intellettuale che per un reale interesse economico. Fu arrestato per la prima volta nel 1980, a soli diciassette anni, per essere entrato nei sistemi della rete telefonica. Il soprannome che lo avrebbe accompagnato per anni, "Condor", venne ispirato da un film — *I tre giorni del Condor* — che Mitnick amava.
+Verso la fine della libertà vigilata entrò nella segreteria telefonica di Pacific Bell, la compagnia dei telefoni. Scattò un ordine di arresto e lui sparì per circa due anni e mezzo, con documenti falsi e cellulari clonati. In quel periodo copiò software da aziende di telefonia e informatica.
 
-Negli anni successivi il suo raggio d'azione si allargò ben oltre le compagnie telefoniche: DEC (Digital Equipment Corporation), dove copiò il codice sorgente del sistema operativo VMS, gli valse la prima vera condanna, un anno di carcere nel 1988. Da lì in poi Mitnick violò i sistemi di decine di grandi aziende tecnologiche — Motorola, Nokia, Sun Microsystems, tra le altre — quasi sempre senza un movente economico: cercava l'accesso, il codice sorgente, la prova di poterci riuscire, non un guadagno diretto.
+Che cosa ci guadagnò? Non risulta che abbia venduto quello che copiava. Lui ha sempre detto di averlo fatto per curiosità e per la sfida. Le aziende parlarono comunque di danni molto alti e i suoi sostenitori contestarono quelle cifre.
 
-## La Fuga e l'Errore Fatale
+## Come faceva: il social engineering al telefono
 
-Mentre era ancora in libertà vigilata dopo la condanna del 1988, le autorità scoprirono che Mitnick era entrato nella segreteria telefonica di Pacific Bell — usata, tra l'altro, per ascoltare le comunicazioni degli investigatori che lo tenevano sotto controllo. Invece di rischiare un nuovo arresto, Mitnick sparì. Per quasi tre anni visse sotto falsa identità, spostandosi tra diverse città americane, sempre un passo avanti alle autorità.
+Il metodo era quasi sempre lo stesso. Prima raccoglieva piccoli dettagli veri, come il nome di un ufficio o una sigla interna. Poi li usava per sembrare uno di loro.
 
-L'errore che gli fu fatale arrivò nel giorno di Natale del 1994: Mitnick violò i sistemi del ricercatore di sicurezza **Tsutomu Shimomura**, uno dei pochi esperti al mondo con le competenze e la determinazione per dargli davvero la caccia. Shimomura prese la cosa sul personale, e mise a disposizione dell'FBI la propria competenza tecnica per tracciare Mitnick attraverso la rete cellulare — analizzando i segnali delle celle telefoniche fino a restringere il cerchio a un singolo appartamento.
+![Un dettaglio vero apre la porta al successivo](data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYwIDM5MyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZGF0YS1zcGVjPSJbJnF1b3Q7c2VxdWVuY2UmcXVvdDssIFsmcXVvdDtBdHRhY2NhbnRlIHwgQ2VudHJhbGlubyB8IFRlY25pY28mcXVvdDssICZxdW90OzEgJmd0OyAyIHwgQ2hpIHNpIG9jY3VwYSBkZWkgc2VydmVyPyZxdW90OywgJnF1b3Q7MiAmZ3Q7IDEgfCBOb21lIGUgaW50ZXJubyBkZWwgdGVjbmljbyZxdW90OywgJnF1b3Q7MSAmZ3Q7IDMgfCBTb25vIHVuIGNvbGxlZ2EsIGhvIHVuIHByb2JsZW1hIHVyZ2VudGUmcXVvdDssICZxdW90OzMgJmd0OyAxIHwgQ29uY2VkZSB1biBhY2Nlc3NvJnF1b3Q7XV0iPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3ciIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDwvbWFya2VyPgogICAgPG1hcmtlciBpZD0iYXJyb3dSZWQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmZjAxMDMiLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjM5MyIgZmlsbD0iIzZiMDAwMSIvPgogIDxsaW5lIHgxPSIxMDEuMzMzIiB5MT0iNzUiIHgyPSIxMDEuMzMzIiB5Mj0iMzgxIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNiw0Ii8+CiAgPGxpbmUgeDE9IjI4MCIgeTE9Ijc1IiB4Mj0iMjgwIiB5Mj0iMzgxIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNiw0Ii8+CiAgPGxpbmUgeDE9IjQ1OC42NjciIHkxPSI3NSIgeDI9IjQ1OC42NjciIHkyPSIzODEiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiLz4KICA8cmVjdCB4PSI0OC42NjE3IiB5PSI4OSIgd2lkdGg9IjI4NC4wMSIgaGVpZ2h0PSIzNSIgcng9IjYiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSIxOTAuNjY3IiB5PSIxMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPjEuIENoaSBzaSBvY2N1cGEgZGVpIHNlcnZlcj88L3RleHQ+CiAgPGxpbmUgeDE9IjEwMS4zMzMiIHkxPSIxMzgiIHgyPSIyNzYiIHkyPSIxMzgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjQ1LjM4NzUiIHk9IjE2MiIgd2lkdGg9IjI5MC41NTgiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMTkwLjY2NyIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj4yLiBOb21lIGUgaW50ZXJubyBkZWwgdGVjbmljbzwvdGV4dD4KICA8bGluZSB4MT0iMjgwIiB5MT0iMjExIiB4Mj0iMTA1LjMzMyIgeTI9IjIxMSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHJlY3QgeD0iNjkuNjIyIiB5PSIyMzUiIHdpZHRoPSI0MjAuNzU2IiBoZWlnaHQ9IjM1IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjI4MCIgeT0iMjU3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj4zLiBTb25vIHVuIGNvbGxlZ2EsIGhvIHVuIHByb2JsZW1hIHVyZ2VudGU8L3RleHQ+CiAgPGxpbmUgeDE9IjEwMS4zMzMiIHkxPSIyODQiIHgyPSI0NTQuNjY3IiB5Mj0iMjg0IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIxNjMuMjI2IiB5PSIzMDgiIHdpZHRoPSIyMzMuNTQ5IiBoZWlnaHQ9IjM1IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjI4MCIgeT0iMzMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj40LiBDb25jZWRlIHVuIGFjY2Vzc288L3RleHQ+CiAgPGxpbmUgeDE9IjQ1OC42NjciIHkxPSIzNTciIHgyPSIxMDUuMzMzIiB5Mj0iMzU3IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIyMCIgeT0iMjQiIHdpZHRoPSIxNjIuNjY3IiBoZWlnaHQ9IjUxIiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxMDEuMzMzIiB5PSI1Ni41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5BdHRhY2NhbnRlPC90ZXh0PgogIDxyZWN0IHg9IjE5OC42NjciIHk9IjI0IiB3aWR0aD0iMTYyLjY2NyIgaGVpZ2h0PSI1MSIgcng9IjgiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iMjgwIiB5PSI1Ni41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5DZW50cmFsaW5vPC90ZXh0PgogIDxyZWN0IHg9IjM3Ny4zMzMiIHk9IjI0IiB3aWR0aD0iMTYyLjY2NyIgaGVpZ2h0PSI1MSIgcng9IjgiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDU4LjY2NyIgeT0iNTYuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+VGVjbmljbzwvdGV4dD4KPC9zdmc+Cg==)
 
-## L'Arresto e il Processo
+Oggi lo stesso schema arriva in altre forme. Queste sono le più comuni, con la contromisura che funziona:
 
-Mitnick fu arrestato il 15 febbraio 1995 a Raleigh, nella Carolina del Nord. Il processo che seguì fu controverso quanto la sua fuga: i pubblici ministeri convinsero un giudice che Mitnick rappresentasse un rischio tale da giustificare otto mesi di isolamento in attesa di giudizio, sostenendo — secondo quanto lo stesso Mitnick avrebbe raccontato pubblicamente in seguito — che fosse in grado di scatenare un attacco nucleare semplicemente fischiando in un telefono pubblico collegato ai sistemi militari. Un'affermazione priva di fondamento tecnico, ma efficace nel dipingere Mitnick come una minaccia quasi mitologica agli occhi dell'opinione pubblica dell'epoca. Il caso si trascinò per anni prima che Mitnick patteggiasse la colpevolezza, con una condanna finale a 46 mesi di carcere; contando anche la lunga detenzione preventiva, restò in custodia complessivamente quasi cinque anni, fino al rilascio nel gennaio 2000, con severe restrizioni sull'uso di computer e telefoni per i tre anni successivi.
+| Ieri come oggi | Come riconoscerlo | Difesa |
+| --- | --- | --- |
+| Finto collega al telefono (vishing) | Ha fretta e conosce qualche nome vero | Chiudi e richiama tu il numero ufficiale |
+| Finto tecnico informatico | Ti chiede un codice o di installare un programma | Nessun tecnico vero ha bisogno del tuo codice |
+| Email del capo o della banca ([phishing](/articoli/phishing/)) | Link, urgenza, richiesta insolita | Conferma con un altro canale |
+| Documenti buttati | Elenchi e fogli interni nel cestino | Distruggi quello che contiene nomi, sigle e numeri |
 
-## Dopo il Carcere: da Ricercato a Consulente
+Per un'azienda la regola più utile è semplice: **chi chiede un accesso va richiamato su un numero che l'azienda conosce già**. Vale anche se sembra arrabbiato, anche se è un capo. Lo consiglia anche la [CISA](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks), l'agenzia americana per la sicurezza informatica: il numero che vedi sullo schermo può essere falso.
 
-Una volta scontata la pena, Mitnick fece quello che pochissimi ex hacker di quel calibro erano riusciti a fare fino ad allora: trasformò la propria notorietà in una carriera legittima. Fondò **Mitnick Security Consulting**, un'azienda di penetration testing e formazione alla sicurezza, e divenne in seguito Chief Hacking Officer di **KnowBe4**, piattaforma specializzata proprio nella formazione anti-phishing e anti-social engineering — lo stesso terreno su cui aveva costruito la propria fama da ricercato. Tenne conferenze in tutto il mondo, spesso dimostrando dal vivo quanto fosse facile manipolare una persona per ottenere informazioni che nessun firewall avrebbe mai potuto proteggere. Morì il 16 luglio 2023, a 59 anni, per complicazioni legate a un [tumore al pancreas](https://www.washingtonpost.com/obituaries/2023/07/20/kevin-mitnick-hacker-dies/) diagnosticato circa un anno prima.
+## Come fu catturato: Shimomura e l'FBI
 
-## I Libri di Kevin Mitnick
+Nel Natale del 1994 qualcuno entrò nei computer di **Tsutomu Shimomura**, un esperto di sicurezza. L'attacco usava l'**IP spoofing**: il computer dell'attaccante si presentava con l'indirizzo di una macchina di cui la vittima si fidava.
 
-Dopo il carcere, Mitnick scrisse diversi libri diventati riferimenti nel loro campo. *L'arte dell'inganno* (The Art of Deception, 2002) è il più noto: un manuale sul social engineering costruito attorno a scenari realistici di manipolazione, diventato lettura quasi obbligata per chi si occupa di sicurezza aziendale. Seguirono *The Art of Intrusion* (2005), una raccolta di casi reali di intrusioni raccontati dagli stessi autori degli attacchi, e *Ghost in the Wires* (2011), la sua autobiografia — il racconto in prima persona della fuga e della caccia che lo resero famoso, e probabilmente il punto di partenza migliore per chi vuole la sua versione dei fatti invece di quella raccontata dai media dell'epoca.
+Shimomura aiutò l'FBI a seguire le tracce. Il segnale del cellulare usato da Mitnick portò a un appartamento di **Raleigh**, in North Carolina, dove fu arrestato il 15 febbraio 1995.
 
-## Kevin Mitnick al Cinema: Mito contro Realtà
+I dettagli sono discussi ancora oggi. Shimomura raccontò la caccia nel libro «Takedown», scritto con il giornalista John Markoff. Mitnick e un altro giornalista, Jonathan Littman, hanno contestato diverse parti di quella versione.
 
-La fama di Mitnick superò il mondo della sicurezza informatica ben prima che lui stesso raccontasse la propria storia. Il film *WarGames* (1983) — un adolescente che entra per errore nei sistemi NORAD e rischia di scatenare una guerra nucleare — nacque proprio dalla leggenda, mai confermata e sempre smentita da Mitnick, secondo cui avrebbe violato i sistemi del NORAD da ragazzo. Più direttamente legato a lui è *Takedown* (2000, distribuito anche come *Track Down*), basato sul libro scritto da Shimomura e dal giornalista John Markoff sulla sua cattura: il film arrivò a mostrare Mitnick violare NORAD e NSA, episodi mai accaduti, e fu duramente criticato — dallo stesso Mitnick e da buona parte della comunità hacker — per aver drammatizzato ed esagerato i fatti reali. La community rispose nel 2001 con *Freedom Downtime*, un documentario indipendente pensato esplicitamente per smontare le invenzioni di *Takedown* e raccontare una versione più fedele della vicenda.
+## Processo e carcere: quanti anni ha scontato
 
-## Perché la Sua Storia Conta Ancora Oggi
+Mitnick restò dentro **circa cinque anni**, buona parte dei quali prima della sentenza. Nel 1999 patteggiò sette capi d'accusa fra frode e intercettazione. La pena fu di 46 mesi, più altri 22 per aver violato la libertà vigilata.
 
-Il punto più importante della parabola di Mitnick non è la fuga o l'arresto: è che il suo metodo — manipolare le persone invece delle macchine — è ancora oggi il vettore d'attacco più usato al mondo. Ogni [phishing](/articoli/phishing/) riuscito, ogni chiamata di un finto supporto tecnico, ogni email che sfrutta l'urgenza o l'autorità percepita per ottenere una password, è un discendente diretto delle tecniche che Mitnick usava già negli anni '80, quando i firewall come li conosciamo oggi non esistevano nemmeno. La lezione che lasciò, tanto ai criminali quanto ai difensori, è che il sistema più vulnerabile di qualsiasi rete resta la persona che ci lavora dietro — una lezione diversa da quella di [Gary McKinnon](/articoli/gary-mckinnon/) e [Jonathan James](/articoli/jonathan-james/), che sfruttarono debolezze puramente tecniche, o di un collettivo come [Anonymous](/articoli/anonymous/), dove non esiste nemmeno una singola persona da manipolare o incastrare.
+Passò otto mesi in isolamento. Raccontava che un giudice si era lasciato convincere di una cosa assurda: che potesse **scatenare una guerra nucleare fischiando in un telefono**.
 
-## FAQ
+Uscì il 21 gennaio 2000. Per altri tre anni ebbe regole molto strette: all'inizio poteva usare soltanto un telefono fisso, niente computer né internet. Per sette anni non poté guadagnare da film o libri sui suoi reati.
 
-**Chi era Kevin Mitnick?** Un hacker americano diventato l'uomo più ricercato degli Stati Uniti negli anni '90, arrestato nel 1995 dopo quasi tre anni di fuga, poi diventato uno dei più noti consulenti di sicurezza informatica al mondo.
+## Dopo il carcere: da ricercato a consulente
 
-**Cosa hackerava Kevin Mitnick?** Sistemi telefonici, aziende tecnologiche come DEC, Motorola, Nokia e Sun Microsystems, quasi sempre per ottenere accesso e codice sorgente piuttosto che per un guadagno economico diretto.
+Con **Mitnick Security Consulting** fece per mestiere quello che prima faceva di nascosto, ma con il permesso scritto dei clienti. Diventò anche comproprietario e Chief Hacking Officer di **KnowBe4**, azienda che insegna ai dipendenti a riconoscere le truffe via email.
 
-**Come fu catturato Kevin Mitnick?** Dopo aver violato i sistemi del ricercatore Tsutomu Shimomura nel dicembre 1994, fu rintracciato tramite analisi dei segnali della rete cellulare e arrestato dall'FBI il 15 febbraio 1995 a Raleigh, in North Carolina.
+Era famoso anche il suo **biglietto da visita**: una lastrina di metallo con piccoli grimaldelli da staccare. Lo regalava agli eventi ed è diventato un oggetto da collezione.
 
-**Quanto tempo passò in carcere Kevin Mitnick?** Fu condannato a 46 mesi dopo aver patteggiato, ma contando anche la lunga detenzione preventiva (inclusi otto mesi in isolamento) restò in custodia quasi cinque anni complessivamente, fino al rilascio nel 2000.
+### Com'è morto Kevin Mitnick
 
-**Cosa ha fatto Kevin Mitnick dopo il carcere?** Fondò una società di sicurezza informatica, Mitnick Security Consulting, divenne Chief Hacking Officer di KnowBe4, scrisse diversi libri sul social engineering e tenne conferenze in tutto il mondo fino alla sua morte nel 2023.
+Morì il **16 luglio 2023 per un tumore al pancreas**, a 59 anni. Lasciò la moglie Kimberley, sposata nel 2022, che aspettava il loro primo figlio.
 
-**Quando è nato Kevin Mitnick?** Il 6 agosto 1963, a Van Nuys, in California.
+## I libri di Kevin Mitnick
 
-**Quando è morto Kevin Mitnick?** Il 16 luglio 2023, a 59 anni.
+| Libro | Titolo originale e anno | Per chi è |
+| --- | --- | --- |
+| L'arte dell'inganno | The Art of Deception, 2002 | Vuoi capire come si manipola una persona. Parti da qui |
+| L'arte dell'intrusione | The Art of Intrusion, 2005 | Ti piacciono le storie di intrusioni raccontate da chi le ha fatte |
+| Il fantasma nella rete | Ghost in the Wires, 2011 | Vuoi la sua vita, raccontata da lui |
+| L'arte dell'invisibilità | The Art of Invisibility, 2017 | Vuoi proteggere la tua privacy |
 
-**Come è morto Kevin Mitnick?** Per complicazioni legate a un tumore al pancreas, diagnosticato circa un anno prima della morte. Era seguito presso l'University of Pittsburgh Medical Center.
+Girano molti PDF gratuiti: sono copie non autorizzate e a volte contengono malware. In biblioteca li trovi spesso, anche in prestito digitale.
 
-**Kevin Mitnick è ancora vivo?** No, è morto il 16 luglio 2023 per complicazioni legate a un tumore al pancreas diagnosticato circa un anno prima.
+## Film e documentari su Kevin Mitnick
 
-**Perché Kevin Mitnick era così famoso?** Perché fu il primo hacker a diventare una figura pubblica riconosciuta ben oltre il mondo tecnico — complice una fuga di quasi tre anni dall'FBI e una copertura mediatica che lo trasformò in una minaccia quasi mitologica, alimentata anche da film come *Takedown* che esageravano le sue reali capacità.
+| Titolo | Anno | Quanto è fedele |
+| --- | --- | --- |
+| Takedown, negli Stati Uniti Track Down | 2000 | Poco: Mitnick lo definì molto impreciso. Lo interpreta Skeet Ulrich |
+| Freedom Downtime | 2001 | Documentario dalla parte di Mitnick, nato per rispondere al film |
+| Lo and Behold | 2016 | Documentario di Werner Herzog sulla rete, con un'intervista a Mitnick |
+
+Spesso si dice che anche **WarGames**, del 1983, sia ispirato a lui. Mitnick ha sempre smentito di essere entrato nei computer della difesa americana, come fa il ragazzo del film.
+
+## Era davvero l'hacker più forte del mondo?
+
+Probabilmente no, e lui stesso puntava su altro. Era bravissimo a convincere le persone e aveva buone basi tecniche, ma una classifica seria non esiste: trovi le altre storie fra gli [hacker più famosi](/articoli/hacker-piu-famosi-storia/). La fama venne dalla fuga, dai giornali e dal film.
+
+Altri casi celebri sono molto diversi: [Jonathan James](/articoli/jonathan-james/) entrò nei sistemi della NASA da ragazzino, [Gary McKinnon](/articoli/gary-mckinnon/) cercava prove sugli UFO, mentre [Anonymous](/articoli/anonymous/) è un nome usato da molte persone.
+
+## Domande frequenti
+
+**Kevin Mitnick è ancora vivo?** No, è morto il 16 luglio 2023.
+
+**Che cosa rubò Kevin Mitnick?** Soprattutto copie di software e codice sorgente, oltre a credenziali per entrare nei sistemi. Non risulta che abbia rivenduto i dati.
+
+**Qual era il patrimonio di Kevin Mitnick?** Non si sa. Le cifre che trovi online non hanno una fonte affidabile, e lo stesso vale per altezza e quoziente intellettivo.
+
+**Mitnick era un hacker etico?** Lo è diventato. Prima del 2000 entrava senza permesso, dopo solo su incarico dei clienti.
+
+## Fonti
+
+- [CISA: come evitare il social engineering](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks)

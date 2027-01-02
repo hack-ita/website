@@ -284,4 +284,4 @@ Sì: CVE-2019-15107/15231 (backdoor pre-auth) e il modulo Metasploit `auxiliary/
 
 Riferimento: Webmin Security page, CVE-2019-15107, CVE-2024-12828 (ZDI-24-1725), Rapid7, HackTricks. Uso esclusivo in ambienti autorizzati.
 
-> Webmin sulla tua rete? Verificane la versione prima che lo faccia qualcun altro: [penetration test HackIta](/servizi). Per imparare l'exploitation Linux dal vivo: [formazione pratica 1:1](/formazione).
+> Webmin sulla tua rete? Verificane la versione prima che lo faccia qualcun altro: [penetration test HackIta](/servizi/penetration-testing/). Per imparare l'exploitation Linux dal vivo: [formazione pratica 1:1](/servizi/formazione/).

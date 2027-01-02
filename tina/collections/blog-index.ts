@@ -28,6 +28,24 @@ const BlogIndex: Collection = {
     },
     {
       type: "string",
+      name: "seo_title",
+      label: "Title for Google (50-60 characters, with | HackITA)",
+    },
+    {
+      type: "string",
+      name: "hero_title",
+      label: "Visible title (H1)",
+    },
+    {
+      type: "string",
+      name: "chiusura",
+      label: "Last line of the page",
+      ui: {
+        component: "textarea",
+      },
+    },
+    {
+      type: "string",
       name: "description",
       label: "Page Description",
       ui: {
@@ -38,6 +56,12 @@ const BlogIndex: Collection = {
       type: "image",
       name: "image",
       label: "Featured Image",
+    },
+    {
+      type: "rich-text",
+      name: "body",
+      label: "Text",
+      isBody: true,
     },
   ],
 };

@@ -45,3 +45,21 @@ test("nothing recent means no IndexNow request", async (t) => {
   assert.equal(await res.text(), "nothing to submit");
   assert.equal(calls.length, 1);
 });
+
+test("with several languages the sitemap index is followed to the sitemap of each language", async (t) => {
+  const today = new Date().toISOString();
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    calls.push({ url: String(url), init });
+    const lang = String(url).match(/hackita\.it\/(it|en)\/sitemap\.xml$/)?.[1];
+    if (lang) return new Response(`<urlset><url><loc>https://hackita.it/${lang}/a/</loc><lastmod>${today}</lastmod></url></urlset>`);
+    if (String(url).endsWith("/sitemap.xml")) {
+      return new Response(`<sitemapindex><sitemap><loc>https://hackita.it/it/sitemap.xml</loc></sitemap>
+        <sitemap><loc>https://hackita.it/en/sitemap.xml</loc></sitemap></sitemapindex>`);
+    }
+    return new Response("", { status: 202 });
+  });
+  const res = await handler(event({ context: "production", ssl_url: "https://hackita.it" }));
+  assert.equal(await res.text(), "submitted");
+  assert.deepEqual(JSON.parse(calls.at(-1).init.body).urlList.sort(), ["https://hackita.it/en/a/", "https://hackita.it/it/a/"]);
+});

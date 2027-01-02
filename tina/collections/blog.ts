@@ -109,6 +109,7 @@ const Blog: Collection = {
         { label: "Linux", value: "linux" },
         { label: "Networking", value: "networking" },
         { label: "Tools", value: "tools" },
+        { label: "Truffe e Phishing", value: "truffe-phishing" },
         { label: "Web Hacking", value: "web-hacking" },
         { label: "Windows", value: "windows" },
         { label: "Walkthroughs", value: "walkthroughs" },

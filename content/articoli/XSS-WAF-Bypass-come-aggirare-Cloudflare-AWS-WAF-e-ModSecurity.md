@@ -359,7 +359,7 @@ Un bypass WAF senza XSS applicativo confermato è un finding minore. Un bypass W
 
 ###### ***Disclaimer: Usa queste tecniche solo su sistemi con autorizzazione esplicita scritta. Attività non autorizzate su sistemi altrui costituiscono reato penale (art. 615-ter c.p.).***
 
-Vuoi migliorare davvero le tue competenze offensive con un percorso **1:1**? Vai su [HackIta Formazione](/servizi).\
-Se invece vuoi testare la sicurezza della tua azienda con un assessment professionale, trovi tutto su [HackIta Servizi](/servizi).\
-Se questo contenuto ti è stato utile e vuoi supportare il progetto, puoi farlo su [HackIta Supporto](/supporto).\
+Vuoi migliorare davvero le tue competenze offensive con un percorso **1:1**? Vai su [HackIta Formazione](/servizi/formazione/).\
+Se invece vuoi testare la sicurezza della tua azienda con un assessment professionale, trovi tutto su [HackIta Servizi](/servizi/penetration-testing/).\
+Se questo contenuto ti è stato utile e vuoi supportare il progetto, puoi farlo su [HackIta Supporto](/supporto/).\
 Per un approfondimento esterno utile anche lato difesa, vedi [OWASP ModSecurity Core Rule Set](https://coreruleset.org/).

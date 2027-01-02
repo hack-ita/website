@@ -19,24 +19,24 @@
   <div class="article-grid lg:p-5 grid grid-cols-1 lg:grid-cols-6 gap-5 max-w-7xl mx-auto relative lg:static overflow-hidden lg:overflow-visible">
 
     <!-- Blog Post Content -->
-    <article {{ if eq .Section "articoli" }}data-pagefind-body{{ end }} class="lg:col-span-4 bg-light-bg dark:bg-accent rounded-md border border-dark/20 dark:border-light/20 border-l-4 border-l-primary p-5">
+    <article {{ if eq .Section "articoli" }}data-pagefind-body{{ end }} class="{{ if .IsTranslated }}in-piu-lingue {{ end }}lg:col-span-4 bg-light-bg dark:bg-accent rounded-md border border-dark/20 dark:border-light/20 border-l-4 border-l-primary p-5">
       {{ partial "components/breadcrumb.html" . }}
       
       <header data-pagefind-ignore class="flex flex-col gap-5 items-start mt-5">
         <!-- Categories -->
         <div class="flex flex-wrap gap-2">
           {{ range .Params.categories }}
-          <span class="px-3 py-1 text-primary border border-primary rounded-full uppercase">{{ . }}</span>
+          <span class="px-3 py-1 text-primary border border-primary rounded-full uppercase">{{ partial "shared/etichetta.html" (dict "vista" true "gruppo" "cat" "nome" .) }}</span>
           {{ end }}
         </div>
 
         <!-- Title -->
-        <h1 class="text-primary" data-pagefind-weight="10">{{ .Params.h1 | default .Title }}</h1>
+        <h1 class="text-primary" data-pagefind-weight="10">{{ .Params.h1 | default .Params.hero_title | default .Title }}</h1>
 
         <!-- Image -->
         {{ if .Params.image }}
         {{- $src := .Params.image -}}
-        {{- $alt := .Title | plainify -}}
+        {{- $alt := .Params.image_alt | default .Title | plainify -}}
         {{- $title := .Title | plainify -}}
 
         {{- if not (strings.HasSuffix $src ".svg") -}}
@@ -45,7 +45,7 @@
           class="glightbox"
           data-gallery="content"
           {{ with $alt }}data-title="{{ . }}"{{ end }}
-          data-description="<a href='{{ $src }}' download class='underline underline-offset-4 hover:text-primary transition-colors'>Download Image</a>"
+          data-description="<a href='{{ $src }}' download class='underline underline-offset-4 hover:text-primary transition-colors'>{{ T "scarica_immagine" }}</a>"
         >
           {{- /* the cover is the largest image of the first screen: loaded at once (LCP), with its size (no layout shift) */ -}}
           {{- $file := path.Join "static" $src -}}
@@ -72,14 +72,14 @@
         <!-- Meta Information -->
         <ul data-pagefind-ignore="" class="flex flex-wrap gap-5 items-stretch pb-5">
           {{ with .PublishDate }}
-          <li class="py-1 px-3 text-dark dark:text-light border border-dark dark:border-light rounded-full text-sm uppercase">Pubblicato il {{ . | time.Format "2006-01-02"}}</li>
+          <li class="py-1 px-3 text-dark dark:text-light border border-dark dark:border-light rounded-full text-sm uppercase">{{ T "pubblicato_il" }} {{ . | time.Format (T "data_articolo") }}</li>
           {{ end }}
           {{ $readingSpeed := .Site.Params.reading_speed | default 250 }}
           {{ $readingTime := div (float .WordCount) $readingSpeed }}
           {{ $readingTime = math.Ceil $readingTime }}
-          <li class="py-1 px-3 text-dark dark:text-light border border-dark dark:border-light rounded-full text-sm uppercase">Tempo di lettura: {{ $readingTime }} min</li>
+          <li class="py-1 px-3 text-dark dark:text-light border border-dark dark:border-light rounded-full text-sm uppercase">{{ T "tempo_di_lettura" (dict "n" $readingTime) }}</li>
           {{ with .Params.author }}
-          <li class="py-1 px-3 text-dark dark:text-light border border-dark dark:border-light rounded-full text-sm uppercase">Autore: {{ . }}</li>
+          <li class="py-1 px-3 text-dark dark:text-light border border-dark dark:border-light rounded-full text-sm uppercase">{{ T "autore" }}: {{ . }}</li>
           {{ end }}
         </ul>
       </header>
@@ -89,8 +89,8 @@
         {{ .Content }}
       </div>
 
-      <!-- Tags -->
-      {{ if .Params.tags }}
+      <!-- Tags (written in Italian: not shown on the translations) -->
+      {{ if and .Params.tags (eq site.Language.Lang "it") }}
       <footer data-pagefind-ignore class="pt-5 border-t border-dark/20 dark:border-light/20 flex gap-5 items-stretch w-full">
         {{ range .Params.tags }}
         <span class="px-3 py-1 rounded-full text-dark dark:text-light text-sm border border-dark dark:border-light">#{{ . }}</span>
@@ -115,7 +115,7 @@
       <div
         class="bg-light-bg dark:bg-accent rounded-md border border-dark/20 dark:border-light/20 border-l-4 border-l-primary shadow-xl p-5 text-dark dark:text-light max-h-[85vh] lg:max-h-[80vh] flex flex-col gap-4 pt-10 lg:pt-5"
         aria-label="Table of Contents">
-        <h2 class="text-primary hero-heading shrink-0">Indice</h2>
+        <h2 class="text-primary hero-heading shrink-0">{{ T "indice" }}</h2>
         <div class="overflow-y-auto min-h-0 shrink grow">
           {{ .TableOfContents }}
         </div>
@@ -160,9 +160,9 @@
   </div>
 </div>
 {{/*  related articles  */}}
-{{ $related := (where (site.RegularPages.Related .) "Params.image" "!=" nil) | first 7 }}
+{{ $related := partial "shared/correlati.html" . }}
 {{ with $related }}
-{{ partial "shared/article-carousel.html" (dict "articles" . "heading" "Articoli correlati" "imageHeight" "h-60") }}
+{{ partial "shared/article-carousel.html" (dict "articles" . "heading" (T "articoli_correlati") "imageHeight" "h-60") }}
 {{ end }}
 {{/*  /related articles  */}}
 

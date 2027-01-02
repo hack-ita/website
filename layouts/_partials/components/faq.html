@@ -1,0 +1,33 @@
+{{- /* The questions of a page ("faqs" in its front matter: enable, title, faq with title and content). main.js opens them
+       by their ids, so one block per page. */ -}}
+{{ with .Params.faqs }}
+{{ if .enable }}
+<section class="bg-mask" aria-labelledby="faq-section-heading">
+  <div class="max-w-7xl mx-auto space-y-10 py-10 px-5">
+    {{ partial "components/heading.html" (dict "text" .title) }}
+
+    <div class="flex flex-col gap-5">
+      {{ range $i, $p := .faq }}
+      <section class="bg-primary p-3 rounded-md group" >
+        <button 
+          id="faq-toggle-{{ $i }}" 
+          aria-expanded="false" 
+          aria-controls="faq-content-{{ $i }}" 
+          class="flex justify-between items-start text-start text-light heading-sm cursor-pointer w-full gap-3">
+          {{ .title | safeHTML }}
+          <span>
+            <span class="bg-light text-dark rounded-full size-7 flex justify-center items-center text-xl">+</span>
+          </span>
+        </button>
+        <div 
+          id="faq-content-{{ $i }}" 
+          class="text-light [&_a]:underline max-h-0 opacity-0 pointer-events-none transition-[max-height] duration-300 overflow-hidden mt-2">
+          {{ .content | markdownify }}
+        </div>
+      </section>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+{{ end }}

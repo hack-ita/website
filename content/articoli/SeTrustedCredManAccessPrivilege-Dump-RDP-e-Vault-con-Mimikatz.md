@@ -309,4 +309,4 @@ Per il vault dell'utente corrente: no. Per vault di altri utenti sulla stessa ma
 
 **Riferimenti:** [SharpDPAPI](https://github.com/GhostPack/SharpDPAPI) · [Mimikatz](https://github.com/gentilkiwi/mimikatz) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/access-credential-manager-as-a-trusted-caller)
 
-Per supporto su engagement con analisi DPAPI e Credential Manager: [hackita.it/supporto](/supporto)
+Per supporto su engagement con analisi DPAPI e Credential Manager: [hackita.it/supporto](/supporto/)

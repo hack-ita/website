@@ -729,65 +729,72 @@ pre.has-inline-copy {
 @keyframes flicker { 0%,100% { opacity: 1; } 50% { opacity: 0.8; } }
 
 /* ===========================
-   Language switcher (custom dropdown with flags) — header
+   Language selector in the header (shared/lingue.html): black and red, every target at least 44 px high
 =========================== */
-.lang-switcher { position: relative; font: inherit; }
-.lang-switcher summary {
+.lingue { position: relative; }
+.lingue__bottone {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.375rem;
+  background: #000;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   list-style: none;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: 0.375rem;
-  border: 1px solid rgba(0, 0, 0, 0.2);
-  background: #ffffff;
-  color: #000000;
   user-select: none;
+  transition: background-color 0.2s, box-shadow 0.2s;
 }
-.lang-switcher summary::-webkit-details-marker { display: none; }
-.lang-switcher summary:hover { border-color: var(--color-primary); }
-.dark .lang-switcher summary { border-color: rgba(255, 255, 255, 0.2); background: #000000; color: #ffffff; }
-.lang-flag { display: inline-flex; line-height: 0; }
-.lang-flag svg { display: block; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2); }
-.dark .lang-flag svg { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2); }
-.lang-caret { transition: transform 0.2s ease; opacity: 0.8; }
-.lang-switcher[open] .lang-caret { transform: rotate(180deg); }
-.lang-menu {
+.lingue__bottone::-webkit-details-marker { display: none; }
+.lingue__bottone svg { flex: none; color: var(--color-primary); }
+.lingue__bottone:hover,
+.lingue[open] .lingue__bottone { box-shadow: 0 0 14px color-mix(in oklab, var(--color-primary) 45%, transparent); }
+.lingue__bottone:focus-visible,
+.lingue a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.lingue__elenco {
   position: absolute;
   right: 0;
-  top: calc(100% + 0.35rem);
+  top: calc(100% + 0.5rem);
   z-index: 60;
-  min-width: 100%;
-  list-style: none;
-  margin: 0;
-  padding: 0.25rem;
+  width: max-content;
+  min-width: 13rem;
+  max-width: calc(100vw - 2.5rem);
+  max-height: calc(100dvh - 9rem);
+  overflow-y: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--color-primary);
   border-radius: 0.375rem;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  background: #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  background: #000;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.6);
 }
-.dark .lang-menu { background: #111111; border-color: rgba(255, 255, 255, 0.15); }
-.lang-menu a {
+.lingue__elenco a {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-left: 3px solid transparent;
   border-radius: 0.25rem;
-  color: #000000;
-  text-decoration: none;
-  white-space: nowrap;
+  color: #fff;
 }
-.dark .lang-menu a { color: #ffffff; }
-.lang-menu a:hover { background: var(--color-primary); color: #ffffff; }
-.lang-menu a:hover .lang-flag svg { box-shadow: 0 0 0 1px rgba(255,255,255,0.6); }
-.lang-menu a.is-active { color: var(--color-primary); font-weight: 600; }
-.lang-menu a.is-active:hover { color: #ffffff; }
+.lingue__elenco a:hover { background: color-mix(in oklab, var(--color-primary) 30%, #000); }
+.lingue__elenco a[aria-current] { border-left-color: var(--color-primary); font-weight: 700; }
+.lingue__elenco p {
+  margin-top: 0.5rem;
+  padding: 0.75rem 0.75rem 0.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  color: #c9c9c9;
+  font-size: 0.8125rem;
+}
+.lingue__elenco a span { color: #c9c9c9; font-size: 0.8125rem; }
 
-/* Hide the form submit button until the captcha reveals it, via a CLASS rather
-   than inline display:none — GTranslate skips inline-hidden text (left the
-   button untranslated on the language sub-domains) but translates class-hidden
-   text. main.js reveals the button by setting display + removing this class. */
+/* Hide the form submit button until the captcha reveals it: main.js sets display and removes this class. */
 .submit-hidden { display: none; }
 
 
@@ -1046,84 +1053,6 @@ pre.has-inline-copy {
 
 
 /* ===========================
-   MATRIX THEME
-   html.dark.matrix: same dark layout, red accent swapped for terminal green.
-   Palette from the "Nero e Verde (Matrix)" editor scheme:
-   text #00FF00, panels #0A1F0A, dim lines #008010, background #000000.
-   Only colour variables change, so no extra weight for the other themes.
-=========================== */
-html.matrix {
-  --color-primary: #00c02a;
-  --color-accent: #000000;
-  --color-red-700: #008010;
-  --color-red-800: #06170d;
-}
-html.matrix body {
-  background-color: #000;
-}
-html.matrix .bg-mask {
-  --dot-color: rgba(0, 136, 0, 0.35);
-}
-html.matrix ::selection {
-  background: #00c02a;
-  color: #000;
-}
-/* dim green for outlines, bright green stays for text */
-html.matrix .border-primary {
-  border-color: #008010;
-}
-html.matrix .bg-glass {
-  background-color: rgba(10, 31, 10, 0.55);
-}
-/* article text: black page, bold words in terminal green (like the editor scheme) */
-html.matrix .prose strong,
-html.matrix .prose b,
-html.matrix article strong {
-  color: #00c02a;
-}
-html.matrix .hn-input-orbit-red:focus-within,
-html.matrix #search-wrapper .hn-input-orbit:focus-within {
-  box-shadow: 0 0 0 2px rgba(0, 136, 0, 0.6);
-}
-html.matrix .hn-btn-red {
-  color: #000;
-  background: linear-gradient(135deg, #00c02a, #00cc00, #008010);
-  box-shadow: 0 0 0 1px #008010;
-}
-/* soft phosphor glow, only on headings */
-html.matrix .hero-heading.text-primary,
-html.matrix .heading-sm.text-primary {
-  text-shadow: 0 0 6px rgba(0, 192, 42, 0.25);
-}
-/* Images (articles, home, categories, logo) keep their original red and black colours in every theme. */
-
-/* ===========================
-   THEME SWITCH
-   light: white + red, dark: black + red, matrix: black + green (glowing)
-=========================== */
-.theme-switch {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-primary) 25%, transparent);
-}
-.dark .theme-switch {
-  background: #000;
-  box-shadow: 0 0 14px color-mix(in oklab, var(--color-primary) 45%, transparent);
-}
-html.matrix .theme-switch {
-  border-color: #008010;
-  box-shadow: 0 0 8px rgba(0, 192, 42, 0.2);
-}
-.theme-switch button[aria-pressed="true"] {
-  background: var(--color-primary);
-  color: var(--color-light);
-  box-shadow: 0 0 10px color-mix(in oklab, var(--color-primary) 70%, transparent);
-}
-html.matrix .theme-switch button[aria-pressed="true"] {
-  color: #000;
-  box-shadow: none;
-}
-
-/* ===========================
    AD SLOT
 =========================== */
 .ad-slot {
@@ -1179,15 +1108,10 @@ html.matrix .theme-switch button[aria-pressed="true"] {
   background-size: 16px 16px;
   background-attachment: local;
 }
-/* phones: the header is crowded (logo, language, theme, menu) -> flag only, so the logo keeps its square shape */
-@media (max-width: 39.99rem) {
-  .lang-switcher .lang-name { display: none; }
-}
 /* header logo: soft red halo so the dark hood does not disappear on the black header */
 .dark .header-logo {
   filter: brightness(1.3) drop-shadow(0 0 4px rgba(253, 0, 1, 0.8)) drop-shadow(0 0 12px rgba(253, 0, 1, 0.4));
 }
-/* the HackITA logo stays red and black in every theme (Matrix included): it is the brand mark */
 
 
 /* ===========================
@@ -1314,62 +1238,6 @@ html.matrix .theme-switch button[aria-pressed="true"] {
   background-size: 8px 8px;
 }
 
-/* ===========================
-   MATRIX CODE BLOCKS
-   black terminal with green dots; tokens in two colours like an editor:
-   keys / keywords / names in terminal green, values and strings in white,
-   numbers in light green, comments in dark green.
-   Header bar white with a black-on-green language badge and a green-on-black
-   copy button.
-=========================== */
-html.matrix .code-window pre,
-html.matrix .highlight pre {
-  background-color: #000 !important;
-  color: #e8e8e8 !important;
-  background-image: radial-gradient(circle at 8px 8px, rgb(0 192 42 / 0.16) 0, rgb(0 192 42 / 0.16) 1px, transparent 1.5px);
-  background-size: 16px 16px;
-}
-html.matrix .code-window pre :is(span, code) {
-  color: #e8e8e8 !important;
-}
-html.matrix .code-window pre :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt, .na, .nb, .nc, .nf, .nn, .nv, .nx, .bp, .ow) {
-  color: #00c02a !important;
-}
-html.matrix .code-window pre :is(.m, .mb, .mf, .mh, .mi, .il, .mo) {
-  color: #4fe36a !important;
-}
-html.matrix .code-window pre :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss) {
-  color: #ffffff !important;
-}
-html.matrix .code-window pre :is(.c, .c1, .cm, .ch, .cs, .cp, .cpf) {
-  color: #00801a !important;
-}
-html.matrix .code-window pre ::selection {
-  background: #00c02a;
-  color: #000 !important;
-}
-html.matrix .code-window > .header-glass {
-  /* white bar, never plain: same small dots as the other white surfaces */
-  background-color: #fff;
-  background-image: radial-gradient(rgb(0 0 0 / 0.14) 1px, transparent 1.2px);
-  background-size: 8px 8px;
-  color: #000;
-}
-html.matrix .code-lang {
-  background: #00c02a;
-  color: #000;
-}
-html.matrix .code-copy {
-  background: #000;
-  color: #00c02a;
-  border-color: #000;
-}
-html.matrix .code-copy:hover,
-html.matrix .code-copy:focus-visible {
-  background: #00c02a;
-  color: #000;
-}
-
 /* Light theme: the pale grey panels (article, table of contents, ad, forms)
    become white with the HackITA dot texture, so they never look flat. */
 html:not(.dark) .bg-light-bg {
@@ -1378,8 +1246,8 @@ html:not(.dark) .bg-light-bg {
   background-size: 16px 16px;
 }
 /* light and dark themes: code area pure white with dots (Matrix has its own black terminal) */
-html:not(.matrix) .code-window pre,
-html:not(.matrix) .highlight pre {
+html.dark .code-window pre,
+html.dark .highlight pre {
   background-color: #fff !important;
 }
 html:not(.dark) .code-window > .header-glass {
@@ -1448,3 +1316,66 @@ html:not(.dark) .code-copy {
 .sponsor-step { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--color-primary); color: var(--color-primary); font: 700 13px ui-monospace, Menlo, Consolas, monospace; }
 @media (max-width: 600px) { .sponsor-term { font-size: 12.5px; } }
 @media (prefers-reduced-motion: reduce) { .sponsor-cursor { animation: none; } }
+
+/* ===========================
+   PAGES IN SEVERAL LANGUAGES
+   The Italian pages that have no translation keep every rule above as it is.
+=========================== */
+/* Headings at 50px were measured on Italian words: "CYBERBEZPIECZEŃSTWO" and "CYBERSICHERHEIT" are wider than a
+   phone. :where() keeps the weight of the plain h1, h2 rule, so .prose and .hero-heading sizes still win. */
+@media (width < 588px) {
+  :where(html:not([lang="it"])) :is(h1, h2) { font-size: clamp(28px, 8.5vw, 50px); }
+}
+html:not([lang="it"]) :is(h1, h2, h3, h4) { overflow-wrap: anywhere; }
+/* The card button holds "Weiterlesen" and "Czytaj dalej" on one line, also in the two narrow cards of a phone. */
+@media (width < 40rem) {
+  html:not([lang="it"]) .swiper-slide .bg-glass span.px-6 { padding-inline: .5rem; }
+  html:not([lang="it"]) .swiper-slide .bg-glass span.group { max-width: 100%; font-size: clamp(.65rem, 3.1vw, .8rem); white-space: nowrap; }
+}
+
+/* "Formazione", "Formation" and "Formación" are as wide as their box on a phone. */
+@media (width < 40rem) {
+  .card-spotlight .font-black { font-size: min(5.4vw, 1.875rem); }
+}
+/* "Anleitungen und Ressourcen" pushed the arrows of its row out of a phone. */
+@media (width < 40rem) {
+  .section-head h2 { white-space: normal; }
+}
+
+/* Japanese has no spaces: break between phrases, never inside a word, and give the characters some air. */
+:lang(ja) :is(h1, h2, h3, h4, .hero-heading, .heading-sm) { word-break: auto-phrase; text-wrap: balance; line-height: 1.25; }
+:lang(ja) :is(p, li) { line-break: strict; text-wrap: pretty; }
+@media (width < 40rem) {
+  html:lang(ja) .card-spotlight h3 { font-size: .75rem; }
+}
+html:lang(ja) .card-spotlight .font-black { white-space: nowrap; font-size: min(4.6vw, 1.9rem); line-height: 2rem; }
+
+/* Commands and their output in a monospaced font: the columns of an output line up only so. */
+.in-piu-lingue .prose :is(pre, pre *, code) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+}
+/* An option stays in one piece: "--show" was cut after the two dashes at the end of a line. */
+.in-piu-lingue .prose :not(pre) > code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; line-height: 1.5; }
+.in-piu-lingue .prose :not(pre) > code::before,
+.in-piu-lingue .prose :not(pre) > code::after { content: none; }
+
+/* The text of a cell wraps: on one line the last column went out of the box, also on a computer. Three columns fit a
+   phone; a command in a cell stays whole and the table slides when it has to. */
+.in-piu-lingue .prose table { width: 100%; }
+.in-piu-lingue .prose :is(th, td) { white-space: normal; }
+.in-piu-lingue .prose :is(th, td) code { overflow-wrap: break-word; }
+@media (width < 40rem) {
+  .in-piu-lingue .prose :is(th, td) { min-width: 5.5rem; padding-inline: .4rem; }
+  .in-piu-lingue > nav:first-child { padding-right: 2.25rem; }   /* the button of the index covered the title here */
+}
+
+/* Names of the categories: an h2 in the list of articles, as big as the h3 it was; long words fit the cards of a phone. */
+.section-head h2 { font-size: 1.5rem; line-height: 1.2; }
+@media (min-width: 640px) { .section-head h2 { font-size: 1.875rem; } }
+@media (max-width: 399px) { .section-head h2 { font-size: 1.25rem; } }
+@media (max-width: 639px) { .home-categoria { font-size: 1rem; line-height: 1.2; } }
+@media (max-width: 639px) { .titolo-lungo { font-size: 2rem; } }   /* "sponsorizzate" was wider than a phone */
+/* On a phone a long label went out of its button: smaller letters, and two lines fit in it. */
+@media (max-width: 639px) { .bottone > span:first-child { padding-inline: 0.75rem; font-size: 0.8125rem; line-height: 1.15; text-align: center; text-wrap: balance; } }
+@media (min-width: 80rem) { html[lang="it"] .card-spotlight .font-black { font-size: 2.75rem; } }   /* "Formazione" touched the edge */

@@ -1,0 +1,4 @@
+{{- /* 1 on every ordinary page, 2, 3... on the following pages of a long list. */ -}}
+{{- $n := 1 -}}
+{{- with partial "seo/paginatore.html" . -}}{{- $n = .PageNumber -}}{{- end -}}
+{{- return $n -}}

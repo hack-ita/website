@@ -243,4 +243,4 @@ Il traffico sulla 9300 non è cifrato di default — contiene i dati replicati t
 
 Riferimento: Elasticsearch Transport Protocol, HackTricks Elasticsearch, Java Deserialization attacks. Uso esclusivo in ambienti autorizzati.
 
-> L'Elasticsearch della tua azienda ha la porta 9300 aperta verso la rete? [Scoprilo con un assessment HackIta](/servizi) prima che qualcuno si unisca al tuo cluster. Per imparare l'exploitation distribuita: [formazione avanzata 1:1](/formazione).
+> L'Elasticsearch della tua azienda ha la porta 9300 aperta verso la rete? [Scoprilo con un assessment HackIta](/servizi/penetration-testing/) prima che qualcuno si unisca al tuo cluster. Per imparare l'exploitation distribuita: [formazione avanzata 1:1](/servizi/formazione/).

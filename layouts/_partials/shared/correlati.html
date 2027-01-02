@@ -1,0 +1,16 @@
+{{- /* The seven articles at the bottom of an article. A translation first takes the articles its Italian original links
+       to, when they exist in the same language: they were chosen by the writer. Then Hugo's choice, by tag and category. */ -}}
+{{- $correlati := where (site.RegularPages.Related .) "Params.image" "!=" nil -}}
+{{- if and (ne site.Language.Lang "it") (eq .Section "articoli") -}}
+  {{- $qui := . -}}{{- $scelti := slice -}}
+  {{- $mappa := partialCached "seo/indirizzi.html" . site.Language.Lang -}}
+  {{- range where .Translations "Language.Lang" "it" -}}
+    {{- range findRE `\]\((?:https://hackita\.it)?/articoli/[^)/#?\s]+` .RawContent | uniq -}}
+      {{- with index $mappa (path.Base .) -}}
+        {{- if and (ne . $qui) .Params.image -}}{{- $scelti = $scelti | append . -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $correlati = $scelti | append $correlati | uniq -}}
+{{- end -}}
+{{- return first 7 $correlati -}}

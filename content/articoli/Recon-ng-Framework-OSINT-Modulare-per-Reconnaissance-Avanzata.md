@@ -945,4 +945,4 @@ rm -rf ~/.recon-ng/keys.db
 
 **Disclaimer**: Recon-ng deve essere utilizzato esclusivamente su sistemi e domini per i quali si possiede autorizzazione esplicita scritta. L'uso non autorizzato di strumenti OSINT può violare policy aziendali, termini di servizio di API provider, e leggi sulla privacy (GDPR, CCPA). Repository ufficiale: [https://github.com/lanmaster53/recon-ng](https://github.com/lanmaster53/recon-ng)
 
-Vuoi supportare HackIta? Visita [https://hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [https://hackita.it/servizi](/servizi).
+Vuoi supportare HackIta? Visita [https://hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [https://hackita.it/servizi](/servizi/).

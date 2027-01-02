@@ -729,4 +729,4 @@ Riferimento:
 
 Uso esclusivo in ambienti autorizzati.
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/).

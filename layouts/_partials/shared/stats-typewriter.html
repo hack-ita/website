@@ -25,19 +25,19 @@
 
     <!-- Section Heading & Typewriter -->
     <div class="flex flex-col justify-center gap-y-10">
-      <h2 class="text-light text-center">Impara la sicurezza informatica</h2>
+      <h2 class="text-light text-center">{{ T "impara_titolo" }}</h2>
       <p class="text-light text-balance text-center">
-        Dalle basi al livello OSCP: <br />
+        {{ T "impara_prima" }} <br />
         <span id="typewriter" class="text-dark font-semibold" aria-hidden="true"></span>
-        per diventare un vero pentester.
+        {{ T "impara_dopo" }}
       </p>
 
       <!-- Hidden Typewriter Words (Decorative) -->
       <div id="typewriter-data" class="hidden" aria-hidden="true">
-        <span>guide tecniche</span>
-        <span>comandi</span>
-        <span>errori comuni</span>
-        <span>appunti di laboratorio reali</span>
+        <span>{{ T "impara_guide" }}</span>
+        <span>{{ T "impara_comandi" }}</span>
+        <span>{{ T "impara_errori" }}</span>
+        <span>{{ T "impara_appunti" }}</span>
       </div>
     </div>
 
@@ -47,22 +47,22 @@
       <!-- Stats Cards -->
       <article class="card-spotlight flex flex-col lg:gap-y-5 text-center bg-dark p-5">
         <span class="text-primary font-black">{{ $articleCount := len (where site.RegularPages "Section" "articoli") }}{{ $articleCount }}+</span>
-        <h3 class="text-bold lg:text-xl text-light">Articoli</h3>
+        <h3 class="text-bold lg:text-xl text-light">{{ T "articoli" }}</h3>
       </article>
 
       <article class="card-spotlight flex flex-col lg:gap-y-5 text-center bg-light p-5">
-        <span class="text-primary font-black">8</span>
-        <h3 class="text-bold lg:text-xl text-dark">Categorie Principali</h3>
+        <span class="text-primary font-black">{{ len (partialCached "shared/categorie.html" . site.Language.Lang) }}</span>
+        <h3 class="text-bold lg:text-xl text-dark">{{ T "numeri_categorie" }}</h3>
       </article>
 
       <article class="card-spotlight flex flex-col lg:gap-y-5 text-center bg-dark p-5">
-        <span class="text-primary font-black">Formazione</span>
-        <h3 class="text-bold lg:text-xl text-light">Focalizzata</h3>
+        <span class="text-primary font-black">{{ T "numeri_formazione" }}</span>
+        <h3 class="text-bold lg:text-xl text-light">{{ T "numeri_focalizzata" }}</h3>
       </article>
 
       <article class="card-spotlight flex flex-col lg:gap-y-5 text-center bg-light p-5">
         <span class="text-primary font-black">100%</span>
-        <h3 class="text-bold lg:text-xl text-dark">Hacking etico</h3>
+        <h3 class="text-bold lg:text-xl text-dark">{{ T "numeri_etico" }}</h3>
       </article>
 
     </div>

@@ -1,10 +1,7 @@
 ---
-title: 'Nessus: Guida Completa a Scan, Installazione e Vulnerabilità'
+title: "Nessus: cos'è, come si usa e come installarlo gratis"
 slug: nessus
-description: >-
-  Guida a Nessus: installazione, Nessus Essentials, vulnerability scan,
-  credentialed scan, policy, tuning e report. Tutto il workflow di vulnerability
-  assessment.
+description: "Nessus, la guida pratica: download, installazione su Kali e Windows, limiti della versione gratuita, scansioni con credenziali, report e conferma delle falle."
 image: /nessus-vulnerability-scanning-tenable.webp
 draft: false
 date: 2026-09-22T00:00:00.000Z
@@ -18,571 +15,357 @@ tags:
   - Tenable
   - Nessus Essentials
   - Vulnerability Assessment
+lastmod: 2027-01-01T00:00:00.000Z
 ---
+**Nessus è il programma di Tenable che cerca falle note su computer, server e apparecchi di rete.** La versione gratuita, Nessus Essentials, oggi copre 5 indirizzi IP. Qui lo installi, fai la prima scansione e impari a capire quali risultati contano, come confermarli e come evitare che qualcuno rubi l'account usato per scansionare.
 
-# Nessus: Come Funziona il Vulnerability Scanner di Tenable
+## Cos'è Nessus e a cosa serve
 
-Nessus è un vulnerability scanner sviluppato da Tenable. Analizza host, sistemi operativi, applicazioni e dispositivi di rete alla ricerca di vulnerabilità, configurazioni errate e software obsoleto, usando un ampio catalogo di plugin (NASL) in continua crescita. Supporta sia scansioni non-credentialed (senza accesso al sistema) sia credentialed (con login diretto sul target).
+Nessus è un **vulnerability scanner** (un programma che cerca falle note) sviluppato da **Tenable**. Si collega alle macchine che gli indichi, riconosce porte, servizi e versioni e li confronta con migliaia di controlli pronti, chiamati **plugin**. Alla fine dà un elenco ordinato per gravità, con la spiegazione e la correzione.
 
-In un vulnerability assessment, Nessus può essere integrato nella fase successiva alla discovery e all'enumeration iniziale: prima di validare manualmente o tentare di sfruttare qualcosa, dà una mappa di priorità su cosa è potenzialmente vulnerabile.
+Chi difende lo usa per sapere che cosa aggiornare prima. Chi fa [vulnerability assessment](/articoli/vulnerability-assessment/) o penetration test lo usa per non dimenticare niente su una rete grande. Nessus trova le falle, non le sfrutta: entrare resta compito tuo.
 
-**Quando usarlo:** vulnerability assessment autorizzato, security assessment periodici, lab HTB, preparazione OSCP/OSEP, compliance (PCI-DSS, SOC 2, ISO 27001).
-**Cosa copre questa guida:** cos'è e come funziona, installazione, scan credentialed vs non-credentialed, policy custom, tuning per ridurre falsi positivi, Nessus Agent, compliance scanning, confronto con Nmap.
-**Cosa non copre:** Tenable Vulnerability Management (piattaforma cloud) e ASV scanning esterno per PCI — richiedono un vendor approvato, non standalone Nessus.
+## Come funziona una scansione Nessus
 
-## Cos'è Nessus?
+![Da una scansione Nessus al controllo finale](data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYwIDQ4OSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZGF0YS1zcGVjPSJbJnF1b3Q7c2VxdWVuY2UmcXVvdDssIFsmcXVvdDtOZXNzdXMgfCBNYWNjaGluYSB8IFR1JnF1b3Q7LCAmcXVvdDsxICZndDsgMiB8IENlcmNhIHBvcnRlIGUgc2Vydml6aSBhcGVydGkmcXVvdDssICZxdW90OzIgJmd0OyAxIHwgUmlzcG9uZGUgY29uIG5vbWkgZSB2ZXJzaW9uaSZxdW90OywgJnF1b3Q7MSAmZ3Q7IDIgfCBQcm92YSBpIHBsdWdpbiBhZGF0dGkgYSBxdWVpIHNlcnZpemkmcXVvdDssICZxdW90OzEgJmd0OyAzIHwgUmVwb3J0IG9yZGluYXRvIHBlciBncmF2aXTDoCZxdW90OywgJnF1b3Q7MyAmZ3Q7IDIgfCBDb25mZXJtaSBsYSBmYWxsYSBhIG1hbm8mcXVvdDtdXSI+CiAgPGRlZnM+CiAgICA8bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgZmlsbD0iI2ZmZmZmZiIvPgogICAgPC9tYXJrZXI+CiAgICA8bWFya2VyIGlkPSJhcnJvd1JlZCIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iOCIgbWFya2VySGVpZ2h0PSI4IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+CiAgICAgIDxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgeiIgZmlsbD0iI2ZmMDEwMyIvPgogICAgPC9tYXJrZXI+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI1NjAiIGhlaWdodD0iNDg5IiBmaWxsPSIjNmIwMDAxIi8+CiAgPGxpbmUgeDE9IjEwMS4zMzMiIHkxPSI3NSIgeDI9IjEwMS4zMzMiIHkyPSI0NzciIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiLz4KICA8bGluZSB4MT0iMjgwIiB5MT0iNzUiIHgyPSIyODAiIHkyPSI0NzciIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiLz4KICA8bGluZSB4MT0iNDU4LjY2NyIgeTE9Ijc1IiB4Mj0iNDU4LjY2NyIgeTI9IjQ3NyIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjYsNCIvPgogIDxyZWN0IHg9IjM3LjQ5MDkiIHk9Ijg5IiB3aWR0aD0iMzA2LjM1MiIgaGVpZ2h0PSIzNSIgcng9IjYiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSIxOTAuNjY3IiB5PSIxMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPjEuIENlcmNhIHBvcnRlIGUgc2Vydml6aSBhcGVydGk8L3RleHQ+CiAgPGxpbmUgeDE9IjEwMS4zMzMiIHkxPSIxMzgiIHgyPSIyNzYiIHkyPSIxMzgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjMyLjA5ODEiIHk9IjE2MiIgd2lkdGg9IjMxNy4xMzciIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMTkwLjY2NyIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj4yLiBSaXNwb25kZSBjb24gbm9taSBlIHZlcnNpb25pPC90ZXh0PgogIDxsaW5lIHgxPSIyODAiIHkxPSIyMTEiIHgyPSIxMDUuMzMzIiB5Mj0iMjExIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSI0NS4wMDIzIiB5PSIyMzUiIHdpZHRoPSIyOTEuMzI5IiBoZWlnaHQ9IjU4IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjE5MC42NjciIHk9IjI1NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+My4gUHJvdmEgaSBwbHVnaW4gYWRhdHRpIGEgcXVlaTwvdGV4dD4KICA8dGV4dCB4PSIxOTAuNjY3IiB5PSIyODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPnNlcnZpemk8L3RleHQ+CiAgPGxpbmUgeDE9IjEwMS4zMzMiIHkxPSIzMDciIHgyPSIyNzYiIHkyPSIzMDciIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjEyOS43MTMiIHk9IjMzMSIgd2lkdGg9IjMwMC41NzQiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMjgwIiB5PSIzNTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPjQuIFJlcG9ydCBvcmRpbmF0byBwZXIgZ3Jhdml0w6A8L3RleHQ+CiAgPGxpbmUgeDE9IjEwMS4zMzMiIHkxPSIzODAiIHgyPSI0NTQuNjY3IiB5Mj0iMzgwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIyMzQuNDU1IiB5PSI0MDQiIHdpZHRoPSIyNjkuNzU4IiBoZWlnaHQ9IjM1IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjM2OS4zMzMiIHk9IjQyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+NS4gQ29uZmVybWkgbGEgZmFsbGEgYSBtYW5vPC90ZXh0PgogIDxsaW5lIHgxPSI0NTguNjY3IiB5MT0iNDUzIiB4Mj0iMjg0IiB5Mj0iNDUzIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIyMCIgeT0iMjQiIHdpZHRoPSIxNjIuNjY3IiBoZWlnaHQ9IjUxIiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIxMDEuMzMzIiB5PSI1Ni41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5OZXNzdXM8L3RleHQ+CiAgPHJlY3QgeD0iMTk4LjY2NyIgeT0iMjQiIHdpZHRoPSIxNjIuNjY3IiBoZWlnaHQ9IjUxIiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIyODAiIHk9IjU2LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPk1hY2NoaW5hPC90ZXh0PgogIDxyZWN0IHg9IjM3Ny4zMzMiIHk9IjI0IiB3aWR0aD0iMTYyLjY2NyIgaGVpZ2h0PSI1MSIgcng9IjgiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iNDU4LjY2NyIgeT0iNTYuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+VHU8L3RleHQ+Cjwvc3ZnPgo=)
 
-Nessus identifica vulnerabilità, configurazioni errate e software obsoleto su sistemi, server e dispositivi di rete. Usa migliaia di plugin per eseguire controlli locali e remoti, e può effettuare sia scansioni non-credentialed sia credentialed. È uno dei vulnerability scanner più noti e utilizzati nel settore della cybersecurity, ma non l'unico strumento disponibile per questo compito.
+I plugin sono scritti in **NASL**, il linguaggio di Nessus. Ogni risultato ne riporta il numero: conservalo, perché serve per cercare la scheda ufficiale e per ripetere solo quel controllo.
 
-## Nessus e Tenable: qual è la differenza?
+## Nessus è gratis? Essentials, Professional, Expert e prezzi
 
-Tenable è l'azienda che sviluppa Nessus. Nessus è il vulnerability scanner; Tenable offre inoltre piattaforme e servizi più ampi di vulnerability management ed exposure management.
+Sì, **Nessus Essentials è gratuito**, ma oggi copre solo **5 indirizzi IP**. Molte guide scrivono ancora 16: era il limite vecchio. I suoi plugin arrivano con 30 giorni di ritardo, quindi le falle appena uscite non le vede.
 
-| Nome                             | Cos'è                                                              |
-| -------------------------------- | ------------------------------------------------------------------ |
-| Tenable                          | Azienda di cybersecurity                                           |
-| Nessus                           | Vulnerability scanner                                              |
-| Nessus Essentials                | Edizione gratuita, con limitazioni                                 |
-| Nessus Professional              | Edizione commerciale, uso illimitato di IP                         |
-| Nessus Expert                    | Edizione commerciale con superficie esterna (domini, cloud)        |
-| Tenable Vulnerability Management | Piattaforma cloud di vulnerability management dell'azienda Tenable |
+| Versione | Indirizzi IP | Prezzo | Per chi è |
+| --- | --- | --- | --- |
+| Essentials | 5 | Gratis | Studio e rete di casa |
+| Essentials Plus | 20 | 199 dollari all'anno, gratis per studenti e docenti verificati | Laboratorio, plugin in tempo reale |
+| Professional | Illimitati | 4.790 dollari all'anno | Consulenti e penetration tester |
+| Expert | Illimitati | Sul sito Tenable | Chi controlla anche siti web, cloud e domini esposti |
 
-## A cosa serve Nessus
+I 5 indirizzi contano in totale, non per singola scansione. Un indirizzo esce dal conto se non lo scansioni per 90 giorni. Le scansioni che cercano solo gli host accesi non consumano la licenza: usale per scegliere i cinque che contano.
 
-* Vulnerability assessment
-* Patch assessment (verifica che le patch di sicurezza siano davvero installate)
-* Configuration assessment (configurazioni deboli o errate)
-* Compliance assessment (PCI-DSS, SOC 2, ISO 27001, con edizione Professional/Expert)
-* Validazione di sicurezza post-remediation (rescan)
+## Nessus download: dove scaricarlo
 
-Nessus non è principalmente uno strumento di exploitation: identifica condizioni potenzialmente vulnerabili, che vanno poi validate e prioritizzate — un punto su cui torniamo più avanti in questa guida.
+Scaricalo solo dalla pagina ufficiale `tenable.com/downloads/nessus`. Il pacchetto giusto dipende dal sistema:
 
-## Nessus Essentials: cos'è e cosa include
+| Sistema | File da scegliere |
+| --- | --- |
+| Kali, Debian | `debian10_amd64.deb` |
+| Ubuntu | `ubuntu1604_amd64.deb` |
+| Red Hat, Rocky, AlmaLinux 9 | `el9.x86_64.rpm` |
+| Windows | `x64.msi` |
+| macOS | `.dmg` |
 
-| Edizione     | Limite IP               | Compliance scanning                     | Uso tipico                            |
-| ------------ | ----------------------- | --------------------------------------- | ------------------------------------- |
-| Essentials   | Limitato (poche decine) | No                                      | Lab personale, studio, piccoli test   |
-| Professional | Illimitato              | Sì                                      | Consulenza, assessment su clienti     |
-| Expert       | Illimitato              | Sì + superficie esterna (domini, cloud) | Enterprise, attack surface management |
+Evita le copie con crack e i siti che promettono Nessus Professional gratis: è un programma che gira da amministratore e conosce tutte le tue falle.
 
-Essentials è gratuito, supporta sia scan non-credentialed sia credentialed, ed è sufficiente per tutto quello che serve in questa guida, salvo la sezione compliance. Non include i template di compliance scanning: quelli richiedono Professional o Expert.
+## Come installare Nessus su Kali Linux, Debian e Ubuntu
 
-## Dove scaricare Nessus
-
-Il download ufficiale è disponibile solo dal sito Tenable: [tenable.com/downloads/nessus](https://www.tenable.com/downloads/nessus). Prima di scaricare, seleziona sistema operativo e architettura corretti (`.deb` per Debian/Ubuntu/Kali, `.rpm` per RHEL/CentOS, `.msi` per Windows, `.dmg` per macOS). Evita mirror o pacchetti da fonti terze: essendo un software che gira con privilegi elevati, la provenienza del pacchetto conta.
-
-## Prerequisiti
-
-**Sistemi supportati:** Linux (Debian/Ubuntu/RHEL/CentOS), Windows Server/Desktop, macOS. Il server Nessus gira su qualsiasi di questi; il client è solo il browser (nessuna app dedicata).
-
-**Permessi richiesti:**
-
-* Sul server Nessus: privilegi di amministratore/root per installare e avviare il servizio
-* Sui target: nessun permesso per scan non-credentialed; account con privilegi (locale o dominio) per scan credentialed completi
-* Rete: il server Nessus deve raggiungere i target sulle porte da scansionare — se sei dietro un firewall o devi raggiungere una subnet interna, serve prima il [pivoting](/articoli/pivoting)
-
-## Come installare Nessus
-
-### Su Kali Linux / Debian / Ubuntu
+Gli esempi usano la versione 10.12.7: cambia il numero con quello che hai scaricato. Confronta prima il codice SHA256 con quello della pagina di download.
 
 ```bash
-# Scarica il pacchetto per la tua distro dal sito Tenable
-wget https://www.tenable.com/downloads/api/v2/pages/nessus/files/Nessus-<version>-debian10_amd64.deb
+# Installa il pacchetto scaricato
+sha256sum Nessus-10.12.7-debian10_amd64.deb
+sudo dpkg -i Nessus-10.12.7-debian10_amd64.deb
 
-# Verifica checksum (sempre, non saltare)
-sha256sum -c sha256sum_nessus
-
-# Installa
-sudo dpkg -i Nessus-<version>-debian10_amd64.deb
-
-# Abilita e avvia il servizio
-sudo systemctl enable --now nessusd
-```
-
-**Come avviare Nessus su Kali** (se il servizio non parte già da solo):
-
-```bash
+# Avvia Nessus e controlla che sia attivo
 sudo systemctl start nessusd
+systemctl status nessusd
+
+# Avvialo anche a ogni accensione
+sudo systemctl enable nessusd
 ```
 
-**Come verificare che Nessus sia attivo:**
+1. Apri `localhost:8834` nel browser, con https davanti. **8834** è la porta predefinita di Nessus.
+2. Accetta l'avviso sul certificato: è creato dal programma stesso.
+3. Scegli Nessus Essentials e registrati per ricevere per email il **codice di attivazione**.
+4. Crea utente e password, poi aspetta che i plugin finiscano di prepararsi. Fino ad allora non puoi lanciare scansioni.
+
+Se vuoi inserire il codice da terminale o controllare la licenza:
 
 ```bash
-sudo systemctl status nessusd
+# Codice di attivazione e stato della licenza
+sudo /opt/nessus/sbin/nessuscli fetch --register ACTIVATION_CODE
+sudo /opt/nessus/sbin/nessuscli fetch --check
 ```
 
-### Su Windows
+### Nessus su Windows e macOS
 
-Scarica l'installer `.msi` dal sito Tenable, eseguilo come amministratore, segui il wizard grafico. Il servizio parte automaticamente al termine dell'installazione (`Tenable Nessus` in Servizi Windows).
+Apri l'installatore, accetta la licenza e lascia la cartella proposta. Alla fine si apre il browser sulla pagina di Nessus. Su Windows il servizio si chiama **Tenable Nessus**: se la pagina non risponde, riavvialo da Servizi.
 
-### Su macOS
+### Nessus con Docker
 
-Scarica il pacchetto `.dmg` dal sito Tenable, apri e segui il wizard di installazione. Nessus gira come demone di sistema; avvio/stop si gestiscono dall'app o da `launchctl`.
-
-### Accesso (uguale su tutti gli OS)
-
-```
-https://127.0.0.1:8834
-```
-
-Il certificato è self-signed — accetta l'avviso del browser. Registrati per Nessus Essentials (gratuito) o inserisci una licenza Professional/Expert.
-
-Il download e la compilazione dei plugin al primo avvio richiede tempo — su connessioni lente può volerci più del previsto. Non interrompere il processo.
-
-## Come funziona Nessus?
-
-In sintesi, Nessus:
-
-1. Identifica gli host attivi sulla rete target
-2. Rileva porte e servizi in ascolto
-3. Esegue i plugin di sicurezza pertinenti a quei servizi
-4. Correla i risultati con vulnerabilità e configurazioni note, classificandoli per severità
-
-Con uno scan credentialed, il punto 3 si estende: Nessus può accedere direttamente al sistema ed eseguire controlli locali (versione delle patch installate, configurazioni di sicurezza), invece di basarsi solo sulle informazioni esposte dalla rete.
-
-### Nessus Scanning: la pipeline di una scansione
-
-```
-Discovery
-   ↓
-Port scanning
-   ↓
-Service detection
-   ↓
-Plugin checks
-   ↓
-Credentialed checks (se configurati)
-   ↓
-Vulnerability detection
-   ↓
-Risk classification
-   ↓
-Report
-```
-
-## Fase 0 — Capire la logica prima dei comandi
-
-Nessus lavora su tre concetti:
-
-1. **Scan** — l'esecuzione effettiva contro un target
-2. **Policy** — la configurazione riutilizzabile (quali plugin, quali porte, che intensità)
-3. **Plugin** — il singolo check (NASL, Nessus Attack Scripting Language) che rileva una vulnerabilità specifica
-
-Una policy ben fatta è la differenza tra un report utile e un mare di falsi positivi che nessuno legge.
-
-## Host Discovery (prima di tutto)
-
-Non lanciare mai un Vulnerability Scan alla cieca su un range intero. Prima scopri chi è vivo:
-
-1. New Scan → template Host Discovery
-2. Target: `192.168.1.0/24` (CIDR, range, o comma-separated)
-3. Lancia
-
-Questo evita di sprecare tempo scansionando IP morti nel range. Su reti con host discovery poco affidabile (firewall che droppano ICMP), disabilita il ping check:
-
-```
-Discovery → Host Discovery → Ping the remote host: Off
-```
-
-Senza questo, Nessus potrebbe marcare host vivi come morti solo perché non rispondono a ICMP.
-
-## Il Tuo Primo Scan: Basic Network Scan
-
-1. New Scan → Basic Network Scan
-2. Nome descrittivo (es. "Assessment-ClienteX-2026")
-3. Targets:
-
-```
-# Singolo host
-192.168.1.100
-
-# Range
-192.168.1.1-254
-
-# CIDR
-192.168.1.0/24
-
-# Misto (comma-separated)
-192.168.1.0/24, 10.0.0.1-50, host.internal.local
-```
-
-1. Save → Launch
-
-Monitora il progresso da My Scans. Un Basic Network Scan su una rete di medie dimensioni con porte default impiega da minuti a un'ora circa; un full port scan (1-65535) sulla stessa rete richiede molto più tempo — pianifica di conseguenza.
-
-## Il Workflow Completo (Non Solo "Lancia lo Scan")
-
-Nessus da solo non serve a niente se non lo inserisci in un ciclo. Il flusso reale è sempre questo:
-
-```
-1. DISCOVERY
-   Host Discovery scan → chi è vivo sulla rete
-
-2. SCAN
-   Basic/Advanced Scan (credentialed se possibile) → cosa è vulnerabile
-
-3. TRIAGE
-   Filtra per severity, distingui vero positivo da falso positivo,
-   prioritizza in base a exploitability + criticità dell'asset
-
-4. REMEDIATION
-   Il team IT/dev applica patch, cambia configurazioni,
-   chiude i finding confermati
-
-5. RESCAN
-   Rilancia lo stesso scan (o la stessa policy) sugli stessi target
-   → verifica che i finding siano stati davvero chiusi, non solo "segnati come fatto"
-```
-
-Il passaggio che quasi tutti saltano è il 5 — rescan. Senza verificarlo, non sai se la remediation ha funzionato davvero o se qualcuno ha solo chiuso il ticket senza applicare la patch. In un assessment strutturato, il rescan finale è spesso richiesto esplicitamente dal cliente come prova di chiusura.
-
-## Credentialed vs Non-Credentialed (la differenza che conta davvero)
-
-Questa è la singola configurazione che più impatta l'accuratezza del report.
-
-| Tipo             | Cosa vede                                                                                | Uso                                     |
-| ---------------- | ---------------------------------------------------------------------------------------- | --------------------------------------- |
-| Non-credentialed | Solo quello che un attaccante esterno vedrebbe (banner, porte aperte, versioni esposte)  | Perimeter assessment, primo giro        |
-| Credentialed     | Login diretto sul target, controlla patch mancanti, configurazioni locali, permessi file | Assessment interno completo, compliance |
-
-Uno scan credentialed trova sistematicamente molte più vulnerabilità di uno non-credentialed, perché conferma se una patch è davvero installata invece di indovinare dal banner del servizio.
-
-### Setup credenziali SSH (Linux target)
-
-```
-Scan → Credentials → SSH
-```
-
-Se non hai chiaro il funzionamento di base del protocollo, vedi la guida a [SSH](/articoli/ssh/). Tre metodi di autenticazione:
-
-```
-Password       — username/password, sconsigliato in produzione (credenziali salvate in Nessus)
-Public Key     — raccomandato, genera coppia di chiavi dedicata
-Kerberos       — per host Linux joinati ad Active Directory
-```
-
-Best practice — account dedicato, non root:
+L'immagine ufficiale è pensata per Nessus Professional o per uno scanner collegato alle altre piattaforme Tenable:
 
 ```bash
-# Crea account dedicato per lo scanning
-sudo useradd -m -s /bin/bash nessus-scan
-
-# Aggiungi la chiave pubblica
-sudo mkdir -p /home/nessus-scan/.ssh
-echo "ssh-rsa AAAA... nessus-scanner" | sudo tee -a /home/nessus-scan/.ssh/authorized_keys
-
-# Concedi sudo mirato (non full root) per i comandi che Nessus deve eseguire
-# Configura /etc/sudoers.d/nessus-scan con NOPASSWD solo sui comandi necessari
+# Immagine ufficiale per Docker
+docker pull tenable/nessus:latest-ubuntu
+docker run -d --name nessus -p 127.0.0.1:8834:8834 tenable/nessus:latest-ubuntu
 ```
 
-### Setup credenziali Windows (SMB)
+Il contenitore non conserva i dati: se lo sostituisci, perdi scansioni e impostazioni. Per imparare è più comoda l'installazione normale.
 
-```
-Scan → Credentials → Windows
-Tipo: Password, oppure Kerberos per ambienti AD
-```
+## Come usare Nessus: la prima scansione
 
-Serve un account con privilegi di amministratore locale (o dominio) sul target per un audit completo. Per capire meglio cosa Nessus interroga in questa fase, vedi la guida a [SMB](/articoli/smb/).
+1. **Trova gli host accesi.** Clicca **New Scan** e scegli **Host Discovery**, poi scrivi la rete, per esempio `192.168.56.0/24`.
+2. **Scegli i bersagli.** Apri il risultato e segna gli indirizzi che ti interessano.
+3. **Crea la scansione vera.** Scegli **Basic Network Scan** e inserisci quegli indirizzi.
+4. **Controlla le porte.** In Discovery puoi passare da quelle comuni a tutte.
+5. **Lancia e leggi.** Premi **Launch** e apri la scheda Vulnerabilities.
 
-## Port Range e Performance
+Di base Nessus prova circa 4.790 porte TCP comuni. La scansione delle porte UDP è spenta: se cerchi SNMP o DNS, accendila. Prima di partire puoi guardare la rete anche con [Nmap](/articoli/nmap/).
 
-| Setting         | Default      | Uso consigliato                                                                                              |
-| --------------- | ------------ | ------------------------------------------------------------------------------------------------------------ |
-| Port scan range | Porte comuni | Usa `1-65535` solo per assessment di sicurezza completi — un full scan impiega molto più a lungo del default |
-| Scan type       | Normal       | Aggressive solo in lab dedicati, mai su ambienti produzione                                                  |
-| UDP scanning    | Off          | Aumenta drasticamente la durata, difficile distinguere porte aperte da filtrate                              |
+### Quale modello di scansione scegliere
 
-```
-Discovery → Port Scanning → Port scan range: 1-65535
-```
+| Modello | Quando usarlo |
+| --- | --- |
+| Host Discovery | Sapere chi è acceso |
+| Basic Network Scan | Primo giro su qualsiasi macchina |
+| Advanced Scan | Decidere tu porte, velocità e plugin |
+| Advanced Dynamic Scan | Cercare una falla precisa, filtrando per CVE |
+| Credential Validation | Provare le credenziali prima della scansione lunga |
+| Credentialed Patch Audit | Elencare gli aggiornamenti mancanti |
+| Active Directory Starter Scan | Cercare Kerberoasting, password vuote e deleghe pericolose |
 
-Per scan mirati su servizi specifici:
+Per una falla appena uscita crea un **Advanced Dynamic Scan** e filtra con il numero CVE: controlli tutta la rete per quel solo problema.
 
-```
-Discovery → Custom → Port scan range: 80,443,3389,445
-```
+## Scansione con credenziali: perché trova molto di più
 
-## Policy Custom (oltre i template default)
+Senza credenziali Nessus vede quello che vede un estraneo: porte e versioni. Con un account entra nella macchina e legge gli aggiornamenti installati davvero. Trova di più e sbaglia di meno.
 
-I template built-in (Basic Network Scan, Advanced Scan, Web Application Test, Malware Scan, Credentialed Patch Audit) coprono la maggior parte dei casi, ma per assessment mirati serve una policy custom.
+| Scansione | Che cosa vede | Quando serve |
+| --- | --- | --- |
+| Senza credenziali | Servizi raggiungibili dalla rete | Capire che cosa vede chi attacca |
+| Con credenziali | Aggiornamenti, programmi e configurazioni | Sapere che cosa correggere |
 
-### Esempio: Web Application Audit
+In un incarico interno falle tutte e due: la differenza mostra che cosa è esposto subito e che cosa aiuta chi è già entrato.
 
-```
-Policies → New Policy → Web Application Tests
+### Linux: accesso con chiave SSH
 
-Enable:
-- CGI scanning
-- Web form testing
-- Credenziali HTTP (se disponibili)
-```
+Crea un utente solo per Nessus, senza password utilizzabile, che entra con una chiave. Ripeti la seconda parte su ogni server:
 
-Per la parte di validazione manuale sulle applicazioni web trovate vulnerabili, [Burp Suite](/articoli/burp-suite/) resta lo strumento di riferimento.
+```bash
+# Chiavi dedicate a Nessus
+ssh-keygen -t ed25519 -f nessus_key
 
-### Esempio: filtro dinamico per CVE specifica
-
-```
-New Scan → Advanced Dynamic Scan
-
-Dynamic Plugins tab:
-  Left dropdown: CVE
-  Middle dropdown: Equals
-  Right field: CVE-2021-3156
-  → Preview Plugins
-
-Combina filtri (opzionale):
-  Filter 2 - Left: Plugin Family
-  Filter 2 - Right: Ubuntu Local Security Checks
-  → Preview Plugins
+# Sul server Linux da controllare
+sudo useradd -m -s /bin/bash nessus
+sudo passwd -l nessus
+sudo mkdir -p /home/nessus/.ssh
+sudo cp nessus_key.pub /home/nessus/.ssh/authorized_keys
+sudo chown -R nessus:nessus /home/nessus/.ssh
+sudo chmod 700 /home/nessus/.ssh
+sudo chmod 600 /home/nessus/.ssh/authorized_keys
 ```
 
-Utile quando devi verificare rapidamente se una CVE specifica (es. appena pubblicata) è presente sul parco macchine, senza lanciare uno scan completo.
+In Nessus apri **Credentials**, scegli **SSH** e carica la chiave privata `nessus_key`. Per i controlli completi servono i permessi di root: si danno con `sudo`, scelto come metodo di elevazione. Se non conosci bene le chiavi parti dalla guida a [SSH](/articoli/ssh/).
 
-## Riduzione Falsi Positivi (Tuning Reale)
+### Windows: che cosa deve essere aperto
 
-I falsi positivi sono il problema più comune per chi inizia con Nessus — sprecano tempo di analisi.
+- Un account amministratore della macchina, meglio se di dominio e usato solo per le scansioni.
+- Porte **139** e **445** raggiungibili da Nessus.
+- Il servizio **Registro remoto** attivo: Nessus può avviarlo da solo durante la scansione.
 
-| Configurazione                                             | Effetto                                                                                                     |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Abilita risoluzione DNS (Discovery → Host Discovery)       | Senza, Nessus può riportare vulnerabilità sull'host sbagliato o duplicare entry per lo stesso sistema       |
-| Scan credentialed                                          | Conferma se una patch è davvero installata invece di dedurlo dal banner — riduzione drastica falsi positivi |
-| Safe Checks abilitato (default)                            | Evita plugin distruttivi che potrebbero causare crash su servizi fragili                                    |
-| Disabilita host discovery se gli host sono già noti attivi | Velocizza e riduce rumore su reti con firewall aggressivi                                                   |
+Se l'account è locale, Windows toglie i privilegi di amministratore a chi si collega da fuori. Tenable consiglia questa chiave di registro:
 
-Non disabilitare mai Safe Checks in produzione — alcuni plugin di test distruttivo possono causare crash su servizi vulnerabili. Riservalo a lab isolati.
+```bash
+:: Solo per gli account locali, non per quelli di dominio
+reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\system /v LocalAccountTokenFilterPolicy /t REG_DWORD /d 1 /f
 
-## Interpretare i Risultati
-
-Dopo il completamento, apri lo scan → tab Vulnerabilities.
-
-Ogni finding include: **Plugin Name** (il check specifico eseguito), **Severity** (Critical/High/Medium/Low/Info), **Description**, **Solution** (passi di remediation concreti), **References** (CVE, CVSS score, link esterni).
-
-Strategia di triage: non farti sommergere da centinaia di risultati Info/Low. Filtra prima su Critical e High disabilitando il raggruppamento (icona ingranaggio → Disable Groups) per una vista dettagliata.
-
-Findings tipici in un Credentialed Patch Audit: patch OS/applicazioni mancanti (per versione e numero patch), applicazioni vulnerabili (Firefox, curl, ecc.), plugin family "Local Security Checks", problemi di configurazione, rischi di privilege escalation (approfondimenti su [Linux privilege escalation](/articoli/linux-privesc/) e [Windows privilege escalation](/articoli/privilege-escalation-windows/)).
-
-### Esempio reale: leggere un finding Critical
-
-```
-Plugin Name: MS17-010: Security Update for Microsoft Windows SMB Server
-Severity: Critical
-CVSS: 9.3
-Host: 192.168.1.50
-
-Description:
-  Il sistema remoto è affetto da una vulnerabilità di esecuzione
-  codice remoto nell'implementazione SMBv1 (EternalBlue).
-
-Solution:
-  Applicare la patch MS17-010, oppure disabilitare SMBv1.
-
-References:
-  CVE-2017-0144, CVE-2017-0145
+:: A fine lavoro rimetti tutto com'era
+reg delete HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\system /v LocalAccountTokenFilterPolicy /f
 ```
 
-Come lo leggi:
+Finché resta attiva, però, aiuta anche chi attacca: con un hash rubato può usare gli account locali via SMB. Toglila appena hai finito, oppure usa un account di dominio.
 
-1. Severity Critical + CVSS alto → priorità massima, non aspettare
-2. Host specifico → sai esattamente dove intervenire
-3. Description → ti dice il meccanismo (SMBv1, RCE) — se conosci la CVE, sai già che è documentata pubblicamente
-4. Solution → azione diretta, in questo caso patch o disabilitazione protocollo
+### Come capire se le credenziali hanno funzionato
 
-Come decidi se è vero positivo o falso positivo:
+È l'errore più comune: la scansione finisce, il report sembra pulito, ma Nessus non è mai entrato. Cerca questi plugin tra i risultati:
 
-* Scan credentialed? Se sì, e il plugin ha verificato la versione della patch installata (non solo il banner SMB), è quasi certamente un vero positivo
-* Scan non-credentialed? Il plugin potrebbe aver dedotto la vulnerabilità solo dalla risposta del protocollo — verifica manualmente prima di segnalarlo come critico (es. `nmap --script smb-vuln-ms17-010` per conferma incrociata, vedi la guida a [Nmap](/articoli/nmap/))
-* Il servizio è raggiungibile davvero dall'attaccante? Un finding Critical su un host irraggiungibile da fuori la rete interna ha priorità diversa da uno esposto su Internet
+| Plugin | Che cosa ti dice |
+| --- | --- |
+| 19506 | Riassunto della scansione: porte provate e controlli con credenziali sì o no |
+| 141118 | Le credenziali sono valide |
+| 110095 | Accesso riuscito, nessun problema di permessi |
+| 104410 | Accesso fallito |
+| 117887 | Ha letto gli aggiornamenti di sistema |
 
-Una CVE nota come EternalBlue (MS17-010) con scan credentialed che conferma la versione della patch è un caso da manuale: vero positivo, azione immediata.
+## Leggere i risultati e scartare i falsi positivi
 
-## Export e Reporting
+Non partire dal numero di righe rosse. Quattro domande mettono in ordine quasi tutto:
 
-Report templates disponibili: Detailed Vulnerabilities By Host (findings completi per host), Complete List By Host (sommario senza dettagli estesi), Executive Summary (overview alto livello per management), Custom templates.
+- **Esiste un exploit pubblico?** Il report lo dice per ogni falla.
+- **Quanto è probabile che venga usata?** Guarda il **VPR**, il voto di Tenable che tiene conto degli attacchi reali, oltre al CVSS che misura solo la gravità.
+- **Da dove si raggiunge?** Un servizio su Internet viene prima di uno interno.
+- **Che cosa c'è su quella macchina?** Un controller di dominio pesa più di una stampante.
 
-Formati export: HTML, CSV, Nessus (.nessus), Nessus DB.
+Un falso positivo nasce spesso da una versione letta nel banner: la distribuzione Linux ha corretto la falla senza cambiare numero. Leggi **Plugin Output**, cioè la prova raccolta, e poi conferma. Se vuoi nascondere un risultato sbagliato usa le **Plugin Rules**: cambiano solo il report, il controllo viene eseguito lo stesso.
 
-CSV è ideale per: import in ticketing system (Jira, ServiceNow), trend analysis su scan multipli nel tempo, integrazione SIEM (Splunk, QRadar).
+## Dal report Nessus ai bersagli di un penetration test
 
-## Nessus Agent: a cosa serve?
+Da **Export** scegli il formato `.nessus`: è un file XML con tutti i dettagli. Questo script tiene solo le falle alte e critiche e mette in cima quelle con un exploit pubblico:
 
-Nessus Agent è un componente installato direttamente sull'endpoint, che raccoglie informazioni di sicurezza dal sistema senza affidarsi esclusivamente alla scansione remota tradizionale — utile per dispositivi che non sono sempre raggiungibili in rete (es. laptop aziendali) o per ridurre il carico di rete generato da scan remoti su larga scala.
+```python
+import csv
+import sys
+import xml.etree.ElementTree as ET
 
-|                          | Nessus Scanner               | Nessus Agent        |
-| ------------------------ | ---------------------------- | ------------------- |
-| Installazione sul target | No                           | Sì                  |
-| Scan remoto              | Sì                           | No                  |
-| Visibilità locale        | Limitata, salvo credentialed | Alta                |
-| Uso tipico               | Network assessment           | Endpoint assessment |
+rows = []
+for host in ET.parse(sys.argv[1]).getroot().iter("ReportHost"):
+    for item in host.iter("ReportItem"):
+        # 3 = alta, 4 = critica
+        if int(item.get("severity")) < 3:
+            continue
+        rows.append([
+            item.findtext("exploit_available", "false"),
+            item.findtext("vpr_score", ""),
+            host.get("name"),
+            item.get("port"),
+            item.get("pluginID"),
+            item.get("pluginName"),
+        ])
 
-## Compliance Scanning e PCI-DSS (Professional/Expert)
-
-Le template di compliance non sono disponibili in Nessus Essentials — servono Professional o Expert.
-
-| Framework   | Cosa copre                                                                             |
-| ----------- | -------------------------------------------------------------------------------------- |
-| PCI-DSS 4.0 | Requirement 6 (patch/CVE), Requirement 8 (password policy, account lockout)            |
-| SOC 2       | Trust Services Criteria: Security, Availability, Processing Integrity, Confidentiality |
-| ISO 27001   | Controlli di sicurezza delle informazioni allineati alla ISO                           |
-
-Un punto da tenere ben distinto: gli external ASV scan (Approved Scanning Vendor) richiesti per la compliance PCI non possono essere fatti con Nessus standalone — serve un vendor approvato secondo i requisiti del [PCI Security Standards Council](https://www.pcisecuritystandards.org/) (es. Tenable Vulnerability Management, la piattaforma cloud, o un altro ASV certificato). Nessus standalone può fare scan interni di preparazione, ma non sostituisce l'ASV esterno richiesto trimestralmente.
-
-## Nessus vs Nmap: qual è la differenza?
-
-|                          | Nessus | Nmap                         |
-| ------------------------ | ------ | ---------------------------- |
-| Port scanning            | Sì     | Sì                           |
-| Service discovery        | Sì     | Sì                           |
-| Vulnerability assessment | Sì     | Parziale, tramite script NSE |
-| Credentialed scanning    | Sì     | Limitato/diverso approccio   |
-| Patch assessment         | Sì     | No                           |
-| Compliance               | Sì     | No                           |
-
-[Nmap](/articoli/nmap/) è principalmente uno strumento di discovery ed enumeration; Nessus è progettato principalmente per vulnerability assessment. I due strumenti sono complementari, non alternativi: un flusso tipico usa Nmap per la discovery iniziale e Nessus per l'assessment di vulnerabilità sui servizi trovati.
-
-## Quale scan Nessus scegliere?
-
-| Situazione                     | Scan consigliato                      |
-| ------------------------------ | ------------------------------------- |
-| Scoprire host attivi           | Host Discovery                        |
-| Primo vulnerability assessment | Basic Network Scan                    |
-| Audit approfondito             | Advanced Scan                         |
-| Verifica patch mancanti        | Credentialed Patch Audit              |
-| Applicazione web               | Web Application Tests                 |
-| Verificare una CVE specifica   | Advanced Dynamic Scan                 |
-| Requisiti normativi            | Compliance scan (Professional/Expert) |
-
-## Best Practice Operative
-
-**Safe Checks:** sempre attivo, salvo lab completamente isolati dove accetti consapevolmente il rischio di crash su servizi fragili durante test aggressivi. Su qualunque ambiente cliente o produzione, non disattivarlo mai.
-
-**Scan full range (1-65535):** per assessment periodici approfonditi (es. trimestrali) o quando sospetti servizi non standard su porte insolite. Per lo scan di routine settimanale, un range mirato sulle porte comuni è sufficiente e molto più veloce.
-
-**Schedulare scan periodici:**
-
-```
-Scans → New Scan → [template] → Schedule tab
-Frequency: Daily / Weekly / Monthly
+# Prima le falle con un exploit pubblico
+rows.sort(reverse=True)
+writer = csv.writer(sys.stdout)
+writer.writerow(["exploit", "vpr", "host", "port", "plugin", "name"])
+writer.writerows(rows)
 ```
 
-Pattern comune: Host Discovery quotidiano o quasi (leggero e veloce), Vulnerability Scan completo settimanale o mensile (secondo il ciclo di patching interno), rescan mirato post-remediation on-demand.
-
-**Performance tuning per reti grandi:** su reti con centinaia di host, valuta di dividere lo scan in batch per subnet invece di un unico scan enorme — più semplice da monitorare, e un fallimento parziale non compromette tutto il risultato.
-
-## Limiti Reali di Nessus
-
-**"Found" non significa "exploitable".** Nessus segnala che una condizione vulnerabile esiste (versione software nota per un CVE, configurazione debole) — non conferma che sia effettivamente sfruttabile nel tuo contesto specifico. Alcuni plugin fanno una verifica attiva (es. tentano realmente l'exploit in modo sicuro), altri si limitano a un controllo di versione. La sezione Plugin Output del finding spesso chiarisce quale dei due casi si tratti.
-
-**Il banner grabbing può sbagliare la versione.** Su scan non-credentialed, alcuni finding derivano dal banner del servizio (es. header HTTP `Server: Apache/2.4.41`). Se l'amministratore ha modificato il banner per hardening, o se il servizio è stato patchato senza aggiornare la versione dichiarata (backport di sicurezza), Nessus può segnalare un falso positivo o, peggio, mancare un vero problema.
-
-**I plugin non validano sempre la catena di exploitation completa.** Una vulnerabilità RCE segnalata come Critical potrebbe richiedere precondizioni che Nessus non verifica (es. un servizio raggiungibile solo da una subnet specifica, un'autenticazione preliminare). Il CVSS score riflette la severità teorica, non necessariamente la sfruttabilità pratica nel tuo scenario.
-
-Conclusione pratica: usa Nessus per la fase di discovery e prioritizzazione, non come sostituto della validazione manuale. Un finding Critical con CVSS 9.8 merita sempre una verifica umana prima di finire in un report come "vulnerabilità confermata sfruttabile".
-
-## Errori Comuni
-
-| Errore                                                  | Conseguenza                                              | Fix                                                                                    |
-| ------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Scan non-credentialed spacciato per assessment completo | Report incompleto, falsa sensazione di sicurezza         | Usa sempre credentialed quando possibile, dichiara la limitazione se non lo è          |
-| Full port range su ogni scan di routine                 | Scan che impiegano ore invece di minuti                  | Range mirato per scan frequenti, full range solo per assessment periodici approfonditi |
-| Credenziali root/administrator dirette                  | Rischio se Nessus viene compromesso, non-least-privilege | Account dedicato con permessi mirati                                                   |
-| Aggressive scan su sistemi di produzione                | Possibili crash di servizi fragili                       | Normal/Slow su produzione, Aggressive solo in lab                                      |
-| Nessun DNS resolution abilitato                         | Vulnerabilità riportate sull'host sbagliato, duplicati   | Abilita sempre risoluzione DNS in Host Discovery                                       |
-| Scendere subito nei findings senza triage               | Ore perse su Info/Low mentre Critical aspettano          | Disabilita Grouping, filtra per severity prima di tutto                                |
-
-## Nessus nel Workflow di un Pentest
-
-Nessus non è un tool isolato — si colloca in un punto preciso della catena di un assessment:
-
-```
-RECON
-  Enumerazione passiva/attiva della superficie (Nmap, subdomain enum, OSINT)
-  → Nessus non sostituisce questa fase, la presuppone
-
-ENUMERATION
-  Nessus entra qui: scan di vulnerabilità su quello che la recon ha trovato
-  Output: lista di CVE/misconfigurazioni potenziali per host
-
-VALIDATION
-  Qui Nessus si ferma. La validazione manuale (o con tool exploit-specific)
-  conferma quali finding sono davvero sfruttabili nel contesto reale
-
-EXPLOITATION
-  Metasploit, exploit custom, manual testing — usando i finding Nessus
-  come mappa, non come garanzia
-
-REPORTING
-  I finding Nessus (grezzi o validati) confluiscono nel report finale,
-  spesso correlati con le prove di exploitation raccolte manualmente
+```bash
+# Crea una tabella ordinata dal report
+python3 report.py scan.nessus > findings.csv
 ```
 
-Il ruolo esatto di Nessus: accelera enormemente l'enumeration e dà una mappa di priorità, ma non è né il punto di partenza (serve la recon prima, es. con [Nmap](/articoli/nmap/)) né il punto di arrivo (serve la validazione con strumenti come [Metasploit](/articoli/metasploit/) e l'exploitation dopo). I finding confermati possono poi essere organizzati in un report tramite uno strumento dedicato come [Dradis](/articoli/dradis-reporting). Chi tratta l'output di Nessus come report finale senza passare per la validazione sta consegnando un documento di falsi positivi mescolati a veri rischi, indistinguibili tra loro.
+Salvalo come `report.py`. Se il file `.nessus` arriva da qualcun altro trattalo come non fidato, perché stai aprendo un XML scritto da altri.
 
-## Cheat Sheet Finale
+### Confermare le falle a mano
 
-| Operazione              | Percorso/Comando                                     |
-| ----------------------- | ---------------------------------------------------- |
-| Avvia servizio          | `sudo systemctl start nessusd`                       |
-| Verifica stato servizio | `sudo systemctl status nessusd`                      |
-| Accesso web UI          | `https://127.0.0.1:8834`                             |
-| Host Discovery          | New Scan → Host Discovery                            |
-| Scan base               | New Scan → Basic Network Scan                        |
-| Disabilita ping check   | Discovery → Host Discovery → Ping: Off               |
-| Full port range         | Discovery → Port Scanning → 1-65535                  |
-| Credenziali SSH         | Scan → Credentials → SSH → Public Key                |
-| Credenziali Windows     | Scan → Credentials → Windows                         |
-| Filtro per CVE          | Advanced Dynamic Scan → Dynamic Plugins → CVE Equals |
-| Disabilita grouping     | Icona ingranaggio → Disable Groups                   |
-| Export CSV              | Scan completato → Export → CSV                       |
+Nel report finale scrivi solo quello che hai confermato. Alcuni risultati frequenti si controllano in pochi secondi:
 
-## FAQ
+```bash
+# Conferma le falle SMB
+nmap -Pn -p 445 --script smb-vuln-ms17-010,smb2-security-mode 192.168.56.20
 
-**Cos'è Nessus?**
-Un vulnerability scanner sviluppato da Tenable, che identifica vulnerabilità, configurazioni errate e software obsoleto su host, server e dispositivi di rete.
+# Conferma i cifrari deboli
+nmap -Pn -p 443 --script ssl-enum-ciphers 192.168.56.20
+```
 
-**A cosa serve Nessus?**
-A vulnerability assessment, patch assessment, configuration assessment, compliance assessment e validazione post-remediation.
+| Risultato di Nessus | Che cosa permette |
+| --- | --- |
+| MS17-010 (plugin 97833) | Eseguire comandi su Windows senza conoscere credenziali (la falla EternalBlue) |
+| SMB Signing not required (57608) | Inoltrare un accesso altrui verso quella macchina, cioè l'NTLM relay |
+| SWEET32 (42873) | Cifratura debole: difficile da sfruttare, di solito in fondo alla lista |
 
-**Nessus è gratuito?**
-Esiste un'edizione gratuita, Nessus Essentials, con un limite di IP scansionabili e senza template di compliance. Le edizioni Professional ed Expert sono a pagamento.
+Il secondo è segnato solo come medio, eppure in una rete Windows apre spesso la strada all'amministratore. Il colore non basta: conta che cosa puoi collegare. Il passaggio completo è nella guida a [SMB](/articoli/smb/).
 
-**Cos'è Nessus Essentials?**
-L'edizione gratuita di Nessus, pensata per lab personali e studio, con un limite sul numero di IP scansionabili e senza compliance scanning.
+### Portare i risultati in Metasploit
 
-**Come installare Nessus su Kali Linux?**
-Scarica il pacchetto `.deb` dal sito Tenable, installalo con `dpkg -i`, poi abilita e avvia il servizio con `sudo systemctl enable --now nessusd`.
+```bash
+# Importa il report in Metasploit
+msfconsole -q
+db_import /home/kali/scan.nessus
+hosts
+vulns
+services -p 445 -R
+```
 
-**Come avviare Nessus su Kali?**
-Con `sudo systemctl start nessusd`, verificabile con `sudo systemctl status nessusd`.
+Dopo `msfconsole` i comandi si scrivono dentro [Metasploit](/articoli/metasploit/), con il suo database attivo. `vulns` elenca le falle importate, `services -p 445 -R` mette gli host con quella porta aperta come bersagli del prossimo modulo.
 
-**Qual è la porta di Nessus?**
-La web UI è raggiungibile su `https://127.0.0.1:8834`.
+## Nessus come bersaglio: rubare le credenziali della scansione
 
-**Qual è la differenza tra scan credentialed e non-credentialed?**
-Il non-credentialed vede solo ciò che è esposto dalla rete (banner, porte); il credentialed accede direttamente al sistema e verifica patch e configurazioni locali, con un'accuratezza molto più alta.
+Nessus entra in tutte le macchine con un account potente. Per chi attacca è un regalo, e ci sono due strade.
 
-**Nessus può trovare le CVE?**
-Sì, i plugin sono spesso mappati direttamente a CVE specifiche, e puoi anche filtrare uno scan per verificare la presenza di una CVE puntuale (Advanced Dynamic Scan).
+**Una macchina compromessa aspetta la scansione.** Se Nessus accede in SSH con una password, un server controllato dall'attaccante può registrarla. Su Windows può catturare il tentativo di accesso, come fa Responder. Lo stesso account poi apre tutte le altre.
 
-**Nessus sostituisce Nmap?**
-No. Nmap è orientato a discovery ed enumeration, Nessus a vulnerability assessment. Si usano in combinazione, non in alternativa.
+**Il server di Nessus.** Conserva credenziali, report e l'elenco delle falle non ancora corrette. Una password debole sulla porta 8834 vale quanto una mappa della rete.
 
-**Nessus può eseguire exploit?**
-Non è il suo scopo principale: segnala condizioni potenzialmente vulnerabili, che vanno validate con strumenti dedicati (es. Metasploit) o manualmente.
+| Rischio | Difesa |
+| --- | --- |
+| Password SSH registrata da un server compromesso | Chiavi SSH protette da una frase segreta, mai password |
+| Account Windows riutilizzato altrove | Account dedicato, attivo solo durante la scansione, con Kerberos al posto di NTLM |
+| Un solo account per tutto | Account diversi per server, PC e controller di dominio |
+| Interfaccia raggiungibile da tutti | Ascolto solo in locale e accesso con tunnel SSH |
+| Report copiati in cartelle condivise | File cifrati e accesso solo a chi corregge |
 
-**Nessus può essere usato per la compliance PCI-DSS?**
-Per scan interni di preparazione sì (richiede Professional o Expert per i template dedicati), ma non sostituisce l'ASV scan esterno richiesto dallo standard PCI, che va eseguito da un vendor approvato.
+```bash
+# Nessus risponde solo in locale
+sudo /opt/nessus/sbin/nessuscli fix --set listen_address=127.0.0.1
+sudo systemctl restart nessusd
 
-**Che differenza c'è tra Nessus e Nessus Agent?**
-Nessus (scanner) opera da remoto sulla rete; Nessus Agent è installato direttamente sull'endpoint e raccoglie dati di sicurezza localmente, utile per dispositivi non sempre raggiungibili in rete.
+# Dal tuo computer apri un tunnel verso il server
+ssh -L 8834:127.0.0.1:8834 USERNAME@SERVER_IP
+```
 
-**Quanto dura una scansione Nessus?**
-Dipende da range di porte, numero di host e se è credentialed. Un Basic Network Scan su una rete di medie dimensioni con porte default richiede da minuti a circa un'ora; un full port scan (1-65535) richiede molto di più.
+Gli ultimi due passaggi lasciano la pagina raggiungibile solo dal server: la apri dal tuo computer, attraverso il tunnel, su `localhost:8834`.
 
-## Fonti ufficiali
+### Accorgersi di una scansione Nessus nella propria rete
 
-* [Tenable Nessus Documentation](https://docs.tenable.com/nessus/): documentazione ufficiale completa
-* [Nessus Scan Tuning Guide](https://docs.tenable.com/quick-reference/nessus-scan-tuning/): riferimento per la riduzione dei falsi positivi
-* [Tenable – Download Nessus](https://www.tenable.com/downloads/nessus): pagina ufficiale di download
-* [PCI Security Standards Council](https://www.pcisecuritystandards.org/): riferimento ufficiale per i requisiti PCI-DSS e ASV
-* [ADHDecode – Vulnerability Scanning: Nessus CVSS Triage](https://adhdecode.com/network-security/network-penetration-testing/network-vulnerability-scanning-nessus/): riflessione pratica su falsi positivi/negativi e tuning in ambienti reali
-* [Jonathan's Blog – Nessus Tutorial](https://jonathansblog.co.uk/vulnerability-scanning-with-nessus-tutorial): guida indipendente con note operative su safe checks e performance
+Una scansione fa rumore: un solo indirizzo prova migliaia di porte su molte macchine e lascia tentativi di accesso in serie. Registra l'indirizzo e gli orari del tuo scanner. Se vedi lo stesso comportamento da un altro indirizzo o fuori orario, trattalo come un attacco.
+
+## Nessus, Nmap, OpenVAS o Nuclei?
+
+| Strumento | Dove è forte | Limite |
+| --- | --- | --- |
+| Nessus | Tante falle note, controlli con credenziali, report pronto | 5 IP nella versione gratuita |
+| Nmap | Porte, servizi e prove mirate | Non è un archivio completo di falle |
+| OpenVAS (Greenbone) | Alternativa libera, nata dal codice di Nessus 2 | Più lavoro per installarlo e mantenerlo |
+| Nuclei | Falle web ed esposizioni recenti, velocissimo | Vede poco dentro il sistema |
+
+Per studiare bastano Nessus Essentials e Nmap. Per un sito aggiungi [Nuclei](/articoli/nuclei/), per una rete grande senza budget prova OpenVAS. Nessus fino al 2005 era libero: OpenVAS continua da quella versione.
+
+## Problemi comuni di Nessus
+
+| Problema | Soluzione |
+| --- | --- |
+| La pagina sulla porta 8834 non si apre | Controlla il servizio `nessusd` e usa `https`, non `http` |
+| New Scan non è disponibile | I plugin si stanno ancora preparando: aspetta |
+| Host accesi segnati come spenti | Spegni **Ping the remote host** in Host Discovery |
+| Limite di host raggiunto | Hai già scansionato 5 indirizzi: aspetta 90 giorni o cambia licenza |
+| Scansione Linux lentissima | Il prompt `PS1` dell'utente deve avere almeno quattro caratteri |
+
+Hai dimenticato la password? Si cambia da terminale, senza reinstallare:
+
+```bash
+# Trova il tuo utente e cambia la password
+sudo /opt/nessus/sbin/nessuscli lsuser
+sudo /opt/nessus/sbin/nessuscli chpasswd USERNAME
+```
+
+Nessus aggiorna i plugin da solo ogni giorno. Per farlo subito:
+
+```bash
+# Aggiorna solo i plugin
+sudo /opt/nessus/sbin/nessuscli update --plugins-only
+```
+
+## Domande frequenti su Nessus
+
+### Qual è la differenza tra Nessus e Tenable?
+
+Tenable è l'azienda, Nessus il suo scanner. Tenable Vulnerability Management è invece la piattaforma cloud che raccoglie i risultati di molti scanner.
+
+### Che cos'è Nessus Agent?
+
+È un piccolo programma installato sulla macchina da controllare, che fa i controlli dall'interno e manda i risultati. È utile per i portatili spesso fuori dalla rete e non richiede di inserire credenziali, ma non fa parte della versione gratuita.
+
+### Nessus può bloccare un server?
+
+È raro, ma può succedere con apparecchi vecchi o industriali. Lascia attivi i controlli sicuri, non aumentare la velocità e concorda un orario.
+
+### Nessus funziona senza Internet?
+
+Sì con Professional ed Expert, che hanno la registrazione offline. Nessus Essentials non la supporta.
+
+### Posso scansionare qualsiasi indirizzo?
+
+No. Solo macchine tue oppure di chi ti ha autorizzato per iscritto: una scansione non richiesta può bloccare un servizio e portarti problemi legali.
+
+### Che cosa significa il nome Nessus?
+
+È il nome inglese di Nesso, il centauro ucciso da Ercole nella mitologia greca.
+
+## Fonti
+
+- [Tenable Nessus: edizioni, limiti, modelli di scansione](https://docs.tenable.com/nessus/Content/GettingStarted.htm)
+- [Installare Tenable Nessus: Linux, Windows, Docker, offline](https://docs.tenable.com/nessus/Content/InstallNessus.htm)
+- [Tenable Nessus: creare una scansione, discovery, plugin, gravità](https://docs.tenable.com/nessus/Content/CreateAScan.htm)

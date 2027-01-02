@@ -1,7 +1,7 @@
 {{ define "main" }}
 
 {{/* hero */}}
-{{ partial "shared/hero.html" (dict "title" .Title "description" .Description "page" .) }}
+{{ partial "shared/hero.html" (dict "title" (partial "seo/h1.html" .) "description" .Description "page" .) }}
 {{/* /hero */}}
 
 {{/* ================= DONAZIONI ================= */}}
@@ -62,7 +62,7 @@
             type="button"
             data-copy-target="btcAddress"
             class="mt-auto w-full rounded-md border border-primary text-primary font-bold hover:bg-primary hover:text-light transition-colors py-2 uppercase cursor-pointer">
-            Copia indirizzo
+            {{ T "copia_indirizzo" }}
           </button>
         </article>
       </li>
@@ -98,7 +98,7 @@
             target="_blank"
             rel="noopener"
             class="mt-auto w-full rounded-md bg-primary text-light font-bold hover:bg-light hover:text-primary transition-colors py-2 uppercase cursor-pointer text-center">
-            Dona con PayPal
+            {{ T "dona_paypal" }}
           </a>
         </article>
       </li>
@@ -139,7 +139,7 @@
             type="button"
             data-copy-target="xmrAddress"
             class="mt-auto w-full rounded-md border border-primary text-primary font-bold hover:bg-primary hover:text-light transition-colors py-2 uppercase cursor-pointer">
-            Copia indirizzo
+            {{ T "copia_indirizzo" }}
           </button>
         </article>
       </li>
@@ -258,8 +258,8 @@
     </ul>
 
     <div class="mt-10 flex flex-wrap justify-center gap-5">
-      {{ partial "components/button.html" (dict "primary" "true" "link" "true" "label" "Contattaci" "url" "/contatto/") }}
-      {{ partial "components/button.html" (dict "link" "true" "label" "Leggi gli articoli" "url" "/articoli/") }}
+      {{ partial "components/button.html" (dict "primary" "true" "link" "true" "label" (T "contattaci") "url" "/contatto/") }}
+      {{ partial "components/button.html" (dict "link" "true" "label" (T "leggi_gli_articoli") "url" "/articoli/") }}
     </div>
   </div>
 </section>

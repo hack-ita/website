@@ -418,4 +418,4 @@ Tutto ciò che un'azienda gestisce: stipendi e dati HR di tutti i dipendenti, fa
 
 Riferimento: SAP Security Notes, OWASP SAP Security, pysap, ERPScan, HackTricks SAP. Uso esclusivo in ambienti autorizzati.
 
-> SAP è il cuore della tua azienda — e l'utente SAP\* ha ancora la password del 1992? [Penetration test SAP HackIta](/servizi) specializzato in ambienti ERP enterprise. Per padroneggiare l'exploitation SAP: [formazione 1:1 avanzata](/formazione).
+> SAP è il cuore della tua azienda — e l'utente SAP\* ha ancora la password del 1992? [Penetration test SAP HackIta](/servizi/penetration-testing/) specializzato in ambienti ERP enterprise. Per padroneggiare l'exploitation SAP: [formazione 1:1 avanzata](/servizi/formazione/).

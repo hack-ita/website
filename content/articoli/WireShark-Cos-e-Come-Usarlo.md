@@ -1,11 +1,11 @@
 ---
-title: 'Wireshark per Pentesting: Filtri, NTLM, DNS e TCP Stream'
+title: "Wireshark: cos'è, download, filtri e come si usa"
 slug: wireshark
-description: 'Wireshark per ethical hacking: filtri avanzati, NTLM, DNS e TCP Stream. Scopri come isolare traffico, leggere sessioni e trovare indicatori utili in lab e HTB.'
+description: "Wireshark spiegato semplice: download, prima cattura e filtri per IP, porta e protocollo. Poi password in chiaro, hash NTLM, HTTPS e segnali di un attacco."
 image: /wireshark-guide-network-protocol-analyzer-hackita (1).webp
 draft: false
 date: 2026-01-20T00:00:00.000Z
-lastmod: 2026-08-06T00:00:00.000Z
+lastmod: 2027-01-01T00:00:00.000Z
 categories:
   - tools
 subcategories:
@@ -14,605 +14,346 @@ tags:
   - Wireshark
 featured: false
 ---
+**Wireshark è il programma gratuito che mostra tutto quello che passa sulla tua rete, pacchetto per pacchetto.** Qui lo installi, fai la prima cattura e impari i filtri che servono davvero. Poi vedi come si usa in un penetration test per trovare password, file e hash, e come riconoscere un attacco in corso.
 
-# Wireshark per Ethical Hacking: Filtri Avanzati, NTLM, DNS, SMB e TCP Stream
+## Cos'è Wireshark e a cosa serve
 
-Wireshark serve a isolare il traffico rilevante con filtri mirati, estrarre credenziali da protocolli in chiaro (HTTP, FTP, NTLM) e ricostruire sessioni complete con il Follow TCP Stream. Durante un internal assessment, hai accesso a un segmento di rete o hai compromesso una workstation: Wireshark diventa i tuoi occhi sul traffico, cattura credenziali in transito, decodifica protocolli legacy e mappa comunicazioni interne critiche. Questa guida copre l'uso offensivo del packet analysis, da reconnaissance a evidence collection, con i filtri pronti all'uso per HTB, CTF e assessment autorizzati.
+Wireshark è uno **sniffer**, cioè un programma che registra i pacchetti che passano dalla scheda di rete e te li mostra in chiaro, uno per uno. È gratuito, open source e nella versione che scarichi non manca niente. Un tempo si chiamava Ethereal.
 
-## Cos'è Wireshark e a cosa serve nel pentesting
+Serve a tre cose:
 
-Wireshark è un analizzatore di protocolli di rete open source che permette di catturare e ispezionare il traffico pacchetto per pacchetto. In ambito offensive security serve a intercettare credenziali in chiaro, analizzare handshake di autenticazione (NTLM, Kerberos), ricostruire sessioni applicative e identificare protocolli vulnerabili ancora attivi in rete.
+- **Capire un guasto**: vedi quale pacchetto si perde e chi non risponde.
+- **Attaccare in un test autorizzato**: trovi password in chiaro, hash e file che passano sulla rete.
+- **Difendere**: riconosci scansioni, ARP spoofing e malware che chiama casa.
 
-## Flusso Operativo in 7 Step
+Gli hacker lo usano per la seconda voce: su una rete dove hanno già messo piede, ascoltano e raccolgono credenziali senza fare rumore.
 
-1. **Setup di Cattura Mirata:** configurazione di catture filtrate su interfacce critiche con filtri BPF.
-2. **Filtraggio per Protocollo:** display filter avanzati per protocolli in chiaro e sessioni di autenticazione.
-3. **Raccolta Credenziali:** estrazione da HTTP, FTP, Telnet, SMTP e handshake SMB/NTLM.
-4. **Ricostruzione degli Stream:** Follow TCP/HTTP Stream per ricostruire sessioni complete.
-5. **Estrazione File e Artefatti:** recupero file trasferiti via Export Objects.
-6. **Intelligence di Rete:** mappatura comunicazioni interne per pianificare il pivot.
-7. **Stealth ed Elusione del Rilevamento:** minimizzare l'impronta di cattura.
+Una cosa che Wireshark non fa: non buca niente da solo. Legge soltanto quello che arriva alla tua scheda.
 
-***
+## Wireshark download: Windows, Mac, Linux e Portable
 
-## Wireshark vs tcpdump vs tshark vs dumpcap: quando usare cosa
+Scaricalo solo dal sito ufficiale, **wireshark.org**. Al momento la versione stabile è la 5.0.1.
 
-Sono tool complementari, non alternativi. In un assessment reale li usi insieme: `dumpcap`/`tcpdump` per catturare in background senza overhead grafico, `tshark` per filtrare e automatizzare in pipeline, Wireshark per l'analisi visuale approfondita.
+| Sistema | Che cosa scaricare |
+| --- | --- |
+| Windows | Windows x64 Installer, oppure Arm64 se hai un processore ARM |
+| Mac | macOS Universal Disk Image |
+| Linux | Il pacchetto della tua distribuzione |
+| Chiavetta USB | Windows x64 PortableApps |
 
-| Tool                                                | Interfaccia | Punto di forza                                    | Quando usarlo                                              |
-| --------------------------------------------------- | ----------- | ------------------------------------------------- | ---------------------------------------------------------- |
-| **Wireshark**                                       | GUI         | Analisi visuale, Follow Stream, Export Objects    | Analisi approfondita post-cattura, ricostruzione sessioni  |
-| **[tshark](/articoli/tshark/)**   | CLI         | Stessa engine di Wireshark, scriptabile           | Automazione, parsing in pipeline, ambienti senza GUI       |
-| **[tcpdump](/articoli/tcpdump/)** | CLI         | Leggero, presente ovunque su Linux                | Cattura rapida su host remoto/compromesso via SSH          |
-| **dumpcap**                                         | CLI         | Solo cattura, motore di Wireshark senza dissector | Cattura long-running a basso overhead, poi analisi offline |
+Su Windows accetta anche **Npcap** durante l'installazione: è il componente che cattura i pacchetti. Senza, puoi aprire file già salvati ma non registrare dal vivo.
 
-Workflow tipico: `tcpdump`/`dumpcap` sul target per catturare senza appesantire la macchina compromessa → trasferisci il `.pcapng` in locale → apri con Wireshark per l'analisi fine.
+### Installare Wireshark su Ubuntu, Debian e Kali Linux
 
-***
-
-## Fase 1: Ricognizione ed Enumerazione
-
-**Scenario:** accesso iniziale a una workstation in segmento interno. Devi capire cosa c'è in rete senza generare traffico attivo.
-
-**Configurazione permessi per cattura non privilegiata:**
+Su Kali di solito c'è già. Su Ubuntu e Debian bastano questi comandi:
 
 ```bash
-sudo usermod -a -G wireshark $USER
-newgrp wireshark
+sudo apt update && sudo apt install wireshark
+sudo dpkg-reconfigure wireshark-common
+sudo usermod -aG wireshark $USER
 ```
 
-**Identificazione interfacce di rete attive:**
+Il secondo comando chiede se anche gli utenti normali possono catturare: rispondi **Sì**. Il terzo ti aggiunge al gruppo giusto. Poi esci e rientra nella sessione, altrimenti non vedrai le interfacce.
 
-```bash
-ip -br addr show
-```
+### Wireshark Portable, Android, iPhone e online
 
-**Capture filter BPF per isolare subnet target:**
+| Che cosa cerchi | Come si fa |
+| --- | --- |
+| Wireshark Portable | È la versione PortableApps per Windows. Per catturare dal vivo serve comunque Npcap |
+| Wireshark per Android | Non esiste un'app ufficiale. PCAPdroid cattura il traffico del telefono senza root e salva un file da aprire sul PC |
+| Wireshark per iPhone | Serve un Mac: colleghi il telefono via USB e crei l'interfaccia `rvi0` con `rvictl` |
+| Wireshark online | Ci sono siti che analizzano un file caricato. Evitali con traffico vero: dentro possono esserci password |
 
-```bash
-dumpcap -i eth0 -f "net 192.168.1.0/24" -w initial_capture.pcapng
-```
-
-**Display filter per traffico verso servizi specifici:**
-
-```
-tcp.port == 445 or tcp.port == 3389 or tcp.port == 22 or tcp.port == 23
-```
-
-**Identificazione comunicazioni DNS interne:**
-
-```
-dns and ip.src == 192.168.1.0/24
-```
-
-**Analisi broadcast/multicast traffic:**
-
-```
-(arp or icmp) and not icmp.type == 8
-```
-
-**Cattura mirata su interfaccia VPN (HTB/PG):**
+Su Mac, con l'iPhone collegato:
 
 ```bash
-wireshark -k -i tun0
+rvictl -s DEVICE_UDID
+sudo tcpdump -i rvi0 -w trace.pcap
 ```
 
-**Capture filter per escludere traffico non rilevante:**
+Diffida degli APK che si chiamano «Wireshark»: non arrivano dal progetto.
 
-```bash
-dumpcap -i eth0 -f "not port 53 and not arp" -w filtered_traffic.pcapng
-```
+## Come usare Wireshark: la prima cattura
 
-***
+1. Apri Wireshark e fai doppio clic sull'interfaccia che mostra traffico: Wi-Fi, `eth0` oppure `tun0` se usi una VPN da laboratorio.
+2. Apri un sito o lancia il comando che vuoi osservare.
+3. Premi il quadrato rosso per fermare la cattura.
+4. Scrivi un filtro in alto, per esempio `dns`, e premi Invio.
+5. Salva con **File**, **Save As**: ottieni un file `.pcapng` da riaprire quando vuoi.
 
-## Fase 2: Sfruttamento Iniziale - Raccolta Credenziali
+La finestra ha tre parti. In alto c'è l'elenco dei pacchetti. Sotto trovi il pacchetto scelto, diviso per livelli: Ethernet, IP, TCP, applicazione. Nell'ultima ci sono i byte veri.
 
-**Cattura traffico HTTP in chiaro:**
+Prima di leggere i singoli pacchetti guarda il quadro generale, nel menu **Statistics**:
 
-```bash
-dumpcap -i eth0 -f "port 80" -w http_clear.pcapng
-```
+- **Protocol Hierarchy** dice quali protocolli ci sono. Se compare FTP o Telnet, parti da lì.
+- **Conversations** mostra chi parla con chi e quanto.
+- **Endpoints** elenca tutte le macchine viste.
 
-**Display filter per richieste POST (login form):**
+## Perché vedo solo il mio traffico?
 
-```
-http.request.method == "POST"
-```
+Perché lo switch consegna a ogni porta solo i pacchetti destinati a quella macchina. Da un computer qualsiasi vedi il tuo traffico più i messaggi inviati a tutti, come ARP e LLMNR. La **modalità promiscua**, che accetta anche i pacchetti destinati ad altri, non basta: quei pacchetti non arrivano proprio.
 
-**Estrazione credenziali HTTP Basic Auth:**
+Per vedere il resto hai tre strade:
 
-```
-http.authorization contains "Basic"
-```
+| Strada | Quando si usa |
+| --- | --- |
+| Porta mirror dello switch | Sei chi gestisce la rete: lo switch copia il traffico su una porta |
+| Cattura sulla macchina giusta | Hai già accesso al server o al PC che ti interessa |
+| ARP spoofing | In un test autorizzato: convinci la vittima che il router sei tu |
 
-**Decodifica Base64 HTTP Basic in Wireshark:**
+![Con l'ARP spoofing il traffico passa prima da te](data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYwIDQ5MSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZGF0YS1zcGVjPSJbJnF1b3Q7c2VxdWVuY2UmcXVvdDssIFsmcXVvdDtWaXR0aW1hIHwgVHUgY29uIFdpcmVzaGFyayB8IFJvdXRlciZxdW90OywgJnF1b3Q7MiAmZ3Q7IDEgfCBEaWNpIGRpIGVzc2VyZSBpbCByb3V0ZXImcXVvdDssICZxdW90OzEgJmd0OyAyIHwgVGkgbWFuZGEgaWwgc3VvIHRyYWZmaWNvJnF1b3Q7LCAmcXVvdDsyICZndDsgMyB8IExvIGlub2x0cmkmcXVvdDssICZxdW90OzMgJmd0OyAyIHwgUmlzcG9zdGEgZGVsIHNlcnZlciZxdW90OywgJnF1b3Q7MiAmZ3Q7IDEgfCBMYSBjb25zZWduaSZxdW90O11dIj4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImFycm93IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjZmZmZmZmIi8+CiAgICA8L21hcmtlcj4KICAgIDxtYXJrZXIgaWQ9ImFycm93UmVkIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI4IiBtYXJrZXJIZWlnaHQ9IjgiIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjZmYwMTAzIi8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSI0OTEiIGZpbGw9IiM2YjAwMDEiLz4KICA8bGluZSB4MT0iMTAxLjMzMyIgeTE9IjEwMCIgeDI9IjEwMS4zMzMiIHkyPSI0NzkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiLz4KICA8bGluZSB4MT0iMjgwIiB5MT0iMTAwIiB4Mj0iMjgwIiB5Mj0iNDc5IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNiw0Ii8+CiAgPGxpbmUgeDE9IjQ1OC42NjciIHkxPSIxMDAiIHgyPSI0NTguNjY3IiB5Mj0iNDc5IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNiw0Ii8+CiAgPHJlY3QgeD0iNjEuNTY1OSIgeT0iMTE0IiB3aWR0aD0iMjU4LjIwMiIgaGVpZ2h0PSIzNSIgcng9IjYiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSIxOTAuNjY3IiB5PSIxMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPjEuIERpY2kgZGkgZXNzZXJlIGlsIHJvdXRlcjwvdGV4dD4KICA8bGluZSB4MT0iMjgwIiB5MT0iMTYzIiB4Mj0iMTA1LjMzMyIgeTI9IjE2MyIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHJlY3QgeD0iNjEuMTgwNyIgeT0iMTg3IiB3aWR0aD0iMjU4Ljk3MiIgaGVpZ2h0PSIzNSIgcng9IjYiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSIxOTAuNjY3IiB5PSIyMDkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPjIuIFRpIG1hbmRhIGlsIHN1byB0cmFmZmljbzwvdGV4dD4KICA8bGluZSB4MT0iMTAxLjMzMyIgeTE9IjIzNiIgeDI9IjI3NiIgeTI9IjIzNiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHJlY3QgeD0iMzAzLjIxMyIgeT0iMjYwIiB3aWR0aD0iMTMyLjI0MSIgaGVpZ2h0PSIzNSIgcng9IjYiIGZpbGw9IiMwMDAwMDAiLz4KICA8dGV4dCB4PSIzNjkuMzMzIiB5PSIyODIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPjMuIExvIGlub2x0cmk8L3RleHQ+CiAgPGxpbmUgeDE9IjI4MCIgeTE9IjMwOSIgeDI9IjQ1NC42NjciIHkyPSIzMDkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjI1NC42NzgiIHk9IjMzMyIgd2lkdGg9IjIyOS4zMTIiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMzY5LjMzMyIgeT0iMzU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj40LiBSaXNwb3N0YSBkZWwgc2VydmVyPC90ZXh0PgogIDxsaW5lIHgxPSI0NTguNjY3IiB5MT0iMzgyIiB4Mj0iMjg0IiB5Mj0iMzgyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIxMTEuNjQyIiB5PSI0MDYiIHdpZHRoPSIxNTguMDUiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMTkwLjY2NyIgeT0iNDI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj41LiBMYSBjb25zZWduaTwvdGV4dD4KICA8bGluZSB4MT0iMjgwIiB5MT0iNDU1IiB4Mj0iMTA1LjMzMyIgeTI9IjQ1NSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgPHJlY3QgeD0iMjAiIHk9IjI0IiB3aWR0aD0iMTYyLjY2NyIgaGVpZ2h0PSI3NiIgcng9IjgiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHRleHQgeD0iMTAxLjMzMyIgeT0iNjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPlZpdHRpbWE8L3RleHQ+CiAgPHJlY3QgeD0iMTk4LjY2NyIgeT0iMjQiIHdpZHRoPSIxNjIuNjY3IiBoZWlnaHQ9Ijc2IiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIyODAiIHk9IjU2LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPlR1IGNvbjwvdGV4dD4KICA8dGV4dCB4PSIyODAiIHk9IjgxLjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPldpcmVzaGFyazwvdGV4dD4KICA8cmVjdCB4PSIzNzcuMzMzIiB5PSIyNCIgd2lkdGg9IjE2Mi42NjciIGhlaWdodD0iNzYiIHJ4PSI4IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjQ1OC42NjciIHk9IjY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj5Sb3V0ZXI8L3RleHQ+Cjwvc3ZnPgo=)
 
-1. Clicca sul pacchetto con Authorization header
-2. `File → Export Packet Bytes → Decode As → Base64`
-3. Analizza l'output per username:password
-
-**Cattura sessioni FTP con credenziali:**
-
-```bash
-dumpcap -i eth0 -f "port 21" -w ftp_sessions.pcapng
-```
-
-**Display filter per comandi FTP sensibili:**
-
-```
-ftp.request.command == "USER" or ftp.request.command == "PASS"
-```
-
-**Analisi traffico Telnet per credenziali:**
-
-```
-telnet and telnet.data
-```
-
-**Cattura autenticazioni SMTP:**
+Il primo comando fa passare i pacchetti verso il router, così la vittima non resta senza rete. Il secondo avvia l'inganno: qui `192.168.56.20` è la vittima e `192.168.56.1` il router.
 
 ```bash
-dumpcap -i eth0 -f "port 25" -w smtp_auth.pcapng
+sudo sysctl -w net.ipv4.ip_forward=1
+sudo arpspoof -i eth0 -t 192.168.56.20 -r 192.168.56.1
 ```
 
-**Display filter per SMTP AUTH:**
+Le altre tecniche sono nella guida allo [sniffing di rete](/articoli/sniffing/).
 
+## Filtri Wireshark: cattura e visualizzazione
+
+Wireshark ha due tipi di filtro con due scritture diverse. Confonderli è l'errore più comune.
+
+| Tipo | Quando agisce | Esempio |
+| --- | --- | --- |
+| Filtro di cattura | Prima: quello che escludi non viene salvato | `host 192.168.56.20 and port 80` |
+| Filtro di visualizzazione | Dopo: nasconde, ma i pacchetti restano nel file | `ip.addr == 192.168.56.20 && tcp.port == 80` |
+
+Nel dubbio cattura tutto e filtra dopo. Il filtro di cattura serve quando la rete è molto carica o quando vuoi togliere la tua sessione SSH con `not port 22`.
+
+### Filtrare per indirizzo IP
+
+| Che cosa vuoi vedere | Filtro |
+| --- | --- |
+| Tutto il traffico di un IP | `ip.addr == 192.168.56.20` |
+| Solo IP sorgente | `ip.src == 192.168.56.20` |
+| Solo IP di destinazione | `ip.dst == 192.168.56.20` |
+| Una sottorete intera | `ip.addr == 192.168.56.0/24` |
+| Il dialogo fra due macchine | `ip.addr == 192.168.56.10 && ip.addr == 192.168.56.20` |
+
+### Filtrare per porta e per protocollo
+
+| Che cosa vuoi vedere | Filtro |
+| --- | --- |
+| Una porta TCP | `tcp.port == 443` |
+| Porta sorgente | `tcp.srcport == 443` |
+| Porta di destinazione | `tcp.dstport == 80` |
+| Una porta UDP | `udp.port == 53` |
+| Più porte insieme | `tcp.port in {80, 443, 8080}` |
+| Un protocollo | `http`, `dns`, `dhcp`, `arp`, `icmp`, `tls`, `quic` |
+
+Se cerchi HTTPS, il nome del filtro è `tls`. Una parte dei siti però usa HTTP/3, che viaggia su UDP: aggiungi `quic` o non la vedrai.
+
+### Filtrare per MAC address, testo e con AND, OR, NOT
+
+| Che cosa vuoi vedere | Filtro |
+| --- | --- |
+| Un MAC address | `eth.addr == 02:00:00:00:00:01` |
+| Un produttore di schede | `eth.addr[0:3] == 02:00:00` |
+| Una parola nel pacchetto | `frame contains "password"` |
+| Una parola, maiuscole o minuscole | `frame matches "(?i)passw"` |
+| Due condizioni insieme (AND) | `ip.addr == 192.168.56.20 && tcp.port == 443` |
+| Una delle due (OR) | `tcp.port == 80 or tcp.port == 443` |
+| Tutto tranne il rumore (NOT) | `!(arp or dns)` |
+
+I primi tre byte del MAC si chiamano **OUI** e dicono chi ha prodotto la scheda. Wireshark mostra già il nome del produttore; per un indirizzo solo c'è lo strumento OUI Lookup su wireshark.org. Un MAC può essere falsificato, quindi prendilo come indizio.
+
+> **Attenzione a `!=`**: dalla versione 3.6 `ip.addr != 192.168.56.20` esclude davvero quell'indirizzo. Nelle guide vecchie trovi scritto il contrario.
+
+## Trovare password in chiaro con Wireshark
+
+Alcuni protocolli mandano nome utente e password senza cifrarli. Questi filtri ti portano direttamente al pacchetto giusto:
+
+| Protocollo | Filtro | Che cosa trovi |
+| --- | --- | --- |
+| HTTP, modulo di login | `http.request.method == "POST"` | I campi del modulo |
+| HTTP Basic | `http.authbasic` | Utente e password già decodificati |
+| Cookie | `http.cookie or http.set_cookie` | La sessione da riusare |
+| FTP | `ftp.request.command in {"USER", "PASS"}` | Le credenziali |
+| Telnet | `telnet` | Tutto quello che viene digitato |
+| POP3 | `pop.request.command == "PASS"` | La password della posta |
+| IMAP | `imap.request contains "LOGIN"` | Utente e password |
+| SMTP | `smtp.req.command == "AUTH"` | Credenziali in Base64 |
+| SNMP | `snmp.community` | La community string, che vale come password |
+| LDAP | `ldap.simple` | Password del bind semplice |
+
+Trovato il pacchetto, clic destro, **Follow**, **TCP Stream**: Wireshark rimonta tutta la conversazione. Questa è una sessione FTP di laboratorio:
+
+```text
+220 pyftpdlib 2.2.0 ready.
+USER labuser
+331 Username ok, send password.
+PASS LabPass123
+230 Login successful.
 ```
-smtp.req.command == "AUTH"
-```
 
-Se durante un internal assessment ottieni una shell su una workstation Windows, Wireshark permette di identificare autenticazioni NTLM, protocolli legacy e comunicazioni interne senza generare traffico aggiuntivo — è l'approccio passivo per eccellenza prima di passare a tecniche attive come [Responder](/articoli/responder/) o mitm6.
-
-**Analisi handshake [SMB](/articoli/smb/)/NTLM:**
-
-```
-smb2 or ntlmssp
-```
-
-**Identificazione NTLMSSP Authentication:**
-
-```
-ntlmssp.auth
-```
-
-**Estrazione challenge-response NTLM per offline cracking:**
-
-1. Filtra: `ntlmssp`
-2. Clic destro sul pacchetto NTLMSSP → Follow → TCP Stream
-3. Cerca i blocchi `NTLMSSP_CHALLENGE` e `NTLMSSP_AUTH`
-4. Estrai NT/LM hash per strumenti come Hashcat
-
-Se intercetti un handshake NTLM completo puoi valutare anche il relay invece del solo cracking offline — approfondisci in [NTLM Relay](/articoli/ntlm-relay/).
-
-**Ricerca token in header HTTP:**
-
-```
-http contains "Authorization: Bearer" or http contains "session="
-```
-
-**Cattura cookie di sessione:**
-
-```
-http.cookie
-```
-
-***
-
-## Fase 3: Post-Compromissione e Analisi dei Protocolli
-
-**Analisi traffico da host remoto via SSH tunnel:**
+Con un file grande conviene [TShark](/articoli/tshark/), la versione da terminale. Il primo comando elenca le credenziali trovate, il secondo estrae i moduli di login:
 
 ```bash
-ssh user@target-host "sudo tcpdump -i eth0 -U -w -" | wireshark -k -i -
+tshark -r lab.pcapng -q -z credentials
+tshark -r lab.pcapng -Y 'http.request.method == "POST"' -T fields -e urlencoded-form.key -e urlencoded-form.value
 ```
 
-**Display filter per servizi database:**
-
-```
-tcp.port == 1433 or tcp.port == 3306 or tcp.port == 5432
-```
-
-**Ricerca query SQL in chiaro:**
-
-```
-mysql.query or pgsql.type == "Q"
+```text
+Packet     Protocol         Username         Info
+------     --------         --------         --------
+4          HTTP basic auth  labuser
+31         FTP              labuser          Username in packet: 28
 ```
 
-**Analisi traffico SNMP con community string:**
+La prima colonna è il numero del pacchetto: aprilo in Wireshark e leggi la password.
 
-```
-snmp and snmp.community
-```
+## Estrarre i file da una cattura
 
-**Identificazione configurazioni trasferite in chiaro:**
-
-```
-http contains "config" or ftp-data contains "password"
-```
-
-**Cattura traffico TFTP per file transfer:**
+Se un file è passato senza cifratura, Wireshark lo ricompone. Vai su **File**, **Export Objects** e scegli HTTP, SMB, FTP-DATA o TFTP. Da terminale:
 
 ```bash
-dumpcap -i eth0 -f "port 69" -w tftp_transfers.pcapng
+mkdir -p http-files smb-files
+tshark -r lab.pcapng -q --export-objects http,http-files
+tshark -r lab.pcapng -q --export-objects smb,smb-files
 ```
 
-**Display filter per TFTP operations:**
+Cerca script, configurazioni e backup: spesso contengono altre password. Il filtro `smb2.filename` mostra i nomi dei file aperti sulle condivisioni [SMB](/articoli/smb/). Apri quello che estrai in una macchina virtuale: può essere malware.
 
-```
-tftp.opcode == 1 or tftp.opcode == 2
-```
+## Ricavare un hash NTLMv2 da Wireshark
 
-**Analisi protocolli industrial/OT in chiaro:**
+Quando Windows si autentica con [NTLM](/articoli/ntlm/), la password non passa in chiaro. Passa però una risposta calcolata dalla password, e quella si può attaccare offline. Servono due pacchetti: la sfida del server e la risposta del client, che trovi con `ntlmssp.messagetype == 0x00000003`.
 
-```
-modbus or enip
-```
-
-**Estrazione file da HTTP con Export Objects:**
-
-1. `File → Export Objects → HTTP...`
-2. Filtra per tipo (exe, zip, config)
-3. Salva e analizza offline
-
-**Ricostruzione file binari da TCP Stream:**
-
-1. Follow TCP Stream
-2. Imposta "Show data as" → "Raw"
-3. Salva come file binario
-4. Verifica magic bytes e tipo file
-
-***
-
-## Fase 4: Intelligence per il Movimento Laterale
-
-**Mappatura conversazioni tra host interni:**
-
-```
-ip.addr == 192.168.1.50 and ip.addr == 192.168.1.100
-```
-
-**Analisi statistiche comunicazioni:**
-
-1. `Statistics → Conversations`
-2. Filtra per protocollo TCP/IP
-3. Identifica host con più connessioni
-
-**Identificazione trust relationship:**
-
-```
-tcp.flags.syn == 1 and tcp.flags.ack == 0 and ip.src == 192.168.1.50
-```
-
-**Display filter per sessioni RDP:**
-
-```
-tcp.port == 3389
-```
-
-**Filtro per traffico [Kerberos](/articoli/kerberos/):**
-
-```
-kerberos
-```
-
-**Analisi JA3 fingerprint per client identification:**
-
-```
-tls.handshake.ja3
-```
-
-**Identificazione SNI in TLS handshake:**
-
-```
-tls.handshake.extensions_server_name
-```
-
-**Cattura beaconing pattern:**
-
-```
-dns.qry.type == 1 and frame.time_delta > 60
-```
-
-**Analisi timing per C2 detection:**
-
-```
-tcp.time_delta > 5 and tcp.len > 0
-```
-
-**Ricerca DNS tunneling indicator:**
-
-```
-dns.qry.name.len > 50 or dns.count.queries > 5
-```
-
-***
-
-## Fase 5: Rilevamento e Hardening
-
-**Rilevamento promiscuous mode via network:**
-
-```
-eth.dst == ff:ff:ff:ff:ff:ff and arp.proto.type == 0x0806
-```
-
-**Monitoraggio ARP anomalies:**
-
-```
-arp.duplicate-address-detected or arp.isgratuitous
-```
-
-**Detect SPAN/Mirror port configurations:**
-
-```
-tcp.analysis.duplicate_ack or tcp.analysis.retransmission
-```
-
-**Hardening: disabilitazione protocolli insecure:**
+Questi comandi prendono i pezzi e li mettono nel formato di Hashcat. Vanno bene per un file con **una sola** autenticazione; se ce ne sono di più, isola prima la conversazione.
 
 ```bash
-systemctl disable --now telnet.socket
-systemctl disable --now vsftpd
+chal=$(tshark -r lab.pcapng -Y 'ntlmssp.messagetype == 0x00000002' -T fields -e ntlmssp.ntlmserverchallenge)
+tshark -r lab.pcapng -Y 'ntlmssp.messagetype == 0x00000003' -T fields -e ntlmssp.auth.username -e ntlmssp.auth.domain -e ntlmssp.ntlmv2_response.ntproofstr -e ntlmssp.auth.ntresponse | awk -v c="$chal" '{print $1"::"$2":"c":"$3":"substr($4,33)}' > hash.txt
+hashcat -m 5600 hash.txt /usr/share/wordlists/rockyou.txt
 ```
 
-**Configurazione EDR per monitorare Npcap/WinPcap:**
+In laboratorio, con TShark 4.2.2, l'hash ottenuto così è stato craccato con Hashcat e ha restituito la password usata per la prova. Se la password è lunga e casuale, invece, non uscirà.
 
-* Monitor registry: `HKLM\SYSTEM\CurrentControlSet\Services\NPF`
-* File system: `C:\Windows\System32\drivers\npf.sys`
-* Process creation: `windump.exe`, `dumpcap.exe`
+Due filtri simili, utili in Active Directory:
 
-**Network segmentation detection via TTL analysis:**
+- `kerberos.msg_type == 13 && kerberos.etype == 23` mostra i ticket di servizio con cifratura RC4, quelli cercati nel Kerberoasting. Il resto è nella guida a [Kerberos](/articoli/kerberos/).
+- `llmnr or nbns or mdns` mostra i PC che chiedono un nome a tutta la rete: lì [Responder](/articoli/responder/) può rispondere al posto del server vero.
 
-```
-ip.ttl < 64 and ip.src == 192.168.1.0/24
-```
+## Wireshark può vedere il traffico HTTPS?
 
-**Implementazione encrypted protocols only policy:**
+Vede con quali siti parli, non le pagine che apri né quello che scrivi. Anche senza chiavi ricavi parecchio:
+
+| Filtro | Che cosa dice |
+| --- | --- |
+| `tls.handshake.extensions_server_name contains "example"` | Il nome del sito richiesto, se non è nascosto da ECH |
+| `tls.handshake.ja4` | L'impronta del programma che si collega: utile per riconoscere un malware |
+| `dns.qry.name contains "example"` | Il nome cercato poco prima, se il DNS non è cifrato |
+
+Per leggere il contenuto servono le chiavi della sessione. Firefox, Chrome e curl le salvano in un file quando esiste la variabile `SSLKEYLOGFILE`. Chiudi il browser, poi:
 
 ```bash
-# Blocca HTTP in chiaro su rete management
-iptables -A INPUT -s 192.168.1.0/24 -p tcp --dport 80 -j DROP
+export SSLKEYLOGFILE=$HOME/keys.log
+firefox
 ```
 
-**Monitoraggio port mirroring abuse:**
+1. Avvia la cattura e visita il sito dal browser appena aperto.
+2. Vai su **Edit**, **Preferences**, **Protocols**, **TLS**.
+3. In **(Pre)-Master-Secret log filename** scegli il file `keys.log`.
+4. Filtra con `http or http2`: ora leggi richieste e risposte.
 
-```
-tcp.flags == 0x0000 and tcp.len > 0
-```
+Funziona sul tuo browser o su una macchina che controlli. Le chiavi di un altro computer non si indovinano catturando il traffico. Cancella il file quando hai finito: chi lo ha può decifrare tutto.
 
-**Rilevamento Wireshark remote capture:**
+## Wireshark e Wi-Fi: cosa serve per catturare
 
-```
-tcp.port == 2002 and tcp.payload contains "WIRESHARK"
-```
+Sul Wi-Fi vedi di norma solo il tuo traffico. Per ascoltare gli altri serve una scheda in **modalità monitor**, che riceve tutto quello che passa sul canale. Su Linux molte schede la supportano, su Windows poche.
 
-## Solo Traffico Tra Me e il Target
+Una rete WPA2 resta comunque cifrata. Wireshark la decifra solo se hai la password e hai catturato i quattro pacchetti iniziali, l'**handshake**, che trovi con `eapol`. La chiave si inserisce in **Preferences**, **Protocols**, **IEEE 802.11**: scrivi la password, i due punti e il nome della rete. Con WPA3 avere la password non basta per leggere il traffico degli altri.
 
-**Quando usarlo:** su HTB, CTF o assessment con rete rumorosa, vuoi vedere solo il dialogo tra la tua macchina e il target — non tutto il broadcast della subnet.
+Il filtro `wlan.fc.type_subtype == 0x0c` mostra i pacchetti di disconnessione: se sono tantissimi, qualcuno sta forse buttando fuori i client.
 
-```
-(ip.src == 10.129.30.85 && ip.dst == 10.10.14.146) ||
-(ip.src == 10.10.14.146 && ip.dst == 10.129.30.85)
-```
+## Catturare su un computer remoto
 
-Evita migliaia di pacchetti inutili quando lavori su HTB o durante un assessment. Mostra esclusivamente il traffico tra attacker e target.
+In un test hai spesso una shell su un server senza interfaccia grafica. Con SSH lo catturi lì e lo guardi in tempo reale sul tuo PC:
 
-## Solo Se il Sito Mi Chiama (Solo Risposte del Server)
-
-**Quando usarlo:** vuoi isolare solo ciò che il server ti risponde, ignorando le tue richieste in uscita — utile per capire cosa arriva davvero indietro senza il rumore delle tue probe.
-
-```
-ip.src == TARGET_IP
+```bash
+ssh user@192.168.56.20 "sudo tcpdump -i eth0 -U -w - 'not port 22'" | wireshark -k -i -
 ```
 
-Variante per porta specifica (solo risposte da quella porta):
+`not port 22` è importante: senza, cattureresti anche la connessione che trasporta la cattura. Se vuoi lasciarla accesa a lungo, `dumpcap` tiene solo gli ultimi dieci file da circa 100 MB e non riempie il disco:
 
-```
-tcp.srcport == 80
-tcp.srcport == 443
-```
-
-***
-
-## Filtri Tricky da Pentester: Altri Casi Utili
-
-**Errori e anomalie TCP** — quando: connessione instabile o firewall che droppa pacchetti, capisci dov'è il problema di rete:
-
-```
-tcp.analysis.retransmission
-tcp.analysis.fast_retransmission
-tcp.analysis.out_of_order
+```bash
+dumpcap -i eth0 -b filesize:100000 -b files:10 -w capture.pcapng
 ```
 
-**Reset delle connessioni:**
+## Riconoscere un attacco con Wireshark
 
-```
-tcp.flags.reset == 1
-```
+Ecco gli stessi strumenti dal lato di chi difende. Ogni filtro dà un indizio, poi va controllato.
 
-**Solo pacchetti SYN (scan detection):**
+| Sospetto | Filtro | Che cosa guardare |
+| --- | --- | --- |
+| Scansione delle porte | `tcp.flags.syn == 1 && tcp.flags.ack == 0` | Un solo IP verso tantissime porte |
+| ARP spoofing | `arp.duplicate-address-detected` | Due MAC per lo stesso IP, spesso quello del router |
+| DNS tunneling | `dns.qry.name.len > 50` | Nomi lunghi e casuali sotto lo stesso dominio |
+| Malware che chiama casa | `tls.handshake.type == 1` | Connessioni allo stesso sito a intervalli regolari |
+| Brute force sul web | `http.response.code >= 400` | Raffica di errori sulla pagina di login |
+| Rete con problemi | `tcp.analysis.retransmission` | Pacchetti inviati di nuovo: di solito è un guasto, non un attacco |
 
-```
-tcp.flags.syn == 1 && tcp.flags.ack == 0
-```
+Per il malware apri **Statistics**, **I/O Graph**: un picco ogni 60 secondi preciso si nota subito, in un elenco di pacchetti no. Sul secondo caso trovi altro nella guida al [DNS tunneling](/articoli/dns-tunneling/).
 
-**Solo pacchetti con payload (esclude ACK vuoti):**
+## Come difendersi da chi usa Wireshark
 
-```
-tcp.len > 0
-```
+- **Cifra tutto**: HTTPS, SSH, SFTP e LDAPS al posto di HTTP, Telnet, FTP e LDAP semplice.
+- **Usa SNMPv3** con cifratura al posto di SNMP v1 e v2c.
+- **Attiva Dynamic ARP Inspection e DHCP Snooping** sugli switch: bloccano l'ARP spoofing.
+- **Spegni LLMNR e NetBIOS** e rendi obbligatoria la firma SMB.
+- **Usa WPA3** sul Wi-Fi, e una VPN sulle reti pubbliche.
 
-**Codici di risposta HTTP interessanti:**
+Chi ascolta soltanto non manda pacchetti, quindi è quasi impossibile da scoprire. Nmap può provare a capire se una scheda sulla stessa rete è in modalità promiscua, ma il risultato è un indizio e non una prova:
 
-```
-http.response.code == 500
-http.response.code == 302
-http.response.code == 401
-```
-
-**Cookie, Authorization, User-Agent:**
-
-```
-http.set_cookie
-http.authorization
-http.user_agent
+```bash
+nmap -sn --script sniffer-detect 192.168.56.20
 ```
 
-**Solo risposte DNS:**
+## Wireshark o tcpdump: quale scegliere?
 
-```
-dns.flags.response == 1
-```
+| Programma | Usalo quando |
+| --- | --- |
+| Wireshark | Devi capire e seguire una conversazione con il mouse |
+| [TShark](/articoli/tshark/) | Vuoi gli stessi filtri dentro uno script |
+| [tcpdump](/articoli/tcpdump/) | Sei su un server remoto e vuoi solo registrare |
+| dumpcap | Devi catturare per ore con poca memoria |
 
-**Comandi SMB2:**
+La combinazione più comoda è questa: registri con tcpdump sul server, poi apri il file con Wireshark sul tuo PC.
 
-```
-smb2.cmd
-```
+## È legale usare Wireshark?
 
-**TLS SNI (dominio richiesto in handshake):**
+Sì, il programma è legale e puoi usarlo sulla tua rete e sulle macchine che gestisci. Cambia tutto se intercetti le comunicazioni di altri senza permesso: in Italia l'**articolo 617-quater** del codice penale prevede la reclusione da un anno e sei mesi a cinque anni.
 
-```
-tls.handshake.extensions_server_name
-```
+Vale anche sul Wi-Fi di un bar o di un hotel: che la rete sia aperta non ti autorizza a leggere il traffico dei clienti. In un'azienda serve un incarico scritto che dica quali reti puoi catturare e per quanto tempo conservi i file.
 
-**Escludere il rumore di broadcast (ARP, mDNS, LLMNR, NBNS):**
+## Errori comuni
 
-```
-!(arp || mdns || llmnr || nbns)
-```
+| Problema | Causa probabile | Soluzione |
+| --- | --- | --- |
+| Nessuna interfaccia su Windows | Manca Npcap | Reinstalla Wireshark e lascia la spunta su Npcap |
+| Nessuna interfaccia su Linux | Non sei nel gruppo `wireshark` | Ripeti i comandi di installazione, poi esci e rientra |
+| Barra del filtro rossa | Hai scritto un filtro di cattura al posto di uno di visualizzazione | Usa `tcp.port == 80`, non `port 80` |
+| Nessun pacchetto HTTP | Il sito usa HTTPS | Filtra con `tls` o `quic` |
+| Vedi solo il tuo PC | C'è uno switch in mezzo | Porta mirror, oppure cattura sulla macchina giusta |
 
-Utilissimo in laboratorio per isolare solo traffico rilevante quando la rete è piena di broadcast automatici di Windows.
+## Dove esercitarsi
 
-***
+Parti dalla tua rete: cattura mentre apri un sito e cerca la richiesta DNS, l'handshake TCP e quello TLS. Poi passa ai file già pronti: la pagina **SampleCaptures** del wiki di Wireshark ne ha per quasi ogni protocollo, mentre **malware-traffic-analysis.net** propone casi di infezioni vere con esercizi. I file del secondo sito possono contenere malware: usa una macchina virtuale isolata.
 
-## Cheat Sheet: Problema → Filtro
+## Domande frequenti
 
-| Problema                        | Filtro                                                   |
-| ------------------------------- | -------------------------------------------------------- |
-| Solo traffico attacker ↔ target | `(ip.src==A && ip.dst==B) \|\| (ip.src==B && ip.dst==A)` |
-| Solo risposte del server        | `ip.src == TARGET`                                       |
-| Errori TCP                      | `tcp.analysis.retransmission`                            |
-| Reset TCP                       | `tcp.flags.reset == 1`                                   |
-| HTTP POST                       | `http.request.method == "POST"`                          |
-| Cookie                          | `http.set_cookie` / `http.cookie`                        |
-| Bearer token                    | `http contains "Bearer"`                                 |
-| Solo risposte DNS               | `dns.flags.response == 1`                                |
-| Traffico SMB                    | `smb2 or smb`                                            |
-| Traffico Kerberos               | `kerberos`                                               |
-| TLS SNI                         | `tls.handshake.extensions_server_name`                   |
-| RDP                             | `tcp.port == 3389`                                       |
-| LDAP                            | `ldap`                                                   |
-| WinRM                           | `tcp.port == 5985`                                       |
-| ICMP                            | `icmp`                                                   |
-| SSH                             | `tcp.port == 22`                                         |
+**Wireshark è gratis?** Sì, anche per uso aziendale. Non esiste una versione a pagamento con più funzioni.
 
-***
+**È difficile da imparare?** Le basi no: con cinque filtri (`ip.addr`, `tcp.port`, `dns`, `http`, `tls`) risolvi già molti casi. Il tempo serve per conoscere i protocolli.
 
-## Errori Comuni Che Vedo Negli Assessment Reali
+**ChatGPT può analizzare una cattura di Wireshark?** Può aiutarti a leggere una parte esportata come testo o a scrivere un filtro, ma può sbagliare i nomi dei campi: Wireshark colora di rosso un filtro scritto male. Non caricare traffico vero, perché può contenere password e dati personali.
 
-1. **Capture filter inesistenti o errati:** cattura di tutto il traffico, PCAP di gigabyte e performance degradation.
-2. **Display filter troppo ampi:** `ip.addr == subnet` senza ulteriore filtraggio, migliaia di pacchetti irrilevanti.
-3. **Ignorare protocolli legacy:** non filtrare Telnet (23), FTP (21), SMTP (25) dove ancora attivi.
-4. **Mancata analisi NTLMSSP:** non cercare autenticazioni NTLM in traffico SMB, perdendo credential harvesting.
-5. **Export Objects non utilizzato:** non estrarre file da HTTP quando disponibili.
-6. **TLS considerato "impenetrabile":** non analizzare metadata TLS (SNI, JA3, certificate info).
+**Qualcuno può accorgersi che uso Wireshark?** La sola cattura non lascia tracce sulla rete. Lasciano tracce l'ARP spoofing e il programma installato su un computer aziendale controllato.
 
-***
+## Fonti
 
-## Playbook Operativo 80/20: Wireshark in Internal Assessment
-
-| Obiettivo                           | Azione Concreta                         | Strumento/Filtro                       |
-| ----------------------------------- | --------------------------------------- | -------------------------------------- |
-| Isolamento traffico target          | Capture filter BPF su IP/port specifici | `host 10.10.10.10 and port 80`         |
-| Identificazione login HTTP          | Display filter per richieste POST       | `http.request.method == "POST"`        |
-| Estrazione credenziali HTTP Basic   | Decodifica header Authorization         | `http.authorization contains "Basic"`  |
-| Analisi autenticazioni SMB          | Filtro per handshake NTLMSSP            | `ntlmssp`                              |
-| Ricostruzione sessioni applicative  | Follow TCP Stream                       | Click destro → Follow → TCP Stream     |
-| Estrazione file da rete             | Export Objects HTTP/SMB                 | File → Export Objects → HTTP...        |
-| Identificazione servizi vulnerabili | Filtro per protocolli legacy            | `tcp.port == 23 or tcp.port == 21`     |
-| Mappatura comunicazioni interne     | Statistics → Conversations              | Analisi tabella conversations          |
-| Rilevamento anomalie TLS            | Analisi SNI e JA3 fingerprint           | `tls.handshake.extensions_server_name` |
-| Hardening evidenza                  | Disabilitazione protocolli in chiaro    | `systemctl disable [service]`          |
-
-***
-
-## Lab Realistico: Internal Network Traffic Analysis
-
-**Scenario "Clear-Text Compromise":** in un lab che replica una rete enterprise con segmenti misti (prod, dev, legacy), identifica e sfrutta le vulnerabilità nei protocolli di rete.
-
-**Fasi del lab:**
-
-1. **Passive Reconnaissance:** cattura su segmento mirrorato senza generare pacchetti.
-2. **Protocol Identification:** identifica protocolli attivi, focus su quelli in chiaro.
-3. **Credential Harvesting:** estrai credenziali da HTTP Basic Auth, FTP, Telnet.
-4. **NTLM Analysis:** analizza handshake SMB, estrai challenge-response.
-5. **File Extraction:** recupera file di configurazione trasferiti via rete.
-6. **Intelligence Reporting:** genera report su comunicazioni interne e trust relationship.
-
-**Technical Learning Objectives:**
-
-* Configurazione avanzata di capture e display filter per scenari reali
-* Estrazione e decodifica credenziali da protocolli multipli
-* Analisi forense di handshake di autenticazione (NTLM, Kerberos)
-* Ricostruzione di sessioni applicative e file transfer
-* Identificazione di misconfigurazioni tramite analisi passiva
-
-***
-
-## Domande Frequenti su Wireshark per Pentesting
-
-**Wireshark è legale da usare?**
-Sì, ma solo su reti e sistemi per cui hai autorizzazione esplicita — lab, CTF, piattaforme come HTB o assessment autorizzati per iscritto. Usarlo su reti altrui senza permesso è reato.
-
-**Wireshark può catturare traffico HTTPS in chiaro?**
-No, non di default. Serve avere le chiavi di sessione (es. SSLKEYLOGFILE) o eseguire un MITM attivo sulla connessione per decriptare il traffico in post-analisi.
-
-**Qual è la differenza tra capture filter e display filter?**
-Il capture filter (sintassi BPF) agisce durante la cattura e riduce il traffico salvato su disco. Il display filter agisce dopo, sulla cattura già fatta, ed è più espressivo per l'analisi.
-
-**Wireshark serve ancora se ho tshark?**
-Sì, sono complementari: tshark è la CLI per script e pipeline automatizzate, Wireshark è l'interfaccia grafica per l'analisi approfondita e la ricostruzione visuale degli stream.
-
-**Come estraggo un hash NTLM da una cattura Wireshark?**
-Filtra `ntlmssp`, segui lo stream TCP del pacchetto di autenticazione, individua i blocchi NTLMSSP\_CHALLENGE e NTLMSSP\_AUTH e ricostruisci l'hash nel formato compatibile con Hashcat.
-
-**Come filtro il traffico di un IP specifico in Wireshark?**
-Usa `ip.addr == 192.168.1.10` per vedere tutto il traffico da/verso quell'host, oppure `ip.src ==` / `ip.dst ==` per isolare solo una direzione.
-
-**Come vedo solo traffico HTTP in Wireshark?**
-Digita `http` nella barra dei display filter. Per isolare solo le richieste: `http.request`; per le risposte: `http.response`.
-
-**Come vedo solo traffico DNS?**
-Filtro `dns`. Per isolare solo le risposte: `dns.flags.response == 1`; per le query: `dns.flags.response == 0`.
-
-**Come seguo uno stream TCP completo?**
-Clic destro su un pacchetto TCP → Follow → TCP Stream. Wireshark ricostruisce l'intera conversazione in ordine, utile per leggere credenziali in chiaro o comandi FTP/Telnet.
-
-**Come esporto un file da una cattura Wireshark?**
-`File → Export Objects → HTTP/SMB/FTP`, poi seleziona il file dalla lista e salvalo. Funziona solo se il trasferimento non era cifrato.
-
-**Come filtro solo l'autenticazione NTLM?**
-Usa il filtro `ntlmssp`; per isolare solo la fase di autenticazione vera e propria, `ntlmssp.auth`.
-
-**Come catturo solo traffico SMB?**
-Display filter `smb2 or smb`, oppure come capture filter in fase di cattura: `port 445`.
-
-**Come trovo credenziali FTP in una cattura?**
-Filtra `ftp.request.command == "USER" or ftp.request.command == "PASS"` — FTP invia le credenziali in chiaro per default.
-
-***
-
-## 🔗 Approfondisci
-
-Documentazione ufficiale e approfondimenti tecnici:
-
-* Wireshark Official Documentation: [https://www.wireshark.org/docs/](https://www.wireshark.org/docs/)
-* Wireshark Display Filter Reference: [https://www.wireshark.org/docs/dfref/](https://www.wireshark.org/docs/dfref/)
-* RFC 4559 – SPNEGO-based Kerberos and NTLM HTTP Authentication: [https://datatracker.ietf.org/doc/html/rfc4559](https://datatracker.ietf.org/doc/html/rfc4559)
-* [Open-Source Security Tools: Building a Robust Tech Stack on a Budget](https://www.techonent.com/2025/09/top-open-source-security-tools.html) — panoramica su Techonent di altri tool open source (Wireshark incluso) per costruire uno stack di sicurezza a basso costo
-
-La differenza tra analisi superficiale e offensive traffic intelligence sta nella capacità di interpretare correttamente protocolli, handshake e metadata di rete in contesti enterprise reali.
-
-***
-
-*Questa guida è per scopi formativi in ambienti controllati e autorizzati. Ogni test su sistemi di terze parti richiede autorizzazione scritta esplicita.*
+- [Wireshark User Guide: installazione, filtri di cattura e di visualizzazione](https://www.wireshark.org/docs/wsug_html_chunked/ChWorkBuildDisplayFilterSection.html)
+- [Wireshark: FAQ, download e versione stabile](https://www.wireshark.org/faq.html)
+- [Wireshark Wiki: TLS e Wi-Fi, come decifrare](https://wiki.wireshark.org/TLS)

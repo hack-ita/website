@@ -17,6 +17,11 @@ tags:
   - cache-poisoning
   - burp-suite
   - reverse-proxy
+  - web cache poisoning
+  - cache key injection
+  - CPDoS
+  - Param Miner
+  - unkeyed input
 featured: true
 ---
 

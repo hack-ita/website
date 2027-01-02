@@ -1,6 +1,19 @@
 ---
 title: Contatti
+seo_title: "Contatti: penetration test, corsi e collaborazioni | HackITA"
+hero_title: "Scrivi a HackITA"
+description: "Scrivi a HackITA per un penetration test, un red team, un corso in azienda, lezioni 1:1 o una sponsorizzazione. Ecco che cosa mettere nel messaggio."
 sitemap:
   disable: false
-form_text: "HackITA è una piattaforma italiana focalizzata su hacking etico, sicurezza informatica avanzata, workshop pratici e contenuti tecnici di alto livello. Siamo aperti a collaborazioni e sponsorizzazioni con: aziende di sicurezza informatica strumenti e servizi tecnologici piattaforme di formazione, istruzione o certificazione marchi legati al mondo IT, della sicurezza e dello sviluppo Cerchiamo partnership concrete e di valore, non pubblicità generica. 📩 Contattaci per: collaborazioni tecniche sponsorizzazioni mirate progetti editoriali o contenuti dedicati partnership a lungo termine"
 ---
+
+Dicci di che cosa hai bisogno. Queste sono le cose utili da scrivere subito:
+
+- **Penetration test o red team:** che cosa va controllato, quanti siti o sistemi sono, se hai una scadenza.
+- **Corso in azienda:** quante persone, che lavoro fanno, che cosa è già successo.
+- **Lezioni 1:1:** che cosa sai fare oggi e dove vuoi arrivare.
+- **Sponsor e collaborazioni:** leggi prima [i formati disponibili](/sponsor/).
+
+Non scrivere password o dati riservati.
+
+Preferisci l'email? [info@hackita.it](mailto:info@hackita.it)

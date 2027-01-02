@@ -563,11 +563,11 @@ SYSTEM ottenuto.
 
 Vuoi diventare realmente forte su exploit development e OSCP?
 
-Visita [https://hackita.it/servizi](/servizi)
+Visita [https://hackita.it/servizi](/servizi/)
 
 Testiamo anche la sicurezza della tua azienda.
 
-Supporta HackIta: [https://hackita.it/supporto](/supporto)
+Supporta HackIta: [https://hackita.it/supporto](/supporto/)
 
 ***
 
@@ -589,9 +589,9 @@ Supporta HackIta: [https://hackita.it/supporto](/supporto)
 Vuoi diventare davvero forte nel pentesting, prepararti per OSCP o testare la sicurezza della tua azienda?
 
 👉 Formazione 1:1 e servizi di sicurezza\
-[https://hackita.it/servizi](/servizi)
+[https://hackita.it/servizi](/servizi/)
 
 Se vuoi supportare il progetto HackIta:
 
 👉 Supporta il progetto\
-[https://hackita.it/supporto](/supporto)
+[https://hackita.it/supporto](/supporto/)

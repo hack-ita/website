@@ -412,4 +412,4 @@ LDAPS cifra il contenuto — IDS cieco. BloodHound è rumoroso — esegui in ora
 
 Riferimento: RFC 4511, RFC 4513, MS-ADTS. Uso esclusivo in ambienti autorizzati. Approfondimento: [https://www.speedguide.net/port.php?port=636](https://www.speedguide.net/port.php?port=636)
 
-> Vuoi supportare HackIta? [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> Vuoi supportare HackIta? [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

@@ -182,4 +182,4 @@ PPTP è deprecato ma ancora presente in molte organizzazioni — specialmente PM
 
 Riferimento: MS-CHAP RFC 2759, Marlinspike "Divide and Conquer" 2012. Uso esclusivo in ambienti autorizzati. [https://learn.microsoft.com/it-it/archive/msdn-technet-forums/4d573d87-9417-4229-9e0b-dbf5e58b5f9a](https://learn.microsoft.com/it-it/archive/msdn-technet-forums/4d573d87-9417-4229-9e0b-dbf5e58b5f9a)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

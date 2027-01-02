@@ -335,4 +335,4 @@ SeImpersonatePrivilege trasforma qualsiasi RCE su un servizio Windows in una she
 
 **Riferimenti:** [GodPotato](https://github.com/BeichenDream/GodPotato) · [PrintSpoofer](https://github.com/itm4n/PrintSpoofer) · [SweetPotato](https://github.com/CCob/SweetPotato) · [JuicyPotato CLSID](https://github.com/ohpe/juicy-potato/tree/master/CLSID) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/impersonate-a-client-after-authentication)
 
-Per assessment della superficie IIS e service account Windows: [hackita.it/servizi](/servizi)
+Per assessment della superficie IIS e service account Windows: [hackita.it/servizi](/servizi/penetration-testing/)

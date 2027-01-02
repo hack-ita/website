@@ -239,6 +239,6 @@ Fail2Ban esegue `actionban` come root ad ogni ban. Se controlli `actionban`, con
 
 Uso esclusivo in ambienti autorizzati.
 
-Se questo articolo ti è stato utile e vuoi supportare HackIta, puoi farlo qui: [hackita.it/supporto](/supporto)
+Se questo articolo ti è stato utile e vuoi supportare HackIta, puoi farlo qui: [hackita.it/supporto](/supporto/)
 
-Se vuoi fare sul serio — formazione 1:1, lab guidati o far testare la tua azienda — trovi tutto qui: [hackita.it/servizi](/servizi)
+Se vuoi fare sul serio — formazione 1:1, lab guidati o far testare la tua azienda — trovi tutto qui: [hackita.it/servizi](/servizi/)

@@ -8,16 +8,16 @@
 {{- $shape := .shape | default "riquadro" -}}
 {{- $src := printf "images/shop-banner-%s.webp" $shape -}}
 {{- $max := cond (eq $shape "fascia") 1660 1200 -}}
-{{- $alt := "HackITA Shop: merch ufficiale HackITA, felpe, cappellini e zaini. Compra ora su shop.hackita.it" -}}
+{{- $alt := T "shop_descrizione" -}}
 {{- $backdrop := "" -}}
 {{- with resources.Get $src }}{{ $backdrop = .Resize "64x webp q50" }}{{ end -}}
 <a href="https://shop.hackita.it" target="_blank" rel="noopener" class="shop-banner {{ .class }}"
-   aria-label="Vai allo shop HackITA" data-goatcounter-click="shop-banner-{{ .where | default "sito" }}"
+   aria-label="{{ T "shop_etichetta" }}" data-goatcounter-click="shop-banner-{{ .where | default "sito" }}"
    data-goatcounter-title="Banner shop ({{ .where | default "sito" }})">
   {{- with $backdrop }}
   <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" aria-hidden="true"
        class="shop-banner__backdrop" loading="lazy" decoding="async">
   {{- end }}
   {{ partial "components/image.html" (dict "src" $src "alt" $alt "class" "shop-banner__img" "width" $max "height" $max "highFetchPrio" (.priority | default false)) }}
-  <span class="shop-banner__cta" aria-hidden="true">Vai allo shop &rarr;</span>
+  <span class="shop-banner__cta" aria-hidden="true">{{ T "shop_bottone" }} &rarr;</span>
 </a>

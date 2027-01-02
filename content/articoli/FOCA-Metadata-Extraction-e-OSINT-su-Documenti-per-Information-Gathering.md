@@ -1070,4 +1070,4 @@ Target Web Server:
 
 **Disclaimer**: FOCA deve essere utilizzato solo su organization per le quali si possiede autorizzazione scritta esplicita. Anche se documenti sono pubblici, automated bulk download può violare website terms of service. Uso di metadata per attacchi senza authorization è illegale. Metadata extraction da documenti pubblici = legale, ma uso per scopi malevoli = illegale. Repository ufficiale: [https://github.com/ElevenPaths/FOCA](https://github.com/ElevenPaths/FOCA)
 
-Vuoi supportare HackIta? Visita [https://hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [https://hackita.it/servizi](/servizi).
+Vuoi supportare HackIta? Visita [https://hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [https://hackita.it/servizi](/servizi/).

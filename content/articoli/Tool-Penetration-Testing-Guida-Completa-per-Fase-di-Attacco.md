@@ -370,4 +370,4 @@ Lateral movement      →  Ripeti fino a Domain Admin ✅
 | [Porte TCP/UDP nel Penetration Testing](/articoli/porte-tcp-udp-pentest/)       | Tutte le porte per scenario offensivo — AD, web, database, mail, DevOps, protocolli |
 | [Web Vulnerabilities & Attack Techniques](/articoli/attacchi-applicazioni-web/) | SQL injection, XSS, SSRF, SSTI, LFI e tutto il web hacking                          |
 
-*Per penetration test professionali su infrastrutture reali, [scopri i servizi di HackIta](/servizi/).*
+*Per penetration test professionali su infrastrutture reali, [scopri i servizi di HackIta](/servizi/penetration-testing/).*

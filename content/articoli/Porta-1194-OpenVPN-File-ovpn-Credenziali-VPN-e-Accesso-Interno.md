@@ -344,4 +344,4 @@ OpenVPN resta la VPN open-source più usata in enterprise. L'accesso VPN è il s
 
 Riferimento: OpenVPN documentation, RFC 5246 (TLS). Uso esclusivo in ambienti autorizzati. [https://it.wikipedia.org/wiki/OpenVPN](https://it.wikipedia.org/wiki/OpenVPN)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

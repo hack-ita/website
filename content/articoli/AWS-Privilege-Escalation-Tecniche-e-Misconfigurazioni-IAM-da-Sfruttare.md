@@ -723,4 +723,4 @@ Ogni azione AWS è loggata in CloudTrail. `CreatePolicyVersion` e `AttachUserPol
 
 Riferimento: Rhino Security Labs "AWS IAM Privilege Escalation Methods", SANS Cloud Security, AWS Security Best Practices. Uso esclusivo in ambienti autorizzati.
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/).

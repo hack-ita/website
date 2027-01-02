@@ -428,4 +428,4 @@ Path comuni: [kernel exploit](/articoli/kernel/) se sistema vecchio, SUID binari
 Riferimento: Redis Security documentation, HackTricks Redis, OSCP methodology. Uso esclusivo in ambienti autorizzati.
 [https://hacktricks.wiki/en/network-services-pentesting/6379-pentesting-redis.html](https://hacktricks.wiki/en/network-services-pentesting/6379-pentesting-redis.html)
 
-> Se questo contenuto ti è utile, supporta il progetto HackIta con una [donazione](/SUPPORTO) per mantenere le guide gratuite e aggiornate. Hai un'azienda? Scopri il nostro [penetration test professionale](/servizi).
+> Se questo contenuto ti è utile, supporta il progetto HackIta con una [donazione](/SUPPORTO) per mantenere le guide gratuite e aggiornate. Hai un'azienda? Scopri il nostro [penetration test professionale](/servizi/penetration-testing/).

@@ -437,4 +437,4 @@ Riferimenti: [PortSwigger GraphQL](https://portswigger.net/web-security/graphql)
 
 Satellite della [Guida API & Modern Web Attacks](/articoli/api-modern-web-attacks-guida-completa/). Vedi anche: [SSRF](/articoli/ssrf/), [IDOR](/articoli/idor/), [Brute Force](/articoli/brute-force/).
 
-> L'introspection è abilitata in produzione? Il batching è limitato? Le mutation admin sono protette? I resolver filtrano per tenant? [Penetration test API HackIta](/servizi) per testare ogni angolo del tuo GraphQL. Dall'introspection al data breach: [formazione 1:1](/formazione).
+> L'introspection è abilitata in produzione? Il batching è limitato? Le mutation admin sono protette? I resolver filtrano per tenant? [Penetration test API HackIta](/servizi/penetration-testing/) per testare ogni angolo del tuo GraphQL. Dall'introspection al data breach: [formazione 1:1](/servizi/formazione/).

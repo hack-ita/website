@@ -238,10 +238,10 @@ Disabilitare i servizi, usare SSH, firewall su porte 512-514.
 
 **È legale testare Rsh?**
 
-Solo su sistemi autorizzati. Per penetration test legacy, [hackita.it/servizi](/servizi).
+Solo su sistemi autorizzati. Per penetration test legacy, [hackita.it/servizi](/servizi/penetration-testing/).
 
 ***
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*
 
 **Risorse**: [R-Services Wikipedia](https://en.wikipedia.org/wiki/Berkeley_r-commands)

@@ -485,6 +485,6 @@ Dominio aged, SSL valido, infrastruttura pulita (non blacklisted), invio gradual
 
 ***
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per campagne social engineering autorizzate e formazione 1:1, scopri [hackita.it/servizi](/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per campagne social engineering autorizzate e formazione 1:1, scopri [hackita.it/servizi](/servizi/formazione/).*
 
 **Risorse**: [SET GitHub](https://github.com/trustedsec/social-engineer-toolkit) | [TrustedSec](https://www.trustedsec.com/)

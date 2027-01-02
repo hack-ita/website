@@ -507,10 +507,10 @@ No, Hydra è per attacchi online (rete). Per cracking offline con GPU usa [Hashc
 
 **È legale usare Hydra?**
 
-Solo su sistemi autorizzati. L'uso non autorizzato è reato. Per pentest professionali, [hackita.it/servizi](/servizi).
+Solo su sistemi autorizzati. L'uso non autorizzato è reato. Per pentest professionali, [hackita.it/servizi](/servizi/penetration-testing/).
 
 ***
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*
 
 **Risorse**: [THC-Hydra GitHub](https://github.com/vanhauser-thc/thc-hydra) | [SecLists](https://github.com/danielmiessler/SecLists)

@@ -12,6 +12,10 @@ const log = (...args) => DEBUG && console.log("LOG:", ...args);
 const warn = (...args) => DEBUG && console.warn("WARN:", ...args);
 const error = (...args) => console.error("ERROR:", ...args);
 
+// The words this file writes on the page, in the language of the page (layouts/_partials/essentials/testi-js.html)
+let TESTI = {};
+try { TESTI = JSON.parse(document.getElementById("testi").textContent); } catch (e) {}
+
 // User-facing notification. Prefers the non-blocking toast, but falls back to
 // alert() so feedback is never lost if #toast-container is absent (the Toast
 // module only defines window.showToast when that container exists).
@@ -41,7 +45,6 @@ const FEATURES = {
   // CRITICAL (blocking)
   menu: true,
   header: true,
-  themeToggle: true,
   captcha: true,
 
   // DEFERRED (non-blocking)
@@ -111,35 +114,23 @@ const initCritical = () => {
     log("Menu initialized");
   }
 
-  // THEME TOGGLE (light / dark / matrix)
+  // The theme switch is gone (the site is always dark): forget the choice it saved
+  try { localStorage.removeItem("theme"); } catch (e) {}
+
+  // LANGUAGE SELECTOR: it opens and closes by itself (<details>); here only Escape and "the reader went elsewhere"
   safe(() => {
-    const buttons = $$("[data-theme-btn]");
-    if (!buttons.length) return;
-
-    const html = document.documentElement;
-    const STORAGE_KEY = "theme";
-    const THEMES = ["light", "dark", "matrix"];
-
-    const applyTheme = (theme) => {
-      if (!THEMES.includes(theme)) theme = "dark";
-      html.classList.toggle("dark", theme !== "light");
-      html.classList.toggle("matrix", theme === "matrix");
-      buttons.forEach((b) =>
-        b.setAttribute("aria-pressed", String(b.dataset.themeBtn === theme)),
-      );
-      try { localStorage.setItem(STORAGE_KEY, theme); } catch (e) {}
-    };
-
-    let saved = "dark";
-    try { saved = localStorage.getItem(STORAGE_KEY) || "dark"; } catch (e) {}
-    applyTheme(saved);
-
-    buttons.forEach((b) =>
-      b.addEventListener("click", () => applyTheme(b.dataset.themeBtn), {
-        passive: true,
-      }),
+    const box = $("[data-lingue]");
+    if (!box) return;
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !box.open) return;
+      const inside = box.contains(document.activeElement);
+      box.open = false;
+      if (inside) box.querySelector("summary").focus();
+    });
+    ["click", "focusin"].forEach((type) =>
+      document.addEventListener(type, (e) => { if (!box.contains(e.target)) box.open = false; }),
     );
-  }, "Theme");
+  }, "Languages");
 
   // HEADER SCROLL (throttled)
   if (FEATURES.header && DOM.header && DOM.headerBar) {
@@ -426,10 +417,9 @@ const initDeferred = () => {
 
         // One listener for every block: the button sits in the terminal bar of the block
         // (render-codeblock.html), nothing is recalculated while the page scrolls.
-        const english = (document.documentElement.lang || "").startsWith("en");
-        const label = english ? "Copy" : "Copia";
-        const done = english ? "Copied ✓" : "Copiato ✓";
-        const failed = english ? "Error" : "Errore";
+        const label = TESTI.copia;
+        const done = TESTI.copiato;
+        const failed = TESTI.errore;
 
         // Code blocks without the terminal bar (not from a code fence): a button inside the block itself
         $$("pre > code").forEach((codeBlock) => {
@@ -598,9 +588,9 @@ const initDeferred = () => {
         let currentSearchTerm = "";
 
         const STATES = {
-          loading: "Searching…",
-          empty: "No results found",
-          error: "Search failed. Try again.",
+          loading: TESTI.ricerca_in_corso,
+          empty: TESTI.ricerca_vuota,
+          error: TESTI.ricerca_errore,
         };
 
         const showResults = () => (suggList.style.display = "block");
@@ -891,7 +881,7 @@ const initDeferred = () => {
         const catSelect = $("#filter-category");
         const subSelect = $("#filter-subcategory");
         const clearButtons = $$(".clear-filters");
-        const posts = [...$$(".post-item")];
+        let posts = [...$$(".post-item")];
         const mapEl = $("#categorySubcategoryMap");
         const noRes = $("#noResults");
         const groups = $$(".category-group");
@@ -908,7 +898,7 @@ const initDeferred = () => {
         // Detect if we're on a category page by checking the URL path
         const currentPath = window.location.pathname;
         const categoryPageMatch = currentPath.match(
-          /^\/categori(?:e|es)\/([^\/]+)\/?$/,
+          /^\/categori(?:e|es)\/([^\/]+)(?:\/page\/\d+)?\/?$/,
         );
         const isCategoryPage = !!categoryPageMatch;
         const currentCategory = categoryPageMatch
@@ -956,8 +946,55 @@ const initDeferred = () => {
           noRes?.classList.toggle("hidden", visibleCount > 0);
         };
 
+        // A category is divided into numbered pages: a filter must look at all its articles, not only at the ones of
+        // this page. The other pages are read once, when a filter is chosen; without a filter the page is as served.
+        const pager = $("#paginazione");
+        const list = $("#elencoArticoli");
+        const own = new Set(posts);
+        let others = null;
+        const loadOtherPages = () => {
+          others ??= Promise.all(
+            [...pager.querySelectorAll("a[data-pagina]")].map(async (a) => {
+              const res = await fetch(a.href);
+              if (!res.ok) throw new Error(`${a.href}: ${res.status}`);
+              const html = new DOMParser().parseFromString(
+                await res.text(),
+                "text/html",
+              );
+              return [...html.querySelectorAll("#elencoArticoli > .post-item")];
+            }),
+          ).then((pages) => {
+            pages.flat().forEach((post) => {
+              post.classList.add("is-visible");
+              list.appendChild(document.adoptNode(post));
+              posts.push(post);
+            });
+          });
+          return others;
+        };
+        const filterDivided = async () => {
+          if (!pager || !list) return applyFilters();
+          const filtering = !subSelect.disabled && subSelect.value !== "all";
+          if (filtering) {
+            try {
+              await loadOtherPages();
+            } catch (e) {
+              others = null;
+              error("Other pages of the list not loaded", e);
+              return applyFilters();
+            }
+          }
+          pager.style.display = filtering ? "none" : "";
+          applyFilters();
+          if (!filtering) {
+            posts.forEach((post) => {
+              if (!own.has(post)) post.style.display = "none";
+            });
+          }
+        };
+
         const populateSubcategories = (category) => {
-          subSelect.innerHTML = `<option value="all">TUTTE</option>`;
+          subSelect.innerHTML = `<option value="all">${TESTI.tutte}</option>`;
           (map[category] || []).forEach((sc) => {
             const opt = document.createElement("option");
             opt.value = sc.value.toLowerCase();
@@ -982,7 +1019,7 @@ const initDeferred = () => {
               // Add "all" option first
               const allOption = document.createElement("option");
               allOption.value = "all";
-              allOption.textContent = "TUTTE";
+              allOption.textContent = TESTI.tutte;
               catSelect.appendChild(allOption);
 
               // Add current category option
@@ -1001,15 +1038,15 @@ const initDeferred = () => {
           const value = catSelect.value.toLowerCase();
           if (value === "all") {
             subSelect.disabled = true;
-            subSelect.innerHTML = `<option>SELEZIONA CATEGORIA</option>`;
+            subSelect.innerHTML = `<option>${TESTI.seleziona_categoria}</option>`;
             subSelect.classList.add("opacity-60", "cursor-not-allowed");
           } else {
             populateSubcategories(value);
           }
-          applyFilters();
+          filterDivided();
         });
 
-        subSelect.addEventListener("change", applyFilters);
+        subSelect.addEventListener("change", filterDivided);
 
         clearButtons.forEach((btn) =>
           btn.addEventListener("click", () => {
@@ -1022,16 +1059,24 @@ const initDeferred = () => {
               // On other pages: reset to "all"
               catSelect.value = "all";
               subSelect.disabled = true;
-              subSelect.innerHTML = `<option>SELEZIONA CATEGORIA</option>`;
+              subSelect.innerHTML = `<option>${TESTI.seleziona_categoria}</option>`;
               subSelect.classList.add("opacity-60", "cursor-not-allowed");
             }
-            applyFilters();
+            filterDivided();
           }),
         );
 
         // Initialize and apply filters
         initializeCategorySelect();
-        applyFilters();
+        // /categorie/<name>/#sotto=<subcategory> opens the list already filtered (links of /categorie/)
+        const wanted = new URLSearchParams(location.hash.slice(1)).get("sotto");
+        if (
+          wanted &&
+          [...subSelect.options].some((opt) => opt.value === wanted)
+        ) {
+          subSelect.value = wanted;
+        }
+        filterDivided();
         log("Filters initialized");
       }, "Filters"),
     1000,
@@ -1106,6 +1151,8 @@ const initDeferred = () => {
         };
 
         const setupDesktopHoverSync = () => {
+          // the other carousel must let go of this one first, or it keeps calling it after the end
+          heroImgSwiper.controller.control = undefined;
           heroTextSwiper.destroy();
           clearDesktopAutoplay();
           const slides = $$(".heroTextSwiper .swiper-slide");
@@ -1127,6 +1174,7 @@ const initDeferred = () => {
 
         const setupMobileSync = () => {
           clearDesktopAutoplay();
+          if (heroTextSwiper.destroyed) return;
           heroImgSwiper.controller.control = heroTextSwiper;
         };
 
@@ -1253,16 +1301,16 @@ const initDeferred = () => {
 
             if (res.ok) {
               form.reset();
-              notify("🎉 Sei iscritto alla newsletter!", "success");
+              notify(TESTI.newsletter_ok, "success");
             } else {
               notify(
-                res.status === 400 ? "❌ Indirizzo email non valido." : "❌ Errore durante l'iscrizione.",
+                res.status === 400 ? TESTI.newsletter_email_errata : TESTI.newsletter_errore,
                 "error",
               );
             }
           } catch (e) {
             error("Newsletter failed:", e);
-            notify("❌ Connessione fallita.", "error");
+            notify(TESTI.connessione_fallita, "error");
           } finally {
             button.disabled = false;
           }
@@ -1318,13 +1366,13 @@ const initDeferred = () => {
             navigator.clipboard
               .writeText(target.value)
               .then(() => {
-                notify("Copiato negli appunti!", "success");
+                notify(TESTI.copiato_negli_appunti, "success");
               })
               .catch((e) => {
                 // Fails on insecure origins or when permission is denied —
                 // the text stays selected so it can be copied manually.
                 error("Clipboard copy failed:", e);
-                notify("Copia non riuscita, copia manualmente.", "error");
+                notify(TESTI.copia_non_riuscita, "error");
               });
           });
         });

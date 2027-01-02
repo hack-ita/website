@@ -467,7 +467,7 @@ EXPLOITATION
 
 Satellite della [Guida Completa SQL Injection](/articoli/sql-injection/). Vedi anche: [Blind SQL Injection](/articoli/blind-sql-injection/), [Time-Based SQL Injection](/articoli/time-based-sql-injection/), [SQLi su API REST](/articoli/sql-injection-api-rest/).
 
-> I tuoi parametri resistono a una quote? `UNION SELECT` è bloccato dal WAF? [Penetration test applicativo HackIta](/servizi) per testare ogni punto di injection. Dalla quote al dump: [formazione 1:1](/formazione).
+> I tuoi parametri resistono a una quote? `UNION SELECT` è bloccato dal WAF? [Penetration test applicativo HackIta](/servizi/penetration-testing/) per testare ogni punto di injection. Dalla quote al dump: [formazione 1:1](/servizi/formazione/).
 
 ## 🔗 External References
 

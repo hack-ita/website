@@ -426,4 +426,4 @@ Il canale dati FTPS è cifrato — IDS/DLP non vedono il contenuto dei file. Il 
 
 Riferimento: RFC 4217 (FTP over TLS), RFC 959 (FTP). Uso esclusivo in ambienti autorizzati.
 
-> Vuoi supportare HackIta? [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> Vuoi supportare HackIta? [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

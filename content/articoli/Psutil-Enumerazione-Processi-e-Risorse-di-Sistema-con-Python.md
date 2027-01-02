@@ -393,4 +393,4 @@ Se LAPS è attivo, le password locali sono uniche → PtH con hash locale funzio
 
 Riferimento: Microsoft NTLM documentation, Mimikatz wiki, OSCP/OSEP methodology, MITRE ATT\&CK T1550.002. Uso esclusivo in ambienti autorizzati.
 
-> Pass-the-Hash è la tecnica che separa un pentester junior da un professionista. Per padroneggiare il lateral movement in Active Directory: [formazione 1:1 HackIta](/formazione) — o se vuoi capire quanto il tuo dominio è vulnerabile: [penetration test Active Directory](/servizi).
+> Pass-the-Hash è la tecnica che separa un pentester junior da un professionista. Per padroneggiare il lateral movement in Active Directory: [formazione 1:1 HackIta](/servizi/formazione/) — o se vuoi capire quanto il tuo dominio è vulnerabile: [penetration test Active Directory](/servizi/penetration-testing/).

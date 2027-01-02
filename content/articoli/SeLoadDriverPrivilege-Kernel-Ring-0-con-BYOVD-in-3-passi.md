@@ -304,4 +304,4 @@ SeLoadDriverPrivilege è l'unico privilegio di questa serie che porta a ring-0. 
 
 **Riferimenti:** [EoPLoadDriver](https://github.com/TarlogicSecurity/EoPLoadDriver) · [LOLDrivers](https://www.loldrivers.io) · [EDRSandBlast](https://github.com/wavestone-cdt/EDRSandBlast) · [ExploitCapcom](https://github.com/tandasat/ExploitCapcom) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/load-and-unload-device-drivers)
 
-Per assessment su kernel security e BYOVD exposure: [hackita.it/supporto](/supporto)
+Per assessment su kernel security e BYOVD exposure: [hackita.it/supporto](/supporto/)

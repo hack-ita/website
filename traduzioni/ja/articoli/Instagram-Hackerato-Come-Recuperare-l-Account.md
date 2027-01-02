@@ -1,0 +1,228 @@
+---
+title: インスタの乗っ取り対処法｜今すぐやることと取り戻し方
+description: インスタの乗っ取りに遭ったら何をすべきか。メールやパスワードを変えられた場合の取り戻し方と、乗っ取りの手口、防ぎ方まで、現場の視点で実際の対応を解説します。
+image: /instagram-hackerato.webp
+draft: false
+date: 2027-01-01
+categories:
+  - guides-resources
+subcategories:
+  - concetti
+tags:
+  - social-engineering
+  - phishing
+slug: instagram-account-hijacked
+keyword: インスタ 乗っ取り
+ai_label: translated
+---
+**インスタの乗っ取りに遭ったら？** まず`instagram.com/hacked`を開いてください。いつも使っているスマホから開くのが確実です。これは公式で無料のページで、パスワードやメールアドレスを変えられていても、アカウントを取り戻せます。次に、メールボックスを守ってください。メールを握られていると、取り戻したものもすべて奪い返されてしまうためです。ここでは、ケースごとの対処法、誰かが侵入したかどうかの見分け方、プロフィールを盗む手口を説明します。
+
+## インスタ乗っ取りの対処法：今すぐやること
+
+1. 迷惑メールフォルダも含めて、`security@mail.instagram.com`から届いた、メールアドレスやパスワードの変更を知らせるメッセージを探してください。心当たりがなければ、メール内のリンクから変更を取り消してください。
+2. `instagram.com/hacked`のアドレスを手入力して開き、自分の状況に合う項目を選んでください。
+3. メールアドレスのパスワードを変更し、身に覚えのないセッションはすべて終了してください。
+4. まだInstagramにログインできるなら、パスワードを変更して二段階認証を有効にしてください。
+5. 別の連絡手段で知人にも知らせてください。プロフィールを乗っ取った相手は、知人にお金を要求することがよくあるためです。
+6. 証拠を保存してください。スクリーンショット、受信したメール、ユーザー名、日付などです。
+
+> お金を払えばアカウントを取り戻してくれる人などいません。コメントやチャットで持ちかけてくる相手の狙いは、お金か、たった今届いたばかりのコードです。
+
+## インスタ乗っ取りの確認方法：前兆はありますか？
+
+パスワードが効かなくなる、身に覚えのないメールアドレスや電話番号が登録されている、などが前兆です。次の表で確認してください。
+
+| 症状 | 考えられること | 対処 |
+| --- | --- | --- |
+| 正しいパスワードでログインできない | 誰かが変更した | `instagram.com/hacked`から復旧 |
+| 自分のものではないメールアドレスや電話番号 | アカウントが他人の手に渡っている | セキュリティ通知メールのリンクから取り消す |
+| 覚えのないメッセージ、ストーリー、フォロー | 誰かが自分のセッションを使っている | パスワードを変更し、すべての端末からログアウトする |
+| アクセス履歴に見覚えのない端末がある | 他人のアクセス、または古い自分の端末 | 削除してパスワードを変更 |
+| 頼んでいないコード | 誰かがログインを試みているが、成功したとは限らない | 誰にも教えず、パスワードを変更 |
+
+### 誰がアカウントに入ったか確認する場所
+
+アプリでプロフィールを開き、三本線のメニューから**アカウントセンター**、**パスワードとセキュリティ**を選び、ログインしている端末の項目を開いてください。機種、場所、日付が表示されます。場所は大まかなものです。近くの都市からのアクセスだとしても、それだけで侵入されたとは言えません。Metaはこの項目の位置を変えることが多いため、見つからない場合は設定内の検索を使ってください。
+
+### 「異常なログイン試行を検出しました」は本物ですか？
+
+本物の場合も、偽物の場合もあります。リンクには触れず、アプリを自分で開いて、同じ通知があるかを確認してください。頼んでいないパスワード再設定メールを受け取った場合は、誰かがユーザー名を復旧ページに入力したということです。リンクを開かず、コードを教えなければ、侵入はされていません。
+
+メールアドレスの変更について、ヘルプセンターが案内している送信元は`security@mail.instagram.com`です。ただし送信元は偽装できます。見るべきは表示されている名前ではなく、リンク先です。
+
+### カップルや家族間の乗っ取りを解除するには
+
+スマホのロック解除コードを知っている人は、ハッキングの技術がなくても入れます。アプリを開くか、一度だけ自分のスマホでそのアカウントにログインすれば十分だからです。端末の一覧を確認し、セッションを終了して、パスワードを変更し、ロック解除コードも変えてください。相手の反応が心配なときは、まず信頼できる人か、DV相談ナビ（#8008）などの相談窓口に相談してください。突然セッションが切れると、相手に気づかれやすいためです。
+
+### インスタの乗っ取りは誰かわかりますか？
+
+ほとんどの場合、自分だけでは分かりません。分かるのは端末と地域だけで、名前は分かりません。完全なIPアドレスは、捜査の中で警察がMetaに照会できます。相手が誰だったかや、誰がプロフィールを見ているかを教えるというアプリは、アカウントを乗っ取る手口の一つです。
+
+## インスタの乗っ取りを解除して取り戻す方法は？
+
+ログインできるかどうかで手順が分かれます。できる場合はパスワード変更と二段階認証から、できない場合は古いメールアドレスでの取り消しから始めます。
+
+### 今もログインできる場合
+
+次の順番で進めてください。パスワードを変更し、二段階認証を有効にし、メールアドレスと電話番号を確認し、アカウントセンターで見覚えのないアカウント連携を外し、外部アプリの許可を取り消してください。パスワードだけを変えても、連携されたアプリや侵害されたメールボックスから、再び入られることがあるためです。
+
+### パスワードを変更された場合
+
+ログイン画面で**パスワードを忘れた場合**をタップし、ユーザー名、メールアドレス、電話番号のいずれかを入力してください。ログイン用のリンクが届きます。依頼は一度だけにして、待ってください。何度も続けて依頼すると、手元に無効な古いコードがたまってしまいます。
+
+### メールアドレスと電話番号を変えられた場合
+
+古いメールボックスから始めてください。プロフィールのメールアドレスが変わると、Instagramは以前のアドレスに取り消し用のリンクを送ります。リンクの期限が切れている場合や、メールが届いていない場合は、スマホから`instagram.com/hacked`を開き、サポートに問い合わせて、自分だけがアクセスできる安全なメールアドレスを伝えてください。
+
+### ビデオセルフィー：求められる場合と撮り方
+
+プロフィールに自分の写真がある場合、Instagramは、その写真と照合するために、頭を動かす短い動画を求めることがあります。動画は公開されず、Metaによると30日以内に削除されます。明るい場所で、サングラスや帽子をつけずに撮ってください。却下された場合は、撮り直せます。
+
+自分の写真がないプロフィール、たとえば店舗やペットのアカウントの場合は、登録時に使ったメールアドレスと端末の種類を求められます。
+
+### 乗っ取り犯が二段階認証を有効にした場合
+
+よくある手口です。侵入後、相手は自分のコードを追加し、本人を締め出します。`instagram.com/hacked`で、二段階認証を使えなくなった場合の項目を選び、本人確認の手順に従ってください。以前保存したバックアップコードは、相手が新しいコードを作っていなければ使える可能性があります。
+
+### Facebook経由でインスタグラムを取り戻す
+
+2つのプロフィールが連携されていた場合は、**Facebookでログイン**を試してください。ただし、先にFacebookを守ってください。Facebookも乗っ取られていた場合、アカウントを取り戻してもすぐに失うことになります。
+
+### 乗っ取られて無効化されたアカウント
+
+乗っ取り犯がスパムや詐欺にプロフィールを使い、Instagramがアカウントを停止することがあります。ログイン時に表示されるメッセージから、再審査を申請できます。申請では、アカウントが乗っ取られたことを説明し、復旧の手順も行ってください。2つは別の問題だからです。
+
+### 取り戻せなかった場合
+
+新しいプロフィールを作り、知人に知らせて、古いアカウントを報告してもらってください。プロフィールの三点メニューから**報告する**を選び、なりすましの項目を選びます。その後、このアカウントでログインしていたサイトも更新してください。何日待つべきかについて、公式の回答はありません。Metaは期間を示していないためです。
+
+## インスタのアカウントが盗まれる手口
+
+手口を知ることが、見抜く一番の近道です。Instagramそのものが「破られる」ケースはほとんどありません。相手を信じ込ませるか、すでに他で流出したものを使うのが普通です。
+
+![偽のページが認証コードまで盗む仕組み](data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTYwIDQ5MSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZGF0YS1zcGVjPSJbJnF1b3Q7c2VxdWVuY2UmcXVvdDssIFsmcXVvdDvoh6rliIYgfCDlgb3jga7jg5rjg7zjgrggfCDmnKznianjga5JbnN0YWdyYW0mcXVvdDssICZxdW90OzEgJmd0OyAyIHwg44Om44O844K244O85ZCN44Go44OR44K544Ov44O844OJJnF1b3Q7LCAmcXVvdDsyICZndDsgMyB8IOWQjOOBmOiqjeiovOaDheWgseOCkuOBmeOBkOOBqyZxdW90OywgJnF1b3Q7MyAmZ3Q7IDEgfCBTTVPjga7oqo3oqLzjgrPjg7zjg4kmcXVvdDssICZxdW90OyEgMSAmZ3Q7IDIgfCDlgb3jga7jg5rjg7zjgrjjgavjgrPjg7zjg4njgpLlhaXlipsmcXVvdDssICZxdW90OzIgJmd0OyAzIHwg44Kz44O844OJ44GM5pyJ5Yq577ya44Ot44Kw44Kk44Oz5oiQ5YqfJnF1b3Q7XV0iPgogIDxkZWZzPgogICAgPG1hcmtlciBpZD0iYXJyb3ciIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmZmZmZmYiLz4KICAgIDwvbWFya2VyPgogICAgPG1hcmtlciBpZD0iYXJyb3dSZWQiIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjgiIG1hcmtlckhlaWdodD0iOCIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPgogICAgICA8cGF0aCBkPSJNMCwwIEwxMCw1IEwwLDEwIHoiIGZpbGw9IiNmZjAxMDMiLz4KICAgIDwvbWFya2VyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTYwIiBoZWlnaHQ9IjQ5MSIgZmlsbD0iIzZiMDAwMSIvPgogIDxsaW5lIHgxPSIxMDEuMzMzIiB5MT0iMTAwIiB4Mj0iMTAxLjMzMyIgeTI9IjQ3OSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1kYXNoYXJyYXk9IjYsNCIvPgogIDxsaW5lIHgxPSIyODAiIHkxPSIxMDAiIHgyPSIyODAiIHkyPSI0NzkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiLz4KICA8bGluZSB4MT0iNDU4LjY2NyIgeTE9IjEwMCIgeDI9IjQ1OC42NjciIHkyPSI0NzkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI2LDQiLz4KICA8cmVjdCB4PSI2MS41NjU5IiB5PSIxMTQiIHdpZHRoPSIyNTguMjAyIiBoZWlnaHQ9IjM1IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjE5MC42NjciIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+MS4g44Om44O844K244O85ZCN44Go44OR44K544Ov44O844OJPC90ZXh0PgogIDxsaW5lIHgxPSIxMDEuMzMzIiB5MT0iMTYzIiB4Mj0iMjc2IiB5Mj0iMTYzIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIyNDkuODYzIiB5PSIxODciIHdpZHRoPSIyMzguOTQyIiBoZWlnaHQ9IjM1IiByeD0iNiIgZmlsbD0iIzAwMDAwMCIvPgogIDx0ZXh0IHg9IjM2OS4zMzMiIHk9IjIwOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZmZmZiI+Mi4g5ZCM44GY6KqN6Ki85oOF5aCx44KS44GZ44GQ44GrPC90ZXh0PgogIDxsaW5lIHgxPSIyODAiIHkxPSIyMzYiIHgyPSI0NTQuNjY3IiB5Mj0iMjM2IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMyIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8cmVjdCB4PSIxNzYuOSIgeT0iMjYwIiB3aWR0aD0iMjA2LjIiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMjgwIiB5PSIyODIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNmZmZmZmYiPjMuIFNNU+OBruiqjeiovOOCs+ODvOODiTwvdGV4dD4KICA8bGluZSB4MT0iNDU4LjY2NyIgeTE9IjMwOSIgeDI9IjEwNS4zMzMiIHkyPSIzMDkiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjUxLjkzNTkiIHk9IjMzMyIgd2lkdGg9IjI3Ny40NjIiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMTkwLjY2NyIgeT0iMzU1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmYwMTAzIj40LiDlgb3jga7jg5rjg7zjgrjjgavjgrPjg7zjg4njgpLlhaXlips8L3RleHQ+CiAgPGxpbmUgeDE9IjEwMS4zMzMiIHkxPSIzODIiIHgyPSIyNzYiIHkyPSIzODIiIHN0cm9rZT0iI2ZmMDEwMyIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93UmVkKSIvPgogIDxyZWN0IHg9IjIyMC45NzMiIHk9IjQwNiIgd2lkdGg9IjI5Ni43MjIiIGhlaWdodD0iMzUiIHJ4PSI2IiBmaWxsPSIjMDAwMDAwIi8+CiAgPHRleHQgeD0iMzY5LjMzMyIgeT0iNDI4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjZmZmZmZmIj41LiDjgrPjg7zjg4njgYzmnInlirnvvJrjg63jgrDjgqTjg7PmiJDlip88L3RleHQ+CiAgPGxpbmUgeDE9IjI4MCIgeTE9IjQ1NSIgeDI9IjQ1NC42NjciIHkyPSI0NTUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIzIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogIDxyZWN0IHg9IjIwIiB5PSIyNCIgd2lkdGg9IjE2Mi42NjciIGhlaWdodD0iNzYiIHJ4PSI4IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDx0ZXh0IHg9IjEwMS4zMzMiIHk9IjY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj7oh6rliIY8L3RleHQ+CiAgPHJlY3QgeD0iMTk4LjY2NyIgeT0iMjQiIHdpZHRoPSIxNjIuNjY3IiBoZWlnaHQ9Ijc2IiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSIyODAiIHk9IjY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj7lgb3jga7jg5rjg7zjgrg8L3RleHQ+CiAgPHJlY3QgeD0iMzc3LjMzMyIgeT0iMjQiIHdpZHRoPSIxNjIuNjY3IiBoZWlnaHQ9Ijc2IiByeD0iOCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8dGV4dCB4PSI0NTguNjY3IiB5PSI1Ni41IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZmZmZmIj7mnKznianjga48L3RleHQ+CiAgPHRleHQgeD0iNDU4LjY2NyIgeT0iODEuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZmZmZiI+SW5zdGFncmFtPC90ZXh0Pgo8L3N2Zz4K)
+
+| 手口 | 攻撃者が得るもの | 防ぐもの |
+| --- | --- | --- |
+| フィッシング（偽の警告） | パスワード、場合によってはメールのパスワードも | アプリを直接開き、リンクは使わない |
+| 偽ページを挟む（プロキシ） | パスワード、コード、セッションCookie | パスキーまたは物理セキュリティキー（利用できる場合） |
+| 「コードを送ってくれる？」 | パスワード再設定用のコード | 友人であってもコードは絶対に教えない |
+| 他所で盗まれたパスワード | 直接のアクセス | サイトごとに異なるパスワード |
+| パソコンのマルウェア | ブラウザに保存されたCookieとパスワード | 海賊版ソフトを使わず、システムを更新する |
+| SIMスワップ | コードを受け取るSMS | SMSの代わりに認証アプリを使う |
+| フォロワーや統計を増やす外部アプリ | アプリに入力したパスワード | 使わず、アクセスを取り消す |
+
+### 偽の著作権侵害の通知
+
+クリエイターや店舗に最もよく使われる手口です。「著作権を侵害しました。24時間または48時間以内にアカウントが閉鎖されます」というメールやメッセージが届きます。異議申し立てのボタンを押すと、Instagramとそっくりのページが開き、パスワードを求められます。さらに本人確認を装ってメールアドレスのパスワードも求め、最後に本物のサイトへ誘導して疑いを持たせないようにします。
+
+フィッシングを使わない手口もあります。犯人は、システム上は本物として届く偽の著作権侵害報告を送ります。アカウントは停止され、犯人はTelegramで、報告を取り下げる代わりにお金を要求してきます。支払わないでください。報告内容はアプリ内で確認し、正式な異議申し立て手続きを使ってください。
+
+### 認証コードまで盗む偽ページ
+
+[プロキシ](/ja/articles/proxy-guide/)（利用者とサイトの間に入る仲介役）を使うと、被害者には本物の画面が見えますが、その通信は攻撃者のサーバーを経由しています。攻撃者はパスワードとコード、そして特に**セッションCookie**、つまりサイトに「この人はログイン済みです」と伝えるトークンを取得します。これさえあれば、追加のコードなしで入れます。レッドチーム演習でも使われるEvilginxと同じ手法で、よくできたフィッシングにはSMSのコードだけでは不十分なことを示しています。
+
+### 「うちの孫に投票して」：友人に頼まれたコード
+
+実在の知人から連絡が来ますが、そのアカウントはすでに乗っ取られています。コンテストへの投票や、アカウントに戻る手伝いを頼まれ、コードが届くと言われます。しかし、そのコードは、あなたのパスワードを再設定するためのものです。イタリアの国家警察（Polizia di Stato）も、WhatsAppを狙う同じ手口を紹介しています。
+
+### 使い回しのパスワードと盗まれたCookie
+
+同じパスワードをどこでも使っていると、1つのサイトが破られただけで被害が広がります。攻撃者は、過去のデータ漏えいで流出したメールアドレスとパスワードの組み合わせを自動で試します。これはクレデンシャルスタッフィング（パスワードリスト攻撃）と呼ばれます。また、インフォスティーラーは、海賊版ソフトやゲームの不正ツールにまぎれていることが多いマルウェアで、ブラウザのCookieをコピーします。これはセッションハイジャックで使われる手口です。
+
+### 2026年の事例：MetaのAIサポートをだます
+
+2026年5月から6月にかけて、被害者に直接連絡することなく、プロフィールを乗っ取ったケースがありました。攻撃者はサポートのAIアシスタントに、自分のメールアドレスを他人のアカウントに追加するよう頼み、届いたコードを使ってパスワードを変更していました。Metaは、当局への通知で**20,225件**のアカウントが影響を受けたと発表し、プロフィールを保護して所有者に通知したとしています。
+
+この教訓はペネトレーションテストを行う人にも当てはまります。復旧の手続きも、ログインページと同じく攻撃対象です。所有者であることを証明せずにメールアドレスや電話番号を変更できないか、必ず確認してください。認証の不備（broken authentication）のガイドにも書かれているとおりです。
+
+### アプリでインスタを乗っ取る：なぜ詐欺なのか
+
+ユーザー名だけを入力すれば他人のプロフィールに入れると約束するサイトやアプリは、機能しません。通常、アンケートへの回答、マルウェアのインストール、または**自分の**パスワードの入力をさせられます。他人のアカウントへの侵入は、たとえパートナーのものでも犯罪です。日本では不正アクセス禁止法が関係します。
+
+こうした技術を学びたい人は、自分のアカウントか、許可を得たテストで行います。たとえば、会社と書面で合意した上で、Gophishでフィッシングの模擬訓練を行うような場合です。
+
+## 疑わしいメッセージを開かずに分析する
+
+ターミナルに慣れているなら、リンクに触れる前に確認できます。`example.com`は仮の値です。メッセージ内のドメインに置き換えてください。
+
+```bash
+# ドメインの登録日：数日前なら要注意
+whois example.com | grep -iE 'creation|created|registrar:'
+# 短縮リンクの実際の行き先（ページはダウンロードしない）
+curl -sIL --max-time 10 'https://example.com/link' | grep -iE '^(HTTP|location)'
+# 公開証明書から見える、同じドメインの他のサイト
+curl -s 'https://crt.sh/?q=%25.example.com&output=json' | jq -r '.[].name_value' | sort -u
+```
+
+相手のサーバーはリクエストに気づき、こちらのIPアドレスを把握できる場合があります。検査用の環境を使い、リンクから個人を特定できる部分は削除してください。
+
+メールの場合は、元のメッセージを`.eml`形式のファイルに保存し、ヘッダー（どこから届いたかを示す技術的な行）を確認してください。
+
+```bash
+# 名乗っている相手、返信先、認証チェックが通ったか
+grep -iE '^(from|reply-to|return-path|authentication-results):' message.eml
+# SPF、DKIM、DMARCの結果
+grep -oiE '(spf|dkim|dmarc)=[a-z]+' message.eml | sort -u
+# 本文中のすべてのリンク（エンコードされていない場合）
+grep -oE 'https?://[^"<> ]+' message.eml | sort -u
+```
+
+SPF、DKIM、DMARCは、そのメッセージがドメインに認可されたサーバーから送られたかを示します。Instagramを名乗るメールが`dmarc=fail`なら、ほぼ確実に偽物です。`pass`（合格）でも、それだけでは不十分です。`instagram-help-center.example`も、犯人の所有するものであればチェックを通過できるためです。
+
+## インスタの乗っ取りはどこに相談すればいいですか？
+
+日本では、都道府県警察のサイバー犯罪相談窓口か、#9110で相談できます。届け出るのがよいのは、相手があなたや知人にお金を要求したとき、自分の名前でプロフィールが使われているとき、またはアカウントが仕事用のときです。スクリーンショット、ユーザー名、プロフィールのアドレス、日付、Instagramから届いたメールを用意してください。
+
+警察がMetaの代わりにアカウントを取り戻してくれるわけではありません。届け出は、捜査を始めてもらうためのものです。また、誰かに自分の名前で詐欺をされた場合や、お金を失った場合に、銀行とのやり取りで身を守るためにも役立ちます。
+
+### 知人に送る文面
+
+別のプロフィールから、WhatsAppかSMSで、次の文面を送ってください:
+
+```text
+私のInstagramアカウントが乗っ取られました。そこから届くメッセージには返信せず、
+リンクを開いたり、お金やコードを送ったりしないでください。取り戻したら、こちらから知らせます。
+```
+
+### 警察に「何もできない」と言われたら
+
+「警察が動いてくれない」と感じる人は少なくありません。ただし拒否とは限らず、金銭被害や手がかりがないと捜査が難しい場合があります。日付入りのスクリーンショット、プロフィールのアドレス、Instagramのメール、そして何がいつ起きたかの一覧を整理して持っていくと役立ちます。緊急でなければ、相談番号は **#9110**です。
+
+ただし、プロフィールの復旧は警察を通じて行うものではありません。待っている間も、`instagram.com/hacked`で手続きを続けてください。
+
+## インスタの乗っ取り対策：ハッカーから守る方法
+
+1. **アカウントセンター**、**パスワードとセキュリティ**、**二段階認証**から、二段階認証を有効にしてください。Google Authenticatorのような認証アプリを選んでください。SMSは、SIMスワップで番号を別のSIMに移されると盗まれることがあるためです。
+2. バックアップコードは、スマホの外に保存してください。紙に書く、または[パスワード管理ツール](/ja/articles/password-manager/)に入れるなどです。
+3. 長く、他とは違うパスワードを使ってください。
+4. メールにも同じ保護をかけてください。メールは、ほかのすべてを取り戻すための予備の鍵だからです。
+5. ときどきアクセスを許可したアプリやウェブサイトの一覧を確認し、使っていないものは削除してください。
+
+業務用のプロフィールでは、ルールを2つ追加してください。各自が自分のアクセス権でログインし、チャットでパスワードを共有しないこと。また、信頼できる少なくとも2人がアカウントを復旧できるようにしておくことです。メールで届いた著作権侵害の通知は開かず、アプリ内でのみ確認してください。
+
+## インスタの乗っ取りについてよくある質問
+
+### インスタのサポートにはどう連絡しますか？
+
+`instagram.com/hacked`から、またはアプリの**ヘルプ**メニューから連絡できます。個人プロフィールに電話番号はありません。広告に載っている番号は詐欺です。
+
+### 返信するだけでハッキングされますか？
+
+返信するだけで乗っ取られることはありません。リスクが生じるのは、リンクを開いてパスワードを入力したり、何かをインストールしたり、コードを送ったりしたときです。
+
+### クローンされたプロフィールは乗っ取られたことになりますか？
+
+いいえ。クローンでは、誰かが写真と名前を新しいアカウントにコピーしますが、あなたのアカウントはそのまま残ります。偽のプロフィールはなりすましとして報告し、知人に知らせてください。パスワードの変更は必要ありませんが、変えても害はありません。
+
+### アプリを削除したら乗っ取り犯は締め出されますか？
+
+いいえ、締め出されません。相手のセッションは相手の端末にあるため、アプリを削除しても切れません。パスワードを変更し、ほかのセッションを終了してください。
+
+### インスタのアカウントが乗っ取られたらどうなりますか？
+
+知人にお金を求めたり、偽の投資を宣伝したり、短いユーザー名を転売したり、持ち主を脅迫したりします。何年もの履歴があるプロフィールが価値を持つのは、人々がそれを信用しているからです。
+
+## 出典
+
+- [解析コマンドの動作確認（2027年1月1日）：whois、curl、grep](https://www.rfc-editor.org/rfc/rfc8601)

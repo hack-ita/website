@@ -623,4 +623,4 @@ Uso esclusivo in ambienti autorizzati.
 \[2]: [https://angelica.gitbook.io/hacktricks/linux-hardening/linux-privilege-escalation-checklist](https://angelica.gitbook.io/hacktricks/linux-hardening/linux-privilege-escalation-checklist) "Checklist - Linux Privilege Escalation - HackTricks"
 \[3]: [https://ahmed-tarek.gitbook.io/security-notes/pentesting/net-pen/privilege-escalation/linux-privilege-escalation](https://ahmed-tarek.gitbook.io/security-notes/pentesting/net-pen/privilege-escalation/linux-privilege-escalation) "Linux Privilege Escalation - Security Notes - GitBook"
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/).

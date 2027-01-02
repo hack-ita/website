@@ -406,4 +406,4 @@ curl -s -u guest:guest -X PUT http://10.10.10.40:15672/api/permissions/productio
 
 Riferimento: RabbitMQ Security documentation, Erlang distribution protocol, HackTricks RabbitMQ. Uso esclusivo in ambienti autorizzati. [https://hackviser.com/tactics/pentesting/services/rabbitmq](https://hackviser.com/tactics/pentesting/services/rabbitmq)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

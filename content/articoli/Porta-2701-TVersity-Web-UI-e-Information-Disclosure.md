@@ -159,4 +159,4 @@ TVersity stesso non è un vettore di escalation, ma le informazioni che espone s
 
 Riferimento: TVersity documentation, [Exploit-DB](/articoli/exploitdb/), [UPnP/SSDP](/articoli/porta-1900-ssdp-upnp/). Uso esclusivo in ambienti autorizzati.
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

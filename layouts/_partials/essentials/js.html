@@ -8,6 +8,7 @@
 {{ end }}
 {{ end }}
 
+{{ partialCached "essentials/testi-js.html" . site.Language.Lang (partial "seo/content-lang.html" .) }}
 {{ with resources.Get "js/main.js" }}
 {{ with . | minify | fingerprint "sha256" }}
 <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>

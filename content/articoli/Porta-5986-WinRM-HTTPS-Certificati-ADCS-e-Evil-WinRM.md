@@ -251,4 +251,4 @@ $sess = New-PSSession -ComputerName DC-01 -UseSSL -CertificateThumbprint $thumb
 Riferimento: Microsoft WinRM/ADCS documentation, Certipy, SpecterOps ADCS whitepaper, HackTricks. Uso esclusivo in ambienti autorizzati.
 [https://hacktricks.wiki/en/network-services-pentesting/5985-5986-pentesting-winrm.html](https://hacktricks.wiki/en/network-services-pentesting/5985-5986-pentesting-winrm.html)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

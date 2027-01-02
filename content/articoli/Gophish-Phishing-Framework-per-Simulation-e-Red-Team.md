@@ -477,10 +477,10 @@ Tipicamente 1-5 giorni. Più lunga = più dati, ma più rischio di rilevamento.
 
 **È legale fare phishing simulation?**
 
-Solo con autorizzazione scritta del cliente. Per campagne professionali, [hackita.it/servizi](/servizi).
+Solo con autorizzazione scritta del cliente. Per campagne professionali, [hackita.it/servizi](/servizi/corsi-per-aziende/).
 
 ***
 
-*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi).*
+*Vuoi supportare HackIta? Visita [hackita.it/supporto](/supporto/) per donazioni. Per penetration test professionali e formazione 1:1, scopri [hackita.it/servizi](/servizi/).*
 
 **Risorse**: [Gophish GitHub](https://github.com/gophish/gophish) | [Gophish Docs](https://docs.getgophish.com/)

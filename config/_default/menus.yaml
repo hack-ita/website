@@ -8,20 +8,23 @@ main:
   - name: Categorie
     url: /categorie/
     weight: 30
+  - name: Truffe e phishing
+    pageRef: /categories/truffe-phishing
+    weight: 35
   - name: Servizi
     pageRef: /servizi/
     weight: 40
   - name: Shop
     url: https://shop.hackita.it/
     weight: 45
-  - name: About
+  - name: Chi siamo
     pageRef: /about/
     weight: 50
 footer:
   - name: Home
     pageRef: /
     weight: 10
-  - name: About
+  - name: Chi siamo
     pageRef: /about/
     weight: 50
   - name: Servizi
@@ -33,6 +36,12 @@ footer:
   - name: Categorie
     url: /categorie/
     weight: 30
+  - name: Truffe e phishing
+    pageRef: /categories/truffe-phishing
+    weight: 35
   - name: Supporto
     pageRef: /supporto/
     weight: 60
+  - name: Contatti
+    pageRef: /contatto/
+    weight: 70

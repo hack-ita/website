@@ -1,0 +1,9 @@
+{{- /* Last part of the Italian address of an article -> its page in the current language. Cached once per language. */ -}}
+{{- $mappa := dict -}}
+{{- range where site.RegularPages "Section" "articoli" -}}
+  {{- $pagina := . -}}
+  {{- range where .Translations "Language.Lang" "it" -}}
+    {{- $mappa = merge $mappa (dict (path.Base .RelPermalink) $pagina) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $mappa -}}

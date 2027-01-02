@@ -1,9 +1,17 @@
 {{ define "main" }}
+{{- /* tags are written in Italian: on the translated pages the cards show only the category and the time */}}
+{{ $it := eq site.Language.Lang "it" }}
 
 {{/* ================= HERO ================= */}}
 {{/* hero */}}
-<h1 class="sr-only">Articoli di Ethical Hacking: guide, walkthrough e tecniche di penetration testing</h1>
-<section class="pt-30 pb-10 px-5" aria-labelledby="featured-session-heading">
+<section class="pt-30 pb-10 px-5">
+  <div class="max-w-7xl mx-auto flex flex-col items-start gap-5">
+    {{ partial "components/breadcrumb.html" . }}
+    <h1 class="hero-heading uppercase text-dark dark:text-light text-pretty">{{ partial "seo/h1.html" . }}</h1>
+    {{ with .Content }}<div class="text-dark dark:text-light text-pretty max-w-3xl space-y-3 [&_a]:text-primary [&_a]:font-semibold [&_a]:underline">{{ . }}</div>{{ end }}
+  </div>
+</section>
+<section class="pb-10 px-5" aria-labelledby="featured-session-heading">
   {{ $featured := partial "seo/featured-article.html" . }}
   {{ $monthly := $featured.monthly }}
   {{ with $featured.page }}
@@ -25,27 +33,29 @@
         <span 
           class="py-1 pl-9 pr-5 rounded-full text-center text-sm border border-primary text-light uppercase relative">
           <span class="absolute size-3 rounded bg-primary rotate-45 left-4 top-2"></span>
-          {{ if $monthly }}Articolo del mese{{ else }}Ultimo articolo{{ end }}
+          {{ if $monthly }}{{ T "articolo_del_mese" }}{{ else }}{{ T "ultimo_articolo" }}{{ end }}
         </span>
-        <h3 class="text-light hero-heading uppercase">{{ .Title }}</h3>
+        <p class="text-light hero-heading uppercase">{{ .Title }}</p>
         <div class="flex flex-wrap gap-5 items-center uppercase">
           <span class="text-light">HackITA TV</span>
-          <span class="text-light/80">{{ range first 1 .Params.tags }}{{ . }}{{ end }} / {{ with .Params.categories }}{{ index . 0 }}{{ end }}</span>
-          <time class="text-light/80" datetime='{{ .Date.Format "2006-01-02" }}'>{{ $readingTime }} min di lettura</time>
+          <span class="text-light/80">{{ if $it }}{{ range first 1 .Params.tags }}{{ . }}{{ end }} / {{ end }}{{ with .Params.categories }}{{ partial "shared/etichetta.html" (dict "vista" true "gruppo" "cat" "nome" (index . 0)) }}{{ end }}</span>
+          <time class="text-light/80" datetime='{{ .Date.Format "2006-01-02" }}'>{{ T "min_di_lettura" (dict "n" $readingTime) }}</time>
         </div>
       </div>
     </article>
 
     <!-- Featured Text -->
     <div class="flex flex-col gap-5 justify-between items-start col-span-2">
-      <span class="text-primary">{{ if $monthly }}# il più letto del mese{{ else }}# articolo in primo piano{{ end }}</span>
-      <h3 id="featured-session-heading" class="text-dark dark:text-light hero-heading uppercase"><a href="{{ .RelPermalink }}" class="hover:text-primary transition-colors">{{ .Title }}</a></h3>
+      <span class="text-primary">{{ if $monthly }}{{ T "piu_letto_del_mese" }}{{ else }}{{ T "in_primo_piano" }}{{ end }}</span>
+      <h2 id="featured-session-heading" class="text-dark dark:text-light hero-heading uppercase"><a href="{{ .RelPermalink }}" class="hover:text-primary transition-colors">{{ .Title }}</a></h2>
       <p class="text-dark dark:text-light">{{ .Description }}</p>
       <div class="flex items-stretch gap-5">
-        {{ partial "components/button.html" (dict "primary" "true" "link" "true" "label" "Continua a leggere" "title" .Title "url" .RelPermalink) }}
+        {{ partial "components/button.html" (dict "primary" "true" "link" "true" "label" (T "continua_a_leggere") "title" .Title "url" .RelPermalink) }}
+        {{ if $it }}
         {{ $allUrl := "/articoli/" }}
-        {{ with .Params.categories }}{{ $allUrl = (printf "/categorie/%s" (index . 0)) | urlize }}{{ end }}
-        {{ partial "components/button.html" (dict "primary" "true" "link" "true" "label" "Tutti gli articoli" "url" $allUrl) }}
+        {{ with .Params.categories }}{{ $allUrl = (printf "/categorie/%s/" (index . 0)) | urlize }}{{ end }}
+        {{ partial "components/button.html" (dict "primary" "true" "link" "true" "label" (T "tutti_gli_articoli") "url" $allUrl) }}
+        {{ end }}
       </div>
     </div>
 
@@ -64,18 +74,16 @@
     <div id="noResults"
          class="hidden py-20 text-center heading-sm text-dark dark:text-light">
          <div class="flex flex-col gap-3">
-           Nessun risultato trovato.
+           {{ T "nessun_risultato" }}
            <div>
-             {{ partial "components/button.html" (dict "label" "Cancella filtri" "class" "clear-filters") }}
+             {{ partial "components/button.html" (dict "label" (T "cancella_filtri") "class" "clear-filters") }}
            </div>
          </div>
     </div>
   
     <!-- ALL POSTS WRAPPER -->
     <div id="allPosts">
-      {{ $taxPage := .Site.GetPage "taxonomyTerm" "categories" }}
-      {{ range $i, $_ := $taxPage.Pages.ByWeight }}
-        {{ $term := index $.Site.Taxonomies.categories .Title }}
+      {{ range $i, $cat := partialCached "shared/categorie.html" . site.Language.Lang }}
       <div class="category-group">
   
         <div class="w-full h-0.5 bg-linear-to-r from-transparent via-primary to-transparent"></div>
@@ -83,16 +91,16 @@
         <div class="py-10">
           <header class="section-head mb-5 flex items-center gap-3 sm:gap-4">
             <span class="font-mono font-bold text-sm text-primary whitespace-nowrap" aria-hidden="true">// {{ printf "%02d" (add $i 1) }}</span>
-            <h3 class="font-heading font-bold uppercase text-2xl sm:text-3xl tracking-wide text-dark dark:text-light whitespace-nowrap">{{ .Page.Title }}</h3>
+            <h2 class="font-heading font-bold uppercase text-2xl sm:text-3xl tracking-wide text-dark dark:text-light whitespace-nowrap">{{ .etichetta }}</h2>
             <span class="flex-1 h-px bg-linear-to-r from-primary to-primary/10" aria-hidden="true"></span>
-            <a href="{{ .Page.RelPermalink }}" class="hidden sm:inline font-mono text-sm uppercase whitespace-nowrap text-dark/70 dark:text-light/70 hover:text-primary dark:hover:text-primary transition-colors">Vedi tutti &rarr;</a>
+            {{ with .url }}<a href="{{ . }}" class="hidden sm:inline font-mono text-sm uppercase whitespace-nowrap text-dark/70 dark:text-light/70 hover:text-primary dark:hover:text-primary transition-colors">{{ $cat.tutti | default (T "vedi_tutti") }} &rarr;</a>{{ end }}
             <div class="flex gap-2">
-              <button aria-label="Articoli precedenti {{ .Page.Title }}" class="{{ .Page.Title | urlize }}-button-prev size-9 grid place-items-center rounded-md border border-primary/50 text-primary hover:bg-primary hover:text-dark transition-colors cursor-pointer">
+              <button aria-label="{{ T "articoli_precedenti" }} {{ .etichetta }}" class="{{ .nome | urlize }}-button-prev size-9 grid place-items-center rounded-md border border-primary/50 text-primary hover:bg-primary hover:text-dark transition-colors cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="size-5" viewBox="0 0 16 16">
                   <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
                 </svg>
               </button>
-              <button aria-label="Articoli successivi {{ .Page.Title }}" class="{{ .Page.Title | urlize }}-button-next size-9 grid place-items-center rounded-md border border-primary/50 text-primary hover:bg-primary hover:text-dark transition-colors cursor-pointer">
+              <button aria-label="{{ T "articoli_successivi" }} {{ .etichetta }}" class="{{ .nome | urlize }}-button-next size-9 grid place-items-center rounded-md border border-primary/50 text-primary hover:bg-primary hover:text-dark transition-colors cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="size-5" viewBox="0 0 16 16">
                   <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
                 </svg>
@@ -100,11 +108,11 @@
             </div>
           </header>
   
-          <div class="swiper {{ .Page.Title | urlize }}Swiper">
+          <div class="swiper {{ .nome | urlize }}Swiper">
 
             <div class="swiper-wrapper">
 
-              {{ range .Pages }}
+              {{ range .pagine }}
                 {{ $readingSpeed := .Site.Params.reading_speed | default 250 }}
                 {{ $readingTime := div (float .WordCount) $readingSpeed }}
                 {{ $readingTime = math.Ceil $readingTime }}
@@ -132,10 +140,10 @@
       
                     <figcaption class="bg-glass flex-1 p-3 flex flex-col gap-5 justify-between items-start">
                       <div class="w-full flex flex-col gap-y-3 justify-between items-start uppercase">
-                        {{ range first 1 .Params.tags }}
+                        {{ range first 1 (cond $it .Params.tags slice) }}
                         <span class="rounded-full border border-primary px-3 py-1 text-primary text-xs">{{ . }}</span>
                         {{ end }}
-                        <time class="text-dark dark:text-light text-sm">{{ $readingTime }} min di lettura</time>
+                        <time class="text-dark dark:text-light text-sm">{{ T "min_di_lettura" (dict "n" $readingTime) }}</time>
                       </div>
       
                       <a href="{{ .RelPermalink }}" class="heading-sm text-primary h-20 line-clamp-4">
@@ -157,6 +165,7 @@
       </div>
       {{ end }}
     </div>
+    {{ with .Params.chiusura }}<p class="text-dark dark:text-light text-center text-pretty [&_a]:text-primary [&_a]:font-semibold [&_a]:underline">{{ . | markdownify }}</p>{{ end }}
   </div>
 
 </section>

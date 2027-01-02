@@ -381,7 +381,7 @@ Riferimento ufficiale: [IEEE 802.1D — MAC Bridges and Virtual Bridged Local Ar
 ***
 
 Hai trovato misconfigurazioni STP nella tua infrastruttura o vuoi un assessment completo della sicurezza a livello 2?
-Scopri i servizi di penetration testing su [hackita.it/servizi](/servizi).
+Scopri i servizi di penetration testing su [hackita.it/servizi](/servizi/penetration-testing/).
 
 Contenuti come questo richiedono tempo e ricerca. Se HackITA ti è utile:
-[hackita.it/supporto](/supporto)
+[hackita.it/supporto](/supporto/)

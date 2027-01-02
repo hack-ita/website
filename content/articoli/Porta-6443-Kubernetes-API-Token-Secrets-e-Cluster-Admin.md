@@ -450,4 +450,4 @@ kubectl exec -it coredns-pod -n kube-system -- cat /var/run/secrets/kubernetes.i
 
 Riferimento: Kubernetes Security documentation, HackTricks Kubernetes, Bishop Fox Kubernetes pentesting. Uso esclusivo in ambienti autorizzati. [https://hackviser.com/tactics/pentesting/services/kubernetes](https://hackviser.com/tactics/pentesting/services/kubernetes)
 
-> Questo progetto vive grazie alla community. [Supporta HackIta](/supporto) per mantenere le guide gratuite, oppure investi nella tua crescita con la [formazione 1:1 in ethical hacking](/formazione).
+> Questo progetto vive grazie alla community. [Supporta HackIta](/supporto/) per mantenere le guide gratuite, oppure investi nella tua crescita con la [formazione 1:1 in ethical hacking](/servizi/formazione/).

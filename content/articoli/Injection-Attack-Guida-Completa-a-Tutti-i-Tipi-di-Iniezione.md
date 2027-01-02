@@ -700,4 +700,4 @@ In modo limitato. Puoi inserire caratteri speciali nei campi e osservare errori.
 
 ***
 
-> Dal singolo apice a una shell sul server: l'injection è il concetto più antico e più vivo del web hacking. [Penetration test HackIta](/servizi). [Formazione 1:1](/formazione).
+> Dal singolo apice a una shell sul server: l'injection è il concetto più antico e più vivo del web hacking. [Penetration test HackIta](/servizi/penetration-testing/). [Formazione 1:1](/servizi/formazione/).

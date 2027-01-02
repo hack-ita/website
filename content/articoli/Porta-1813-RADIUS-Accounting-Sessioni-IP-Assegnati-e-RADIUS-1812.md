@@ -114,4 +114,4 @@ L'accounting RADIUS è una miniera di intelligence passiva: utenti connessi, IP 
 
 Riferimento: RFC 2866 (RADIUS Accounting). Uso esclusivo in ambienti autorizzati. [https://tcp-udp-ports.com/port-1813.htm](https://tcp-udp-ports.com/port-1813.htm)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

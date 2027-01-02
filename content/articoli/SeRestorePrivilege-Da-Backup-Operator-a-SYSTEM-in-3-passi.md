@@ -351,4 +351,4 @@ SeRestorePrivilege trasforma un account di backup in un backdoor installer perma
 
 **Riferimenti:** [Seatbelt](https://github.com/GhostPack/Seatbelt) · [Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon) · [Microsoft Docs](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/restore-files-and-directories)
 
-Per valutare i service account esposti nella tua infrastruttura: [hackita.it/supporto](/supporto)
+Per valutare i service account esposti nella tua infrastruttura: [hackita.it/supporto](/supporto/)

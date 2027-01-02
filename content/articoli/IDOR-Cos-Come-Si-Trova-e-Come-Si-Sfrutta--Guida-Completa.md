@@ -526,4 +526,4 @@ In alcuni casi. Se l'applicazione espone ID in risposta a chiamate API (es. list
 
 ***
 
-> Accesso non autorizzato ai dati dei tuoi utenti, modifiche su account altrui, data breach silenziosi: IDOR è spesso la vulnerabilità che fa più danni con meno rumore. [Penetration test HackIta](/servizi). [Formazione 1:1](/formazione).
+> Accesso non autorizzato ai dati dei tuoi utenti, modifiche su account altrui, data breach silenziosi: IDOR è spesso la vulnerabilità che fa più danni con meno rumore. [Penetration test HackIta](/servizi/penetration-testing/). [Formazione 1:1](/servizi/formazione/).

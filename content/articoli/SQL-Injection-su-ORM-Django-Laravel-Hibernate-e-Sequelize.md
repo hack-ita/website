@@ -454,13 +454,13 @@ Vedi la [Guida Completa SQL Injection](/articoli/sql-injection/). Vedi anche: [S
 ***
 
 Se vuoi testare davvero la sicurezza della tua applicazione o delle API della tua azienda, puoi richiedere un **penetration test applicativo HackIta**:\
-[https://hackita.it/servizi](/servizi)
+[https://hackita.it/servizi](/servizi/)
 
 Se invece vuoi imparare davvero a trovare e sfruttare vulnerabilità come SQL Injection su framework moderni (Django, Laravel, Hibernate, Sequelize) puoi farlo con la **formazione 1:1 HackIta**:\
-[https://hackita.it/formazione](/formazione)
+[https://hackita.it/formazione](/servizi/formazione/)
 
 Se vuoi supportare il progetto HackIta:\
-[https://hackita.it/supporto](/supporto)
+[https://hackita.it/supporto](/supporto/)
 
 ***
 

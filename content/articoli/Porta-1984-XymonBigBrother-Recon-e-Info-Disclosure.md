@@ -145,4 +145,4 @@ Xymon/BigBrother è ancora presente in enterprise e PA. L'agent sulla 1984 è un
 
 Riferimento: Xymon documentation. Uso esclusivo in ambienti autorizzati.
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

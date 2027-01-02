@@ -1,0 +1,27 @@
+# Solo le pagine che esistono in questa lingua: le altre restano in italiano e non entrano nel menu.
+main:
+  - name: ホーム
+    pageRef: /
+    weight: 10
+  - name: 記事
+    pageRef: /articoli
+    weight: 20
+  - name: ショップ
+    url: https://shop.hackita.it/
+    weight: 45
+  - name: HackITAについて
+    pageRef: /about
+    weight: 50
+footer:
+  - name: ホーム
+    pageRef: /
+    weight: 10
+  - name: 記事
+    pageRef: /articoli
+    weight: 20
+  - name: HackITAについて
+    pageRef: /about
+    weight: 50
+  - name: お問い合わせ
+    pageRef: /contatto
+    weight: 60

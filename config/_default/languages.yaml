@@ -1,0 +1,182 @@
+# Le lingue del sito. L'italiano sta alla radice con gli indirizzi di sempre, le altre in una cartella:
+# /en/articles/, /fr/articles/, /es/articulos/, /de/artikel/, /pt/artigos/, /pl/artykuly/, /ja/articles/
+#
+# I testi tradotti stanno in traduzioni/<lingua>/articoli/, con lo stesso nome del file italiano: è il nome che
+# accoppia le versioni (hreflang, selettore, collegamenti). Una lingua resta spenta, quindi senza nessuna pagina,
+# finché "node scripts/lingue.mjs importa" non le porta il primo articolo pubblicato: toglie la riga "disabled".
+it:
+  languageName: Italiano
+  languageCode: it
+  languageDirection: ltr
+  contentDir: content
+  weight: 1
+
+en:
+  languageName: English
+  languageCode: en-US
+  languageDirection: ltr
+  contentDir: traduzioni/en
+  weight: 2
+  title: "Ethical Hacking, Pentesting and Cybersecurity | HackITA"
+  disableKinds: [taxonomy, term]
+  outputs:
+    home: [html, rss]
+    section: [html, rss]
+  permalinks:
+    page:
+      articoli: /articles/:slug/
+    section:
+      articoli: /articles/
+      about: /about/
+      contatto: /contact/
+      grazie: /thank-you/
+  params:
+    description: "HackITA is a cybersecurity and ethical hacking blog: hands-on guides to penetration testing, red teaming, Active Directory and CTFs."
+    footer:
+      disclaimer: "HACKITA promotes only ethical and legal cybersecurity. All content, labs and materials on this site are for education and training. We do not encourage or support illegal or harmful activity in any way. Anyone who misuses the information provided is fully responsible for it."
+
+fr:
+  languageName: Français
+  languageCode: fr-FR
+  languageDirection: ltr
+  contentDir: traduzioni/fr
+  weight: 3
+  title: "Ethical Hacking, Pentest et Cybersécurité | HackITA"
+  disableKinds: [taxonomy, term]
+  outputs:
+    home: [html, rss]
+    section: [html, rss]
+  permalinks:
+    page:
+      articoli: /articles/:slug/
+    section:
+      articoli: /articles/
+      about: /a-propos/
+      contatto: /contact/
+      grazie: /merci/
+  params:
+    description: "HackITA est un blog de cybersécurité et d’ethical hacking : guides pratiques sur les tests d’intrusion, le red team, Active Directory et les CTF."
+    footer:
+      disclaimer: "HACKITA promeut uniquement une cybersécurité éthique et légale. Tous les contenus, labs et supports de ce site ont un but éducatif et de formation. Nous n’encourageons ni ne soutenons en aucune façon des activités illégales ou nuisibles. Toute mauvaise utilisation des informations fournies relève de l’entière responsabilité de l’utilisateur."
+
+es:
+  languageName: Español
+  languageCode: es-ES
+  languageDirection: ltr
+  contentDir: traduzioni/es
+  weight: 4
+  title: "Hacking Ético, Pentesting y Ciberseguridad | HackITA"
+  disableKinds: [taxonomy, term]
+  outputs:
+    home: [html, rss]
+    section: [html, rss]
+  permalinks:
+    page:
+      articoli: /articulos/:slug/
+    section:
+      articoli: /articulos/
+      about: /sobre-nosotros/
+      contatto: /contacto/
+      grazie: /gracias/
+  params:
+    description: "HackITA es un blog de ciberseguridad y hacking ético: guías prácticas sobre pentesting, red team, Active Directory y CTF."
+    footer:
+      disclaimer: "HACKITA promueve solo la ciberseguridad ética y legal. Todos los contenidos, laboratorios y materiales de este sitio tienen fines educativos y formativos. No fomentamos ni apoyamos de ningún modo actividades ilegales o dañinas. El uso indebido de la información es responsabilidad exclusiva del usuario."
+
+de:
+  languageName: Deutsch
+  languageCode: de-DE
+  languageDirection: ltr
+  contentDir: traduzioni/de
+  weight: 5
+  title: "Ethical Hacking, Pentesting und Cybersicherheit | HackITA"
+  disableKinds: [taxonomy, term]
+  outputs:
+    home: [html, rss]
+    section: [html, rss]
+  permalinks:
+    page:
+      articoli: /artikel/:slug/
+    section:
+      articoli: /artikel/
+      about: /ueber-uns/
+      contatto: /kontakt/
+      grazie: /danke/
+  params:
+    description: "HackITA ist ein Blog über Cybersicherheit und Ethical Hacking: praktische Anleitungen zu Penetrationstests, Red Teaming, Active Directory und CTFs."
+    footer:
+      disclaimer: "HACKITA steht ausschließlich für ethische und legale Cybersicherheit. Alle Inhalte, Labs und Materialien dieser Website dienen der Bildung und Weiterbildung. Wir fördern oder unterstützen in keiner Weise illegale oder schädliche Aktivitäten. Für den Missbrauch der bereitgestellten Informationen ist allein der Nutzer verantwortlich."
+
+pt:
+  languageName: Português
+  languageCode: pt-BR
+  languageDirection: ltr
+  contentDir: traduzioni/pt
+  weight: 6
+  title: "Ethical Hacking, Pentest e Cibersegurança | HackITA"
+  disableKinds: [taxonomy, term]
+  outputs:
+    home: [html, rss]
+    section: [html, rss]
+  permalinks:
+    page:
+      articoli: /artigos/:slug/
+    section:
+      articoli: /artigos/
+      about: /sobre/
+      contatto: /contato/
+      grazie: /obrigado/
+  params:
+    description: "O HackITA é um blog de cibersegurança e ethical hacking: guias práticos sobre pentest, red team, Active Directory e CTF."
+    footer:
+      disclaimer: "A HACKITA promove somente a cibersegurança ética e legal. Todos os conteúdos, laboratórios e materiais deste site têm finalidade educativa e de formação. Não incentivamos nem apoiamos de forma alguma atividades ilegais ou prejudiciais. O uso indevido das informações fornecidas é de inteira responsabilidade do usuário."
+
+pl:
+  languageName: Polski
+  languageCode: pl-PL
+  languageDirection: ltr
+  contentDir: traduzioni/pl
+  weight: 7
+  title: "Etyczne hakowanie, pentesty i cyberbezpieczeństwo | HackITA"
+  disableKinds: [taxonomy, term]
+  outputs:
+    home: [html, rss]
+    section: [html, rss]
+  permalinks:
+    page:
+      articoli: /artykuly/:slug/
+    section:
+      articoli: /artykuly/
+      about: /o-nas/
+      contatto: /kontakt/
+      grazie: /dziekujemy/
+  params:
+    description: "HackITA to blog o cyberbezpieczeństwie i etycznym hakowaniu: praktyczne poradniki o testach penetracyjnych, red teamingu, Active Directory i CTF."
+    footer:
+      disclaimer: "HACKITA promuje wyłącznie etyczne i legalne cyberbezpieczeństwo. Wszystkie treści, laby i materiały w serwisie służą edukacji i szkoleniom. W żaden sposób nie zachęcamy do działań nielegalnych lub szkodliwych ani ich nie wspieramy. Za niewłaściwe użycie podanych informacji w pełni odpowiada użytkownik."
+
+ja:
+  languageName: 日本語
+  languageCode: ja-JP
+  languageDirection: ltr
+  contentDir: traduzioni/ja
+  weight: 8
+  title: "エシカルハッキングとサイバーセキュリティ | HackITA"
+  hasCJKLanguage: true
+  disableKinds: [taxonomy, term]
+  outputs:
+    home: [html, rss]
+    section: [html, rss]
+  permalinks:
+    page:
+      articoli: /articles/:slug/
+    section:
+      articoli: /articles/
+      about: /about/
+      contatto: /contact/
+      grazie: /thank-you/
+  params:
+    description: "HackITAは、サイバーセキュリティとエシカルハッキングのブログです。ペネトレーションテスト、レッドチーム、Active Directory、CTFの実践的なガイドを公開しています。"
+    reading_speed: 500
+    footer:
+      disclaimer: "HACKITAは、倫理的かつ合法的なサイバーセキュリティのみを推進しています。当サイトのすべてのコンテンツ、ラボ、資料は教育と学習を目的としています。違法行為や有害な行為を推奨または支援することは一切ありません。提供された情報の不適切な利用については、利用者が全責任を負うものとします。"

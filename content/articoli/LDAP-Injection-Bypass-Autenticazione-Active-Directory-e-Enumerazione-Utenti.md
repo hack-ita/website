@@ -255,4 +255,4 @@ LDAP Injection (*) → Auth Bypass → User Enumeration → Description Extracti
 
 Satellite della [Guida Completa Injection Attacks](/articoli/injection-attacks-guida-completa/). Vedi anche: [Porta 389 LDAP](/articoli/porta-389-ldap/), [XPath Injection](/articoli/xpath-injection/).
 
-> I tuoi portali aziendali autenticano via LDAP? [Penetration test HackIta](/servizi). Per padroneggiare la LDAP Injection: [formazione 1:1](/formazione).
+> I tuoi portali aziendali autenticano via LDAP? [Penetration test HackIta](/servizi/penetration-testing/). Per padroneggiare la LDAP Injection: [formazione 1:1](/servizi/formazione/).

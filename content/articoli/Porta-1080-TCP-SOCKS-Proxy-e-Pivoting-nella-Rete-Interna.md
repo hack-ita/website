@@ -331,4 +331,4 @@ No: molti tool supportano proxy nativamente. `curl -x socks5://`, `xfreerdp /pro
 
 Riferimento: RFC 1928 (SOCKS5), Dante proxy docs, proxychains, HackTricks pivoting. Uso esclusivo in ambienti autorizzati.
 
-> C'è un proxy SOCKS aperto nella tua rete? È come lasciare la porta sul retro spalancata. [Penetration test HackIta](/servizi) per mappare tutti i punti di accesso. Per padroneggiare il pivoting e il lateral movement: [formazione 1:1](/formazione).
+> C'è un proxy SOCKS aperto nella tua rete? È come lasciare la porta sul retro spalancata. [Penetration test HackIta](/servizi/penetration-testing/) per mappare tutti i punti di accesso. Per padroneggiare il pivoting e il lateral movement: [formazione 1:1](/servizi/formazione/).

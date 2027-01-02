@@ -173,4 +173,4 @@ nmap -sV -p- 10.10.10.0/24
 Riferimento: RFC 3947 (NAT-T), ike-scan documentation, Cisco ASA security guides. Uso esclusivo in ambienti autorizzati.
 [https://sendthepayload.com/fixing-ipsec-tunnels-with-nat-traversal-nat-t/](https://sendthepayload.com/fixing-ipsec-tunnels-with-nat-traversal-nat-t/)
 
-> [hackita.it/supporto](/supporto) — [hackita.it/servizi](/servizi).
+> [hackita.it/supporto](/supporto/) — [hackita.it/servizi](/servizi/penetration-testing/).

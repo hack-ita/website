@@ -411,4 +411,4 @@ Credenziali per [Oracle DB](/articoli/porta-2483-oracle-db/) di produzione.
 
 Riferimento: Oracle WebLogic Security advisories, HackTricks WebLogic, OSCP/OSED methodology. Uso esclusivo in ambienti autorizzati. [https://www.pentestpad.com/port-exploit/port-7001-weblogic-oracle-weblogic-server](https://www.pentestpad.com/port-exploit/port-7001-weblogic-oracle-weblogic-server)
 
-> Vuoi proteggere la tua infrastruttura enterprise? Il [penetration test HackIta](/servizi) individua le vulnerabilità prima che lo facciano altri. Per chi vuole imparare: [formazione personalizzata 1:1](/formazione).
+> Vuoi proteggere la tua infrastruttura enterprise? Il [penetration test HackIta](/servizi/penetration-testing/) individua le vulnerabilità prima che lo facciano altri. Per chi vuole imparare: [formazione personalizzata 1:1](/servizi/formazione/).
